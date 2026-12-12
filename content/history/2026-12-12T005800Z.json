@@ -1,0 +1,534 @@
+{
+  "updatedAt": "2026-12-12T00:58:00Z",
+  "pressure": 67,
+  "previousPressure": 66,
+  "headline": "Pressure rises to 67 after a 2.9% stock drop; still Stretched",
+  "summary": "The S&P 500 fell 2.9% on Thursday 10 December to 7,046.57, within 10 points of a correction, as Nvidia slid 5.5% and an AI data-centre project paused for funding. The basket scores 64.2; pressure is 67. [1][2][3]",
+  "signals": [
+    {
+      "label": "Chips vs S&P 500 ratio",
+      "value": "1.248",
+      "note": "Thu 10 Dec; down from 1.271 on 9 Dec; score 53.4",
+      "trend": "down",
+      "eli5": "The main chip-maker index compared with the S&P 500. Chips are the picks and shovels of the AI boom, so this shows how much of the market's bet is riding on it.",
+      "sources": [
+        23,
+        24
+      ]
+    },
+    {
+      "label": "High-yield spread",
+      "value": "365 bp",
+      "note": "Wed 9 Dec, wider from 360 bp on 8 Dec; score 47.2",
+      "trend": "up",
+      "eli5": "The extra interest risky companies pay to borrow compared with the US government. A small gap means lenders are relaxed; a widening gap often comes just before trouble.",
+      "sources": [
+        8
+      ]
+    },
+    {
+      "label": "Nasdaq vs S&P 500 ratio",
+      "value": "3.315",
+      "note": "Wed 9 Dec, up from 3.311 on 8 Dec; score 70.1",
+      "trend": "up",
+      "eli5": "How the tech-heavy Nasdaq compares with the broader S&P 500. When this climbs, money is piling into tech faster than into everything else, which is what past bubbles looked like.",
+      "sources": [
+        21,
+        22
+      ]
+    },
+    {
+      "label": "Financial conditions (NFCI)",
+      "value": "-0.422",
+      "note": "Week to 4 Dec; slightly easier than -0.407; score 64.9",
+      "trend": "up",
+      "eli5": "The Chicago Fed's one-number summary of how easy money is: credit, borrowing and market stress. Below zero means easier than usual, the conditions bubbles grow in.",
+      "sources": [
+        14
+      ]
+    }
+  ],
+  "analysis": [
+    "The basket scores 64.2: fragility 75.2, trigger 28.6, confirmation 88.3. Price to sales (3.41), household equities (48.2% of financial assets), subprime auto delinquency (6.23%), TSMC growth (59.7%) and hyperscaler capex at 115% of operating cash flow sit beyond any prior burst. The BIS credit gap (−11.3 points) and the Fed funds change over twelve months (0 bp) are calmest. [5][7][13][19][15][16][17][18][9][10]",
+    "On Thursday 10 December the S&P 500 fell 2.91% to 7,046.57, 9.9% below its 6 October record and about 10 points above a correction. The Nasdaq Composite lost 3.03% and the VIX rose to 26. Nvidia fell 5.46% to $125.57 after a late filing flagged possible export-control fines; Nvidia-backed Nscale paused a West Virginia data-centre build while it seeks financing. [1][2][3][25]",
+    "The Fed raised rates a quarter point on Wednesday 9 December and signalled more hikes in 2027. The 10-year yield was 4.92% and the high-yield spread 365 bp on 9 December, so credit has not yet cracked. Why 67: the basket is 64.2, and the sharp AI-funding selloff adds 3 points. [1][3][8][11]"
+  ],
+  "sources": [
+    {
+      "title": "Dow drops 1,500 points for worst day since early November as Nvidia nears new 2026 low",
+      "publisher": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/09/stock-market-today-live-updates.html",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Stock Market Today, Dec. 10: Nvidia Slides on Possible Fines and Export-Control Risks in Late 10-Q",
+      "publisher": "The Motley Fool",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/10/stock-market-today-dec-10-nvidia-slides-on-possible-fines-and-export-control-risks-in-late-10-q/",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Stocks close down 2.9% on AI funding fears, S&P 500 ends 10 points from a correction",
+      "publisher": "The Company Chronicle",
+      "url": "https://thecompanychronicle.com/story/stocks-close-sp500-10-points-above-correction-ai-funding-december-10-2026",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Shiller PE Ratio",
+      "publisher": "multpl.com",
+      "url": "https://www.multpl.com/shiller-pe",
+      "date": "2026-11-20"
+    },
+    {
+      "title": "S&P 500 Price to Sales Ratio",
+      "publisher": "multpl.com",
+      "url": "https://www.multpl.com/s-p-500-price-to-sales",
+      "date": "2026-11-20"
+    },
+    {
+      "title": "Margin Statistics: debit balances in customers' securities margin accounts (xlsx)",
+      "publisher": "FINRA",
+      "url": "https://www.finra.org/sites/default/files/2021-03/margin-statistics.xlsx",
+      "date": "2026-11-27"
+    },
+    {
+      "title": "Table Data - Households and Nonprofit Organizations; Directly and Indirectly Held Corporate Equities as a Percentage of Financial Assets (BOGZ1FL153064486Q)",
+      "publisher": "FRED, Federal Reserve Bank of St. Louis",
+      "url": "https://fred.stlouisfed.org/data/BOGZ1FL153064486Q",
+      "date": "2026-10-15"
+    },
+    {
+      "title": "ICE BofA US High Yield Index Option-Adjusted Spread (BAMLH0A0HYM2), series CSV",
+      "publisher": "FRED, Federal Reserve Bank of St. Louis",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Credit-to-GDP gap, United States, actual minus trend (WS_CREDIT_GAP Q.US.P.A.C)",
+      "publisher": "Bank for International Settlements",
+      "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CREDIT_GAP/1.0/Q.US.P.A.C?format=csv&lastNObservations=1",
+      "date": "2026-10-15"
+    },
+    {
+      "title": "Table Data - Federal Funds Target Range - Upper Limit (DFEDTARU)",
+      "publisher": "FRED, Federal Reserve Bank of St. Louis",
+      "url": "https://fred.stlouisfed.org/data/DFEDTARU",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "10-Year Treasury Constant Maturity Rate (DGS10), series CSV",
+      "publisher": "FRED, Federal Reserve Bank of St. Louis",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Unemployment Rate (UNRATE), series CSV",
+      "publisher": "FRED, Federal Reserve Bank of St. Louis",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "United States Car Loan Delinquency (Fitch subprime 60+ day index)",
+      "publisher": "Trading Economics",
+      "url": "https://tradingeconomics.com/united-states/car-loan-delinquency",
+      "date": "2026-11-13"
+    },
+    {
+      "title": "Chicago Fed National Financial Conditions Index (NFCI), series CSV",
+      "publisher": "FRED, Federal Reserve Bank of St. Louis",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NFCI",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "XBRL company concept: Microsoft capex and operating cash flow (CIK 0000789019), 10-Q",
+      "publisher": "U.S. Securities and Exchange Commission",
+      "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000789019/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json",
+      "date": "2026-10-28"
+    },
+    {
+      "title": "XBRL company concept: Alphabet capex and operating cash flow (CIK 0001652044), 10-Q",
+      "publisher": "U.S. Securities and Exchange Commission",
+      "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001652044/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json",
+      "date": "2026-10-29"
+    },
+    {
+      "title": "XBRL company concept: Amazon purchases of property and equipment (CIK 0001018724), 10-Q",
+      "publisher": "U.S. Securities and Exchange Commission",
+      "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001018724/us-gaap/PaymentsToAcquireProductiveAssets.json",
+      "date": "2026-10-30"
+    },
+    {
+      "title": "XBRL company concept: Meta Platforms capex and operating cash flow (CIK 0001326801), 10-Q",
+      "publisher": "U.S. Securities and Exchange Commission",
+      "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001326801/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json",
+      "date": "2026-10-22"
+    },
+    {
+      "title": "Monthly Revenue 2026",
+      "publisher": "TSMC Investor Relations",
+      "url": "https://investor.tsmc.com/english/monthly-revenue/2026",
+      "date": "2026-11-10"
+    },
+    {
+      "title": "FactSet Earnings Insight, November 6, 2026",
+      "publisher": "FactSet Research Systems",
+      "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_110626.pdf",
+      "date": "2026-11-06"
+    },
+    {
+      "title": "NASDAQ Composite Index (NASDAQCOM), series CSV",
+      "publisher": "FRED, Federal Reserve Bank of St. Louis",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "S&P 500 (SP500), series CSV",
+      "publisher": "FRED, Federal Reserve Bank of St. Louis",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "PHLX Semiconductor Index (^SOX) daily chart data",
+      "publisher": "Yahoo Finance",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/^SOX?range=5d&interval=1d",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "S&P 500 (^GSPC) daily chart data",
+      "publisher": "Yahoo Finance",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/^GSPC?range=5d&interval=1d",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Stock Market Close December 10, 2026: S&P 500 7,046.57 (−2.91%)",
+      "publisher": "Portfolio Terminal",
+      "url": "https://portfolio-terminal.com/markets/stock-market-close/december-10-2026",
+      "date": "2026-12-10"
+    }
+  ],
+  "generatedBy": "claude-sonnet-5-5",
+  "indicators": [
+    {
+      "id": "shillerCape",
+      "label": "S&P 500 Shiller CAPE ratio",
+      "group": "fragility",
+      "value": 36.44,
+      "unit": "ratio (10-yr real earnings)",
+      "asOf": "2026-11-20",
+      "score": 71.5,
+      "previousScore": 71.5,
+      "weight": 1.5,
+      "direction": "higher",
+      "trend": "flat",
+      "detail": "Shiller CAPE, 20 Nov 2026, multpl.com",
+      "eli5": "Share prices divided by ten years of average company profits, so one good or bad year cannot fool it. The higher it is, the more people are paying for each dollar of profit.",
+      "sources": [
+        4
+      ],
+      "stale": true
+    },
+    {
+      "id": "sp500PriceToSales",
+      "label": "S&P 500 price to sales",
+      "group": "fragility",
+      "value": 3.41,
+      "unit": "ratio (price / 12-mth sales)",
+      "asOf": "2026-11-20",
+      "score": 100,
+      "previousScore": 100,
+      "weight": 1,
+      "direction": "higher",
+      "trend": "flat",
+      "detail": "Price to trailing 12-month sales, 20 Nov 2026, multpl.com",
+      "eli5": "The value of the 500 biggest US companies divided by their sales. Sales are harder to dress up than profits, so a high ratio says prices have run far ahead of what firms sell.",
+      "sources": [
+        5
+      ],
+      "stale": true
+    },
+    {
+      "id": "nasdaqToSp500Ratio",
+      "label": "Nasdaq Composite ÷ S&P 500",
+      "group": "fragility",
+      "value": 3.315,
+      "unit": "index ratio",
+      "asOf": "2026-12-09",
+      "score": 70.1,
+      "previousScore": 69.7,
+      "weight": 1,
+      "direction": "higher",
+      "trend": "up",
+      "detail": "Nasdaq Composite ÷ S&P 500 close, 9 Dec 2026, FRED",
+      "eli5": "How the tech-heavy Nasdaq compares with the broader S&P 500. When this climbs, money is piling into tech faster than into everything else, which is what past bubbles looked like.",
+      "sources": [
+        21,
+        22
+      ]
+    },
+    {
+      "id": "marginDebtGrowth",
+      "label": "Margin debt growth, year on year",
+      "group": "fragility",
+      "value": 22.3635,
+      "unit": "% y/y",
+      "asOf": "2026-10-31",
+      "score": 20.6,
+      "previousScore": 20.6,
+      "weight": 1,
+      "direction": "higher",
+      "trend": "flat",
+      "detail": "FINRA margin debit balances, Oct 2026 vs Oct 2025",
+      "eli5": "How much more money investors have borrowed from their brokers to buy shares than a year ago. Borrowed bets pile up in a boom and get sold in a hurry when prices fall.",
+      "sources": [
+        6
+      ]
+    },
+    {
+      "id": "householdEquityShare",
+      "label": "Household equities, share of financial assets",
+      "group": "fragility",
+      "value": 48.2301,
+      "unit": "% of financial assets",
+      "asOf": "2026-06-30",
+      "score": 100,
+      "previousScore": 100,
+      "weight": 0.75,
+      "direction": "higher",
+      "trend": "flat",
+      "detail": "Fed Z.1 households, Q2 2026, FRED BOGZ1FL153064486Q",
+      "eli5": "The slice of ordinary households' savings that sits in shares. The bigger the slice, the fewer new buyers are left to push prices up, and the harder a fall would hit.",
+      "sources": [
+        7
+      ]
+    },
+    {
+      "id": "soxToSp500Ratio",
+      "label": "Semiconductor index ÷ S&P 500",
+      "group": "fragility",
+      "value": 1.248,
+      "unit": "index ratio",
+      "asOf": "2026-12-10",
+      "score": 53.4,
+      "previousScore": 55.1,
+      "weight": 1,
+      "direction": "higher",
+      "trend": "down",
+      "detail": "PHLX Semiconductor ÷ S&P 500 close, 10 Dec 2026, Yahoo",
+      "eli5": "The main chip-maker index compared with the S&P 500. Chips are the picks and shovels of the AI boom, so this shows how much of the market's bet is riding on it.",
+      "sources": [
+        23,
+        24
+      ],
+      "verified": false
+    },
+    {
+      "id": "hyperscalerCapexToOcf",
+      "label": "Hyperscaler capex ÷ cash flow",
+      "group": "fragility",
+      "value": 115.0578,
+      "unit": "% of OCF",
+      "asOf": "2026-09-30",
+      "score": 100,
+      "previousScore": 100,
+      "weight": 1,
+      "direction": "higher",
+      "trend": "flat",
+      "detail": "MSFT+GOOGL+AMZN+META, Q3 2026, SEC XBRL 10-Q data",
+      "eli5": "What Microsoft, Alphabet, Amazon and Meta spend on data centres and chips, as a share of the cash their businesses make. Near 100% means they spend about all they earn.",
+      "sources": [
+        15,
+        16,
+        17,
+        18
+      ],
+      "verified": false
+    },
+    {
+      "id": "tsmcRevenueGrowth",
+      "label": "TSMC monthly revenue growth",
+      "group": "fragility",
+      "value": 59.7,
+      "unit": "% y/y",
+      "asOf": "2026-10-31",
+      "score": 100,
+      "previousScore": 100,
+      "weight": 0.75,
+      "direction": "higher",
+      "trend": "flat",
+      "detail": "October 2026 revenue NT$586.89bn, TSMC investor site",
+      "eli5": "How fast sales are growing at TSMC, the company that makes nearly every advanced AI chip. Its order book is an early read on whether AI demand is still speeding up.",
+      "sources": [
+        19
+      ],
+      "verified": false
+    },
+    {
+      "id": "highYieldSpread",
+      "label": "US high-yield spread (ICE BofA OAS)",
+      "group": "trigger",
+      "value": 365,
+      "unit": "basis points",
+      "asOf": "2026-12-09",
+      "score": 47.2,
+      "previousScore": 49.5,
+      "weight": 0.5,
+      "direction": "lower",
+      "trend": "down",
+      "detail": "ICE BofA US high-yield OAS, 9 Dec 2026, FRED",
+      "eli5": "The extra interest risky companies pay to borrow compared with the US government. A small gap means lenders are relaxed; a widening gap often comes just before trouble.",
+      "sources": [
+        8
+      ]
+    },
+    {
+      "id": "bisCreditGap",
+      "label": "BIS US credit-to-GDP gap",
+      "group": "trigger",
+      "value": -11.3204,
+      "unit": "percentage points",
+      "asOf": "2026-03-31",
+      "score": 0,
+      "previousScore": 0,
+      "weight": 0.75,
+      "direction": "higher",
+      "trend": "flat",
+      "detail": "Credit-to-GDP gap, Q1 2026, BIS statistics API",
+      "eli5": "How far total US borrowing has run ahead of its usual path relative to the size of the economy. Near zero is routine; a big positive gap has come before most credit busts.",
+      "sources": [
+        9
+      ]
+    },
+    {
+      "id": "fedFundsRate",
+      "label": "Fed funds target, 12-month change",
+      "group": "trigger",
+      "value": 0,
+      "unit": "bp (cuts clamp at 0)",
+      "asOf": "2026-12-09",
+      "score": 0,
+      "previousScore": 0,
+      "weight": 1,
+      "direction": "higher",
+      "trend": "flat",
+      "detail": "Upper bound 4.00% (FRED); 25bp hike on 9 Dec not yet listed",
+      "eli5": "How much the Fed has raised its main interest rate over the past year. Higher rates make borrowing dearer and have pricked past bubbles; a year of cuts counts as zero here.",
+      "sources": [
+        10
+      ]
+    },
+    {
+      "id": "treasury10yYield",
+      "label": "10-year Treasury yield",
+      "group": "trigger",
+      "value": 4.92,
+      "unit": "%",
+      "asOf": "2026-12-09",
+      "score": 61.3,
+      "previousScore": 67.3,
+      "weight": 1.25,
+      "direction": "higher",
+      "trend": "down",
+      "detail": "10-year Treasury constant-maturity yield, 9 Dec 2026, FRED",
+      "eli5": "The interest rate the US government pays to borrow for ten years. When it rises, safe bonds compete with shares, and expensive stocks are the first to look less attractive.",
+      "sources": [
+        11
+      ]
+    },
+    {
+      "id": "unemploymentRate",
+      "label": "US unemployment rate (U-3)",
+      "group": "confirmation",
+      "value": 4,
+      "unit": "%",
+      "asOf": "2026-11-01",
+      "score": 100,
+      "previousScore": 100,
+      "weight": 0.5,
+      "direction": "lower",
+      "trend": "flat",
+      "detail": "U-3 unemployment, November 2026, FRED UNRATE",
+      "eli5": "The share of people looking for work who cannot find it. Very low unemployment is where booms peak; once it starts rising, the economy is usually already turning.",
+      "sources": [
+        12
+      ]
+    },
+    {
+      "id": "autoLoanDelinquency",
+      "label": "Subprime auto loan delinquency",
+      "group": "confirmation",
+      "value": 6.23,
+      "unit": "% 60+ days",
+      "asOf": "2026-09-01",
+      "score": 100,
+      "previousScore": 100,
+      "weight": 0.5,
+      "direction": "higher",
+      "trend": "flat",
+      "detail": "Fitch subprime auto 60+ day index, Sep 2026",
+      "eli5": "The share of riskier car loans more than two months behind on payments. Car loans go bad early when households are squeezed, so this is an early warning for the economy.",
+      "sources": [
+        13
+      ]
+    },
+    {
+      "id": "nfci",
+      "label": "Chicago Fed financial conditions (NFCI)",
+      "group": "confirmation",
+      "value": -0.422,
+      "unit": "index",
+      "asOf": "2026-12-04",
+      "score": 64.9,
+      "previousScore": 64.9,
+      "weight": 0.5,
+      "direction": "lower",
+      "trend": "flat",
+      "detail": "NFCI weekly, week to 4 Dec 2026, Chicago Fed via FRED",
+      "eli5": "The Chicago Fed's one-number summary of how easy money is: credit, borrowing and market stress. Below zero means easier than usual, the conditions bubbles grow in.",
+      "sources": [
+        14
+      ]
+    }
+  ],
+  "composite": {
+    "method": "weighted-mean",
+    "indicatorScore": 64.2,
+    "fragilityScore": 75.2,
+    "triggerScore": 28.6,
+    "confirmationScore": 88.3,
+    "newsAdjustment": 3,
+    "reason": "The S&P 500 fell 2.9% on Thursday 10 December to within 10 points of a correction, with Nvidia down 5.5% and an AI data-centre financing pause.",
+    "indicatorCount": 15,
+    "missingCount": 0
+  },
+  "fundamentals": [
+    {
+      "label": "S&P 500 forward 12-month P/E",
+      "value": "17.7",
+      "note": "below the 10-year average of 19.1 and 5-year 19.8 (FactSet)",
+      "trend": "down",
+      "eli5": "Share prices divided by the profits analysts expect over the next year. Below its ten-year average, prices are not running ahead of expected earnings.",
+      "sources": [
+        20
+      ]
+    },
+    {
+      "label": "S&P 500 Q3 earnings growth",
+      "value": "+31.4%",
+      "note": "blended, 88% reported; third straight quarter above 25%",
+      "trend": "up",
+      "eli5": "How much more profit the 500 biggest US companies made this quarter than a year ago. Fast growth means real earnings, not just hope, back prices.",
+      "sources": [
+        20
+      ]
+    },
+    {
+      "label": "TSMC October revenue growth",
+      "value": "+59.7% y/y",
+      "note": "NT$586.89bn; 2026 revenue to date up 43.3% on 2025",
+      "trend": "up",
+      "eli5": "How fast sales are growing at TSMC, the company that makes nearly every advanced AI chip. Its order book is an early read on whether AI demand is still speeding up.",
+      "sources": [
+        19
+      ]
+    }
+  ]
+}
