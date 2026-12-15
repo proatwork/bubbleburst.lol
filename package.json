@@ -2,7 +2,7 @@
   "name": "bubble-burst",
   "version": "1.0.0",
   "private": true,
-  "description": "Daily AI bubble status: one page, one score, sourced analysis.",
+  "description": "Daily financial-crisis risk status: one page, one score, sourced analysis.",
   "type": "module",
 	"engines": {
 		"node": ">=22.23.4"
@@ -12,6 +12,8 @@
 		"build": "astro build",
 		"preview": "astro build && astro preview",
 		"astro": "astro",
+		"validate": "node --import tsx scripts/validate.ts",
+		"test": "node --import tsx --test src/lib/*.test.ts",
 		"generate-types": "cf workers types",
 		"deploy": "cf deploy",
 		"cf-typegen": "cf workers types"

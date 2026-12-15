@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { PRESSURE_MAX, PRESSURE_MIN } from './bands.ts';
+import { onCurrentBasket } from './indicators.ts';
 
 /**
  * The history view is built from the archived copies in content/history/ plus the live status.
@@ -59,6 +60,11 @@ export function buildSeries(records: Record<string, unknown>): Series {
 
   const points = Array.from(byTime.values()).sort((a, b) => a.time - b.time);
   return { points, rejected };
+}
+
+/** True when the point was scored on the current basket; see onCurrentBasket. */
+export function pointOnCurrentBasket(point: SeriesPoint): boolean {
+  return onCurrentBasket(point.indicators && Object.keys(point.indicators));
 }
 
 export interface IndicatorPoint {

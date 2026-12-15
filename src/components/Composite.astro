@@ -28,9 +28,9 @@ interface Figure {
 
 /** Plain-language "what is this?" for each step, shown on hover. Fixed wording, so it lives here and not in the JSON. */
 const EXPLAIN: Record<string, string> = {
-  indicators: 'The average of every indicator in the basket, each scored 0 to 100 between a calm level and a pre-burst level. Heavier indicators count for more.',
-  fragility: 'How stretched prices, borrowing and AI spending already are. High fragility means a lot is riding on things going right, not that a fall is near.',
-  trigger: 'Whether money is getting tighter: interest rates, borrowing costs and credit. This is what has set off past bursts once prices were stretched.',
+  indicators: 'The average of every indicator in the basket, each scored 0 to 100 between a calm level and a pre-crisis level. Heavier indicators count for more.',
+  fragility: 'How much debt, debt cost and asset-price froth has built up. High fragility means a lot is riding on things going right, not that a fall is near.',
+  trigger: 'Whether money is getting tighter or markets are under strain: interest rates, funding costs, the dollar and bank shares. This is what has set off past crises once debt was stretched.',
   news: 'A small manual nudge, at most 3 points either way, for what the last two days of news add that the data has not caught up with yet.',
   published: 'The number on the meter. It drifts toward what the indicators say by at most 8 points a day, so one odd reading cannot swing it.',
 };
@@ -59,7 +59,7 @@ figures.push({
 
 const published = bandFor(pressure);
 const footnotes: string[] = [];
-if (saturated > 0) footnotes.push(saturated === 1 ? '1 reading sits at or beyond a pre-burst level and scores 100' : `${saturated} readings sit at or beyond a pre-burst level and score 100`);
+if (saturated > 0) footnotes.push(saturated === 1 ? '1 reading sits at or beyond a pre-crisis level and scores 100' : `${saturated} readings sit at or beyond a pre-crisis level and score 100`);
 if (composite.missingCount > 0) footnotes.push(`${composite.missingCount} could not be fetched and ${composite.missingCount === 1 ? 'is' : 'are'} left out`);
 if (stale > 0) footnotes.push(`${stale} carried forward from the previous run`);
 if (unverified > 0) footnotes.push(`${unverified} feed${unverified === 1 ? '' : 's'} not yet verified`);

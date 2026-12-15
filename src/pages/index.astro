@@ -3,7 +3,7 @@ import raw from '../../content/status.json';
 import { SITE } from '../config.ts';
 import { bandFor } from '../lib/bands.ts';
 import { smarten } from '../lib/cite.ts';
-import { buildSeries, indicatorHistory } from '../lib/history.ts';
+import { buildSeries, indicatorHistory, pointOnCurrentBasket } from '../lib/history.ts';
 import { parseStatus } from '../lib/status.ts';
 import Base from '../layouts/Base.astro';
 import Reading from '../components/Reading.astro';
@@ -17,7 +17,9 @@ const band = bandFor(status.pressure);
 const archive = import.meta.glob('../../content/history/*.json', { eager: true, import: 'default' }) as Record<string, unknown>;
 const series = buildSeries({ ...archive, 'content/status.json': raw });
 for (const file of series.rejected) console.warn(`history: skipped ${file.name} (${file.reason})`);
-const scoreHistory = indicatorHistory(series.points);
+// Readings from the retired AI-bubble basket measured something else, so the chart starts at the switch.
+const points = series.points.filter(pointOnCurrentBasket);
+const scoreHistory = indicatorHistory(points);
 
 const headline = smarten(status.headline);
 const description = smarten(status.summary).replace(/\s*\[\d+\]/g, '');
@@ -43,9 +45,9 @@ const jsonLd = {
 ---
 <Base title={title} description={description} path="/" jsonLd={jsonLd} updatedAt={status.updatedAt} generatedBy={status.generatedBy}>
   <Reading reading={status} scoreHistory={scoreHistory}>
-    {series.points.length > 0 && (
+    {points.length > 0 && (
       <div class="block">
-        <History points={series.points} />
+        <History points={points} />
       </div>
     )}
   </Reading>

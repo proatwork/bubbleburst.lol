@@ -1,0 +1,1 @@
+var e={theme:`bb:theme`,consent:`bb:consent`};export{e as t};

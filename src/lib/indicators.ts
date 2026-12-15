@@ -2,9 +2,9 @@ import { BANDS, type Band, PRESSURE_MAX } from './bands.ts';
 
 /**
  * Which sub-score an indicator feeds.
- * fragility: how stretched prices, positioning and AI capex are (valuation-type readings; slow, non-timing).
- * trigger: the things that have historically pricked bubbles (rates, credit).
- * confirmation: lagging series that only confirm a burst already under way; low weight by design.
+ * fragility: how much debt, debt cost and asset-price froth has built up (slow, non-timing).
+ * trigger: the things that have historically set crises off (rates, funding, the dollar, bank shares, market stress).
+ * confirmation: lagging series that only confirm a crisis already under way; low weight by design.
  */
 export const INDICATOR_GROUPS = ['fragility', 'trigger', 'confirmation'] as const;
 export type IndicatorGroup = (typeof INDICATOR_GROUPS)[number];
@@ -16,10 +16,34 @@ export const GROUP_LABEL: Record<IndicatorGroup, string> = {
 };
 
 export const GROUP_MEANING: Record<IndicatorGroup, string> = {
-  fragility: 'How far prices, positioning and AI spending have run. Says how far there is to fall, not when.',
-  trigger: 'Rates and credit: what has historically pricked bubbles.',
-  confirmation: 'Lagging series that only confirm a burst under way. Kept at low weight.',
+  fragility: 'How much debt, debt cost and asset-price froth has built up. Says how far there is to fall, not when.',
+  trigger: 'Rates, funding, the dollar and market stress: what has historically set crises off.',
+  confirmation: 'Lagging series that only confirm a crisis under way. Kept at low weight.',
 };
+
+/**
+ * Ids of the retired AI-bubble basket. A reading that lists any of them was scored on that basket,
+ * so it is kept out of the live page's chart and sparklines. ROUTINE.md step 1b lists the same ids.
+ */
+export const RETIRED_INDICATOR_IDS: ReadonlySet<string> = new Set([
+  'sp500PriceToSales',
+  'nasdaqToSp500Ratio',
+  'marginDebtGrowth',
+  'householdEquityShare',
+  'soxToSp500Ratio',
+  'hyperscalerCapexToOcf',
+  'tsmcRevenueGrowth',
+  'highYieldSpread',
+  'treasury10yYield',
+  'unemploymentRate',
+  'autoLoanDelinquency',
+  'nfci',
+]);
+
+/** True when a reading's indicator ids come from the current basket: it lists some, and none is retired. */
+export function onCurrentBasket(ids: readonly string[] | undefined): boolean {
+  return ids !== undefined && ids.length > 0 && !ids.some((id) => RETIRED_INDICATOR_IDS.has(id));
+}
 
 export interface Scored {
   score: number;
@@ -50,11 +74,11 @@ export function bandForScore(score: number): Band {
   const whole = Math.floor(clamped);
   const band = BANDS.find((b) => whole >= b.min && whole <= b.max);
   if (!band) throw new RangeError(`no band covers score ${score}`);
-  // 100 is "at or beyond the pre-burst reference", not "burst": show it as critical.
+  // 100 is "at or beyond the pre-crisis reference", not "burst": show it as critical.
   return band.id === 'burst' ? (BANDS.find((b) => b.id === 'critical') as Band) : band;
 }
 
-/** A score of 100 means the reading sits at or beyond the level reached before a past burst. */
+/** A score of 100 means the reading sits at or beyond the level reached before a past crisis. */
 export function isSaturated(score: number): boolean {
   return score >= PRESSURE_MAX;
 }

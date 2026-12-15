@@ -17,7 +17,7 @@ interface Props {
 
 const { indicators, sources, sourceCount, history } = Astro.props;
 
-/** Furthest into bubble territory first, so the first row answers "what is most stretched". */
+/** Furthest into crisis territory first, so the first row answers "what is most stretched". */
 const rows = [...indicators].sort((a, b) => b.score - a.score || b.weight - a.weight);
 
 const publishers = Array.from(
@@ -49,7 +49,7 @@ function scoreChange(indicator: Indicator): number | null {
   <div class="head">
     <h2 id="basket-heading">The basket</h2>
     <p class="caption">
-      {indicators.length} indicators behind the score. Each is scored 0–100 between a calm level and the level reached before a past burst;
+      {indicators.length} indicators behind the score. Each is scored 0–100 between a calm level and the level reached before a past crisis;
       100 means the reading is at or beyond that level. Sorted from most to least stretched.
     </p>
   </div>
@@ -58,7 +58,7 @@ function scoreChange(indicator: Indicator): number | null {
     <li class="row header" aria-hidden="true">
       <span>Indicator</span>
       <span>Latest reading</span>
-      <span>Bubble score</span>
+      <span>Crisis score</span>
     </li>
     {rows.map((indicator) => {
       const band = bandForScore(indicator.score);
@@ -94,14 +94,14 @@ function scoreChange(indicator: Indicator): number | null {
             </span>
             <span class="meta">
               as of {formatShortDate(indicator.asOf)}
-              {indicator.direction === 'lower' && <span class="tag" title="A lower reading means more bubble pressure">lower = more</span>}
+              {indicator.direction === 'lower' && <span class="tag" title="A lower reading means more crisis pressure">lower = more</span>}
               {indicator.stale && <span class="tag warn">carried forward</span>}
               {indicator.verified === false && <span class="tag warn">feed unverified</span>}
             </span>
           </div>
 
           <div class="score">
-            <span class="bar" role="img" aria-label={`Bubble score ${formatScore(indicator.score)} of 100, ${band.label}`}>
+            <span class="bar" role="img" aria-label={`Crisis score ${formatScore(indicator.score)} of 100, ${band.label}`}>
               <span class="fill"></span>
             </span>
             <span class="score-line">
@@ -121,7 +121,7 @@ function scoreChange(indicator: Indicator): number | null {
                 </svg>
               )}
             </span>
-            {saturated && <span class="saturated">at or beyond a pre-burst level</span>}
+            {saturated && <span class="saturated">at or beyond a pre-crisis level</span>}
           </div>
         </li>
       );

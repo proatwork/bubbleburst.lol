@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { bandForScore, formatReading, formatScore, groupMean, isSaturated, weightedMean } from './indicators.ts';
+import { bandForScore, formatReading, formatScore, groupMean, isSaturated, onCurrentBasket, weightedMean } from './indicators.ts';
 
 test('weightedMean weights scores and rounds to one decimal', () => {
   assert.equal(weightedMean([]), null);
@@ -44,4 +44,12 @@ test('formatScore and formatReading', () => {
   assert.equal(formatReading(1453832), '1,453,832');
   assert.equal(formatReading(-11.54), '−11.54');
   assert.equal(formatReading(4.2), '4.2');
+});
+
+test('onCurrentBasket rejects readings with no basket or with any retired id', () => {
+  assert.equal(onCurrentBasket(undefined), false);
+  assert.equal(onCurrentBasket([]), false);
+  assert.equal(onCurrentBasket(['shillerCape', 'nfci']), false);
+  assert.equal(onCurrentBasket(['hyperscalerCapexToOcf']), false);
+  assert.equal(onCurrentBasket(['shillerCape', 'bisCreditGap', 'usDebtServiceRatio']), true);
 });
