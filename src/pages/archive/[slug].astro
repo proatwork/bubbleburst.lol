@@ -4,7 +4,8 @@ import { SITE } from '../../config.ts';
 import { bandFor } from '../../lib/bands.ts';
 import { smarten } from '../../lib/cite.ts';
 import { formatTimestamp } from '../../lib/format.ts';
-import { buildSeries, indicatorHistory, slugFor } from '../../lib/history.ts';
+import { buildSeries, indicatorHistory, pointOnCurrentBasket, slugFor } from '../../lib/history.ts';
+import { onCurrentBasket } from '../../lib/indicators.ts';
 import { loadReadings } from '../../lib/load-history.ts';
 import type { Status } from '../../lib/schema.ts';
 import { parseStatus } from '../../lib/status.ts';
@@ -29,11 +30,12 @@ const { reading, isLatest } = Astro.props;
 const band = bandFor(reading.pressure);
 const path = `/archive/${slugFor(reading.updatedAt)}/`;
 
-// The chart on an archive page shows the series up to and including this reading.
+// The chart on an archive page shows the series up to and including this reading, on the same basket as this reading.
 const archive = import.meta.glob('../../../content/history/*.json', { eager: true, import: 'default' }) as Record<string, unknown>;
 const series = buildSeries({ ...archive, 'content/status.json': raw });
 const cutoff = Date.parse(reading.updatedAt);
-const points = series.points.filter((p) => p.time <= cutoff);
+const readingOnCurrentBasket = onCurrentBasket(reading.indicators?.map((indicator) => indicator.id));
+const points = series.points.filter((p) => p.time <= cutoff && pointOnCurrentBasket(p) === readingOnCurrentBasket);
 const scoreHistory = indicatorHistory(points);
 
 const headline = smarten(reading.headline);

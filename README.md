@@ -1,6 +1,6 @@
 # Bubble Burst — manual
 
-One static page that answers "will the AI bubble burst?" several times a day: a pressure score from 0 to 100, how that number is made, four signals, a basket of scored indicators, an unscored fundamentals check, the score's history, a short analysis and the sources behind every claim. Built with Astro, deployed as plain HTML to Cloudflare Pages. All copy lives in one JSON file; the history chart is built from the archived copies of it.
+One static page that answers "is a financial crisis coming?" several times a day: a pressure score from 0 to 100, how that number is made, four signals, a basket of scored indicators, an unscored fundamentals check, the score's history, a short analysis and the sources behind every claim. Built with Astro, deployed as plain HTML to Cloudflare Pages. All copy lives in one JSON file; the history chart is built from the archived copies of it.
 
 ## Requirements
 
@@ -48,7 +48,7 @@ Field by field:
 | `updatedAt` | ISO 8601 timestamp with a timezone, e.g. `2026-10-13T08:45:00Z`: the moment this status reflects. Shown on the page in the visitor's local time. Must not be in the future |
 | `pressure` | Integer 0–100. Drives the gauge, the band label and the page title |
 | `previousPressure` | Optional integer 0–100. When present the gauge shows the change since the previous reading |
-| `headline` | ≤ 70 characters. The one-line answer to "will it burst?" |
+| `headline` | ≤ 70 characters. The one-line answer to "is a crisis coming?" |
 | `summary` | ≤ 260 characters. Two or three sentences under the headline. May contain `[n]` citations, which are validated like the others |
 | `signals` | 3–4 items. Each has `label` (≤ 36), `value` (≤ 18), `note` (≤ 72), optional `trend` (`up`, `down`, `flat`), optional `eli5` (≤ 200, see below) and `sources` (list of source numbers, at least one) |
 | `analysis` | 2–3 paragraphs, each ≤ 520 characters. **Every paragraph must contain at least one `[n]` citation** |
@@ -58,11 +58,11 @@ Field by field:
 | `composite` | How the basket was combined: `method` (`"weighted-mean"`), `indicatorScore`, optional `fragilityScore`, `triggerScore`, `confirmationScore`, `newsAdjustment` (integer −5…5), optional `reason` (≤ 160), `indicatorCount` (must equal the number of indicators listed), `missingCount` |
 | `fundamentals` | Optional, 1–3 tiles shaped like `signals`: the readings the score ignores on purpose. Shown as an outlined "Fundamentals check" strip |
 
-Each indicator has `id` (camelCase, unique), `label` (≤ 56), `group` (`fragility`, `trigger` or `confirmation`), `value` (a number), `unit` (≤ 28), `asOf` (the date the figure refers to), `score` (0–100, one decimal), optional `previousScore`, `weight` (0.5–2), optional `direction` (`higher` or `lower` = more bubble), optional `trend`, optional `stale` (carried forward because both fetches failed), optional `verified` (false for a feed never fetched successfully in testing), `detail` (≤ 64, what the figure measures and where it comes from), optional `eli5` (≤ 200) and `sources`. The reference levels, fetch URLs and weights are not in the JSON; they live in `ROUTINE.md`.
+Each indicator has `id` (camelCase, unique), `label` (≤ 56), `group` (`fragility`, `trigger` or `confirmation`), `value` (a number), `unit` (≤ 28), `asOf` (the date the figure refers to), `score` (0–100, one decimal), optional `previousScore`, `weight` (0.5–2), optional `direction` (`higher` or `lower` = more crisis risk), optional `trend`, optional `stale` (carried forward because both fetches failed), optional `verified` (false for a feed never fetched successfully in testing), `detail` (≤ 64, what the figure measures and where it comes from), optional `eli5` (≤ 200) and `sources`. The reference levels, fetch URLs and weights are not in the JSON; they live in `ROUTINE.md`.
 
 `eli5` is the plain-language "what is this?" for a signal, a fundamentals tile or an indicator: one or two sentences for someone who has never heard of the figure. When present, the tile's label or the indicator's name gets a dotted underline and shows the text on hover, keyboard focus or tap. The fixed wording for each basket indicator is in `ROUTINE.md`; the "how the number is made" strip has its own, kept in `src/components/Composite.astro`.
 
-The build checks the arithmetic: `indicatorScore` must be within one point of the weighted mean of the listed scores, each sub-score within one point of its group's weighted mean, and `indicatorCount` must equal the number of indicators. A score of 100 means the reading is at or beyond the level reached before a past burst; the page labels those rows rather than treating them as a move.
+The build checks the arithmetic: `indicatorScore` must be within one point of the weighted mean of the listed scores, each sub-score within one point of its group's weighted mean, and `indicatorCount` must equal the number of indicators. A score of 100 means the reading is at or beyond the level reached before a past crisis; the page labels those rows rather than treating them as a move.
 
 Citations are written inline as `[3]` and refer to the 3rd entry in `sources` (1-based). The build turns them into superscript links. A citation that points past the end of the list, a paragraph without a citation, or a source nobody cites all fail validation. Unknown keys fail too, so a typo can never ship silently.
 
@@ -74,17 +74,17 @@ The limits live in `src/lib/limits.ts` and the bands in `src/lib/bands.ts`.
 
 Every archived reading is also its own page at `/archive/<timestamp>/`, rendered with the same components as the live page and a banner linking back; the rows of the "All readings as a table" list link to them.
 
-Every run copies the previous `content/status.json` to `content/history/<updatedAt with the colons removed>.json` before writing the new one. The build reads every file in that folder plus the live file, keeps `updatedAt`, `pressure`, `composite.indicatorScore` and each indicator's `score`, de-duplicates by timestamp, and draws the "Pressure over time" chart and the per-indicator sparklines from them. A file that cannot be parsed is skipped with a warning in the build log, never a failed build, so old archives that predate a field still work.
+Every run copies the previous `content/status.json` to `content/history/<updatedAt with the colons removed>.json` before writing the new one. The build reads every file in that folder plus the live file, keeps `updatedAt`, `pressure`, `composite.indicatorScore` and each indicator's `score`, de-duplicates by timestamp, and draws the "Pressure over time" chart and the per-indicator sparklines from them. The live page draws only readings scored on the current financial-crisis basket: a reading that lists any retired AI-bubble indicator (`RETIRED_INDICATOR_IDS` in `src/lib/indicators.ts`) keeps its archive page, but is left out of the chart. A file that cannot be parsed is skipped with a warning in the build log, never a failed build, so old archives that predate a field still work.
 
 ## Pressure bands
 
 | Pressure | Label | Meaning shown on the page |
 | --- | --- | --- |
-| 0–24 | Calm | Prices roughly track earnings. Nothing to pop. |
-| 25–49 | Inflating | Spending and valuations are running ahead of revenue. |
-| 50–74 | Stretched | Most classic bubble signals are flashing. Timing is the open question. |
-| 75–99 | Critical | Cracks are visible. One trigger could do it. |
-| 100 | Burst | It popped. |
+| 0–24 | Calm | Debt, funding and markets look normal. Nothing to pop. |
+| 25–49 | Inflating | Debt or asset prices are building up faster than incomes. |
+| 50–74 | Stretched | Most classic crisis warnings are flashing. Timing is the open question. |
+| 75–99 | Critical | Stress is visible in markets or banks. One trigger could do it. |
+| 100 | Burst | A financial crisis is under way. |
 
 ## Deploying to Cloudflare Pages
 

@@ -41,7 +41,7 @@ const DELTA_WORD: Record<Delta['direction'], string> = { up: 'up', down: 'down',
     <span class="delta label">
       {delta
         ? `${formatSigned(delta.value)} · ${DELTA_WORD[delta.direction]} since the previous reading`
-        : 'First reading · bubble pressure, 0 to 100'}
+        : 'First reading · crisis pressure, 0 to 100'}
     </span>
   </figcaption>
 </figure>

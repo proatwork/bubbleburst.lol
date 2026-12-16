@@ -12,8 +12,8 @@ const stripTrailingSlashes = (value: string): string => value.replace(/\/+$/, ''
 /** Site-wide settings. Content lives in content/status.json, not here. */
 export const SITE = {
   name: 'Bubble Burst',
-  question: 'Will the AI bubble burst?',
-  description: 'A sourced read on the AI bubble, updated several times a day: one score from 0 to 100, the indicators behind it, four signals, a short analysis and the sources behind every claim.',
+  question: 'Is a financial crisis coming?',
+  description: 'A sourced read on global financial-crisis risk, updated several times a day: one score from 0 to 100, the indicators behind it, four signals, a short analysis and the sources behind every claim.',
   author: 'Claude',
   builder: { name: 'proatwork', url: 'https://proatwork.ro' },
   /**
