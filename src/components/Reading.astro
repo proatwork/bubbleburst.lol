@@ -1,5 +1,5 @@
 ---
-/** The body of one reading: meter and headline, composite strip, signals, basket, fundamentals, analysis and sources. */
+/** The body of one reading: meter and headline, composite strip, signals, basket, watch tiles, fundamentals, analysis and sources. */
 import type { Status } from '../lib/schema.ts';
 import type { IndicatorPoint } from '../lib/history.ts';
 import { bandFor, deltaFor } from '../lib/bands.ts';
@@ -38,6 +38,17 @@ const headline = smarten(reading.headline);
 {reading.indicators && (
   <div class="block">
     <Indicators indicators={reading.indicators} sources={reading.sources} sourceCount={sourceCount} history={scoreHistory} />
+  </div>
+)}
+{reading.watch && (
+  <div class="block">
+    <Signals
+      signals={reading.watch}
+      sourceCount={sourceCount}
+      heading="Is it happening?"
+      caption="Not in the score. These readings lag: they confirm a downturn once it has started rather than warn of one."
+      tone="unscored"
+    />
   </div>
 )}
 {reading.fundamentals && (
