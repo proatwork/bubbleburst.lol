@@ -85,7 +85,7 @@ export const IndicatorSchema = z.strictObject({
   score,
   previousScore: score.optional(),
   weight: z.number().min(LIMITS.indicatorWeightMin).max(LIMITS.indicatorWeightMax),
-  /** Which way is more bubble-like; "lower" means a falling reading raises the score. */
+  /** Which way signals more crisis risk; "lower" means a falling reading raises the score. */
   direction: z.enum(['higher', 'lower']).optional(),
   trend: z.enum(['up', 'down', 'flat']).optional(),
   /** True when both fetches failed and the previous reading was carried forward. */
