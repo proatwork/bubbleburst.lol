@@ -10,7 +10,7 @@ There is a usable feed, and it is licensed on the same terms as the US bank inde
 As an indicator, an average of the European and Japanese drawdowns behaves like the US slot: coincident, with false alarms. It adds geographic breadth, and it gives the gauge its first bank-equity reading through 2007–09 (the US index on FRED starts in 2011). [judgment]
 
 ### Cited findings
-- Latest (2026-12-15), % below the 365-day high: Developed Europe **23.2**, Japan **24.5**, EM 6.3, UK 27.1, US 23.1. Europe+Japan average **23.8**.
+- Latest (2026-12-15), % below the 365-day high: Developed Europe **23.2**, Japan **24.5**, EM 6.3, UK 27.1, US 23.1. Europe+Japan average **23.8** (23.84 unrounded, score 75.4).
 - Baron, Verner & Xiong use a 30% bank-equity decline. The crash came before the panic in 74% of panic crises (69 of 93), on average 7.5 months earlier, across 46 countries. Their index data come from Datastream and Global Financial Data, both licensed. [published test; see `literature.md` Q6]
 - Drawdown readings at stress dates (% below 365-day high):
 
@@ -29,13 +29,13 @@ As an indicator, an average of the European and Japanese drawdowns behaves like 
 | 2023-03-20 | 14.9 | 15.4 | 15.2 | 30.8 |
 | 2026-12-15 | 23.2 | 24.5 | 23.8 | 23.1 |
 
-- Episodes with the Europe+Japan average ≥ 30 (the slot's crisis level): 2008 (from 14 Aug), 2010 (June), 2011–12 (Sep–May), 2016 (Feb–Apr), 2018 (Dec), 2020 (Mar), 2022 (Sep–Oct). Hits: 2008 and 2011 (euro-area banking stress). False alarms by Laeven–Valencia dating: 2016, 2018, 2020, 2022. The US slot over 2011–26 crossed 30 in 2020 and 2022, so it has the same profile. [judgment]
+- Episodes with the Europe+Japan average ≥ 30 (the slot's crisis level): 2008 (from 14 Aug), 2010 (June), 2011–12 (Sep 2011–Jan 2012, May–Jun 2012), 2016 (Feb–Aug, peak 42.0), Dec 2018–Feb 2019, 2020 (Mar, Jul–Nov), 2022 (Jul, Sep–Oct). Episode boundaries corrected after an independent re-check. Hits: 2008 and 2011 (euro-area banking stress). False alarms by Laeven–Valencia dating: 2016, 2018, 2020, 2022. The US slot over 2012–26 crossed 30 in 2020, 2022 and on 5 days in March 2023 (SVB, a hit), so it has a similar profile with one more hit. [judgment]
 - Not a leading signal in 2007: Europe first crossed a 20% drawdown on 2008-01-16, five months after the OFR FSI first exceeded 2 (2007-08-15). [judgment]
 - Weekly correlations 2012–2026: Europe+Japan vs US drawdown 0.68; vs OFR FSI 0.60. Over 2002–2026, Europe+Japan vs OFR FSI 0.73. [judgment]
 - Euro-area alternative without a licence: ECB CISS financial-intermediaries contribution, `https://data-api.ecb.europa.eu/service/data/CISS/D.U2.Z0Z.4F.EC.SS_FIN.CON?format=csvdata` (0.0402 on 2026-12-15 per the sources agent). It is a piece of the CISS, which the prior audit dropped for its 0.87 correlation with the OFR FSI, so it is not proposed. [judgment]
 
 ### Proposal
-`nonUsBankDrawdown`: average of the Developed Europe and Japan drawdowns from their own 365-day highs, calm 5 → crisis 30 (same as the US slot), trigger, weight 0.5, with the US slot cut from 1.25 to 1.0. Today: 23.8 → score 75.2. The EM index is left out: EM bank crashes in the sample (2008, 2011, 2016, 2020) all came with Europe's, and its 6.3 today would dilute a signal driven by different banks. [judgment]
+`nonUsBankDrawdown`: average of the Developed Europe and Japan drawdowns from their own 365-day highs, calm 5 → crisis 30 (same as the US slot), trigger, weight 0.5, with the US slot cut from 1.25 to 1.0. Today: 23.84 → score 75.4. The EM index is left out: EM bank crashes in the sample (2008, 2011, 2016, 2020) all came with Europe's, and its 6.3 today would dilute a signal driven by different banks. [judgment]
 
 ## Q6. Emerging markets: no new slot
 
