@@ -1,25 +1,14 @@
 {
-  "updatedAt": "2026-12-15T12:56:40Z",
-  "pressure": 66,
-  "previousPressure": 67,
-  "headline": "Pressure eases to 66 after the AI sell-off; still Stretched",
-  "summary": "The S&P 500 closed Friday 11 December at 7,066.17, up 0.3% after its 2.9% drop on Thursday and still in a correction. The basket scores 64.5; pressure is 66. [1][3][26]",
+  "updatedAt": "2026-12-16T00:56:49Z",
+  "pressure": 68,
+  "previousPressure": 66,
+  "headline": "Pressure rises to 68 as stocks slide again and the Fed hikes",
+  "summary": "The S&P 500 fell 1.15% on Monday 14 December to 6,984.58, more than 10% below its autumn high. The basket scores 66.3; pressure is 68. [28][21][22]",
   "signals": [
     {
-      "label": "Chips vs S&P 500 ratio",
-      "value": "1.297",
-      "note": "Fri 11 Dec; up from 1.248 on 10 Dec; score 57.0",
-      "trend": "up",
-      "eli5": "The main chip-maker index compared with the S&P 500. Chips are the picks and shovels of the AI boom, so this shows how much of the market's bet is riding on it.",
-      "sources": [
-        23,
-        24
-      ]
-    },
-    {
       "label": "High-yield spread",
-      "value": "376 bp",
-      "note": "Thu 10 Dec, wider from 365 bp on 9 Dec; score 42.2",
+      "value": "385 bp",
+      "note": "Mon 14 Dec, wider from 376 bp on 10 Dec; score 38.1",
       "trend": "up",
       "eli5": "The extra interest risky companies pay to borrow compared with the US government. A small gap means lenders are relaxed; a widening gap often comes just before trouble.",
       "sources": [
@@ -27,31 +16,43 @@
       ]
     },
     {
-      "label": "Nasdaq vs S&P 500 ratio",
-      "value": "3.338",
-      "note": "Fri 11 Dec, up from 3.315 on 9 Dec; score 72.4",
+      "label": "Chips vs S&P 500 ratio",
+      "value": "1.282",
+      "note": "Mon 15 Dec; down from 1.297 on 11 Dec; score 55.9",
+      "trend": "down",
+      "eli5": "The main chip-maker index compared with the S&P 500. Chips are the picks and shovels of the AI boom, so this shows how much of the market's bet is riding on it.",
+      "sources": [
+        23,
+        24
+      ]
+    },
+    {
+      "label": "Fed funds 12-month change",
+      "value": "+50 bp",
+      "note": "Target 4.00–4.25% after 10 Dec hike; score 33.3",
       "trend": "up",
+      "eli5": "How much the Fed has raised its main interest rate over the past year. Higher rates make borrowing dearer and have pricked past bubbles; a year of cuts counts as zero here.",
+      "sources": [
+        10,
+        28
+      ]
+    },
+    {
+      "label": "Nasdaq vs S&P 500 ratio",
+      "value": "3.337",
+      "note": "Mon 14 Dec, little changed from 3.338; score 72.3",
+      "trend": "flat",
       "eli5": "How the tech-heavy Nasdaq compares with the broader S&P 500. When this climbs, money is piling into tech faster than into everything else, which is what past bubbles looked like.",
       "sources": [
         21,
         22
       ]
-    },
-    {
-      "label": "Financial conditions (NFCI)",
-      "value": "-0.422",
-      "note": "Week to 4 Dec; slightly easier than -0.407; score 64.9",
-      "trend": "up",
-      "eli5": "The Chicago Fed's one-number summary of how easy money is: credit, borrowing and market stress. Below zero means easier than usual, the conditions bubbles grow in.",
-      "sources": [
-        14
-      ]
     }
   ],
   "analysis": [
-    "The basket scores 64.5: fragility 75.9, trigger 28.2, confirmation 88.3. Price to sales (3.41), household equities (48.2% of financial assets), subprime auto delinquency (6.23%), TSMC growth (59.7%) and hyperscaler capex at 115% of operating cash flow sit beyond any prior burst. The BIS credit gap (−11.3 points) and the Fed funds change over twelve months (0 bp) are calmest. [5][7][13][19][15][16][17][18][9][10]",
-    "On Thursday 10 December the S&P 500 fell 2.91% to 7,046.57, 9.9% below its 6 October record; the Nasdaq Composite lost 3.0%. Nvidia fell 5.46% after a late filing flagged possible export-control fines, and Nscale paused a data-centre build while it seeks financing. On Friday 11 December the S&P 500 edged up to 7,066.17. [1][2][3][25][26]",
-    "The 10-year yield was 4.93% and the high-yield spread 376 bp on 10 December, wider than the day before, but credit has not cracked. The 30-year auction on 10 December sold at 5.300%. Why 66: the basket is 64.5, and the unresolved AI-funding sell-off adds 2 points. [8][11][27]"
+    "The basket scores 66.3: fragility 75.8, trigger 35.4, confirmation 88.3. Price to sales (3.41), household equities (48.2% of financial assets), subprime auto delinquency (6.23%), TSMC growth (59.7%) and hyperscaler capex at 115% of operating cash flow sit beyond any prior burst. The BIS credit gap (−11.3 points) is calmest. [5][7][13][19][15][16][17][18][9]",
+    "On Monday 14 December the S&P 500 fell 1.15% to 6,984.58 and the Nasdaq Composite 1.18% to 23,308.75, both more than 10% below their autumn highs; the chip index lost 3.1% and Nvidia 3.1%. Nscale paused a US data-centre build over a funding shortfall. This follows the 2.9% fall on Thursday 10 December. [28][1][2][3][25][26]",
+    "The Fed raised its target upper bound to 4.25% on 10 December, 50 bp above a year earlier; futures price 83% odds of another quarter-point rise in January. The 10-year yield was 4.86% and the high-yield spread 385 bp, wider but not stressed. Why 68: the basket is 66.3, and the unresolved AI-funding sell-off adds 2 points. [10][8][11][28][27]"
   ],
   "sources": [
     {
@@ -100,7 +101,7 @@
       "title": "ICE BofA US High Yield Index Option-Adjusted Spread (BAMLH0A0HYM2), series CSV",
       "publisher": "FRED, Federal Reserve Bank of St. Louis",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2",
-      "date": "2026-12-10"
+      "date": "2026-12-15"
     },
     {
       "title": "Credit-to-GDP gap, United States, actual minus trend (WS_CREDIT_GAP Q.US.P.A.C)",
@@ -112,13 +113,13 @@
       "title": "Table Data - Federal Funds Target Range - Upper Limit (DFEDTARU)",
       "publisher": "FRED, Federal Reserve Bank of St. Louis",
       "url": "https://fred.stlouisfed.org/data/DFEDTARU",
-      "date": "2026-12-09"
+      "date": "2026-12-15"
     },
     {
       "title": "10-Year Treasury Constant Maturity Rate (DGS10), series CSV",
       "publisher": "FRED, Federal Reserve Bank of St. Louis",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
-      "date": "2026-12-10"
+      "date": "2026-12-15"
     },
     {
       "title": "Unemployment Rate (UNRATE), series CSV",
@@ -178,25 +179,25 @@
       "title": "NASDAQ Composite Index (NASDAQCOM), series CSV",
       "publisher": "FRED, Federal Reserve Bank of St. Louis",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM",
-      "date": "2026-12-11"
+      "date": "2026-12-15"
     },
     {
       "title": "S&P 500 (SP500), series CSV",
       "publisher": "FRED, Federal Reserve Bank of St. Louis",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500",
-      "date": "2026-12-11"
+      "date": "2026-12-15"
     },
     {
       "title": "PHLX Semiconductor Index (^SOX) daily chart data",
       "publisher": "Yahoo Finance",
       "url": "https://query1.finance.yahoo.com/v8/finance/chart/^SOX?range=5d&interval=1d",
-      "date": "2026-12-11"
+      "date": "2026-12-15"
     },
     {
       "title": "S&P 500 (^GSPC) daily chart data",
       "publisher": "Yahoo Finance",
       "url": "https://query1.finance.yahoo.com/v8/finance/chart/^GSPC?range=5d&interval=1d",
-      "date": "2026-12-11"
+      "date": "2026-12-15"
     },
     {
       "title": "Stock Market Close December 10, 2026: S&P 500 7,046.57 (−2.91%)",
@@ -215,6 +216,12 @@
       "publisher": "TheStreet Pro",
       "url": "https://pro.thestreet.com/stock-market-today/30-year-auction-tails-by-the-most-since-june-despite-strong-demand",
       "date": "2026-12-10"
+    },
+    {
+      "title": "Wall Street Falls Over 1% as AI Financing and Rate Worries Weigh on Tech and Banks",
+      "publisher": "The Boston Report",
+      "url": "https://thebostonreport.com/2026/12/15/wall-street-falls-ai-financing-rate-worries-december-14-2026/",
+      "date": "2026-12-15"
     }
   ],
   "generatedBy": "claude-sonnet-5-5",
@@ -261,14 +268,14 @@
       "id": "nasdaqToSp500Ratio",
       "label": "Nasdaq Composite ÷ S&P 500",
       "group": "fragility",
-      "value": 3.338,
+      "value": 3.337,
       "unit": "index ratio",
-      "asOf": "2026-12-11",
-      "score": 72.4,
-      "previousScore": 70.1,
+      "asOf": "2026-12-14",
+      "score": 72.3,
+      "previousScore": 72.4,
       "weight": 1,
       "direction": "higher",
-      "trend": "up",
+      "trend": "down",
       "detail": "Nasdaq Composite ÷ S&P 500 close, 11 Dec 2026, FRED",
       "eli5": "How the tech-heavy Nasdaq compares with the broader S&P 500. When this climbs, money is piling into tech faster than into everything else, which is what past bubbles looked like.",
       "sources": [
@@ -316,14 +323,14 @@
       "id": "soxToSp500Ratio",
       "label": "Semiconductor index ÷ S&P 500",
       "group": "fragility",
-      "value": 1.297,
+      "value": 1.282,
       "unit": "index ratio",
-      "asOf": "2026-12-11",
-      "score": 57.0,
-      "previousScore": 53.4,
+      "asOf": "2026-12-15",
+      "score": 55.9,
+      "previousScore": 57.0,
       "weight": 1,
       "direction": "higher",
-      "trend": "up",
+      "trend": "down",
       "detail": "PHLX Semiconductor ÷ S&P 500 close, 11 Dec 2026, Yahoo",
       "eli5": "The main chip-maker index compared with the S&P 500. Chips are the picks and shovels of the AI boom, so this shows how much of the market's bet is riding on it.",
       "sources": [
@@ -377,15 +384,15 @@
       "id": "highYieldSpread",
       "label": "US high-yield spread (ICE BofA OAS)",
       "group": "trigger",
-      "value": 376,
+      "value": 385,
       "unit": "basis points",
-      "asOf": "2026-12-10",
-      "score": 42.2,
-      "previousScore": 47.2,
+      "asOf": "2026-12-14",
+      "score": 38.1,
+      "previousScore": 42.2,
       "weight": 0.5,
       "direction": "lower",
       "trend": "down",
-      "detail": "ICE BofA US high-yield OAS, 10 Dec 2026, FRED",
+      "detail": "ICE BofA US high-yield OAS, 14 Dec, FRED",
       "eli5": "The extra interest risky companies pay to borrow compared with the US government. A small gap means lenders are relaxed; a widening gap often comes just before trouble.",
       "sources": [
         8
@@ -413,15 +420,15 @@
       "id": "fedFundsRate",
       "label": "Fed funds target, 12-month change",
       "group": "trigger",
-      "value": 0,
+      "value": 50,
       "unit": "bp (cuts clamp at 0)",
-      "asOf": "2026-12-09",
-      "score": 0,
+      "asOf": "2026-12-15",
+      "score": 33.3,
       "previousScore": 0,
       "weight": 1,
       "direction": "higher",
-      "trend": "flat",
-      "detail": "Upper bound 4.00% (FRED); 25bp hike on 9 Dec not yet listed",
+      "trend": "up",
+      "detail": "4.00–4.25% after 10 Dec hike; 3.75% a year ago, FRED",
       "eli5": "How much the Fed has raised its main interest rate over the past year. Higher rates make borrowing dearer and have pricked past bubbles; a year of cuts counts as zero here.",
       "sources": [
         10
@@ -431,15 +438,15 @@
       "id": "treasury10yYield",
       "label": "10-year Treasury yield",
       "group": "trigger",
-      "value": 4.93,
+      "value": 4.86,
       "unit": "%",
-      "asOf": "2026-12-10",
-      "score": 62.0,
-      "previousScore": 61.3,
+      "asOf": "2026-12-14",
+      "score": 57.3,
+      "previousScore": 62.0,
       "weight": 1.25,
       "direction": "higher",
-      "trend": "up",
-      "detail": "10-year Treasury constant-maturity yield, 10 Dec 2026, FRED",
+      "trend": "down",
+      "detail": "10-year constant-maturity yield, 14 Dec, FRED",
       "eli5": "The interest rate the US government pays to borrow for ten years. When it rises, safe bonds compete with shares, and expensive stocks are the first to look less attractive.",
       "sources": [
         11
@@ -502,12 +509,12 @@
   ],
   "composite": {
     "method": "weighted-mean",
-    "indicatorScore": 64.5,
-    "fragilityScore": 75.9,
-    "triggerScore": 28.2,
+    "indicatorScore": 66.3,
+    "fragilityScore": 75.8,
+    "triggerScore": 35.4,
     "confirmationScore": 88.3,
     "newsAdjustment": 2,
-    "reason": "The S&P 500 stayed in a correction after its 2.9% drop on 10 December, and the 30-year Treasury auction sold at 5.30%.",
+    "reason": "A second 1%+ fall in a week, Nscale pausing a data-centre build for lack of funding, and futures pricing 83% odds of another Fed hike.",
     "indicatorCount": 15,
     "missingCount": 0
   },
