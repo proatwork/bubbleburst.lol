@@ -4,38 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Will the AI bubble burst? 69/100, Stretched · bubbleburst.lol (redesign mockup)</title>
+<script>try { const t = localStorage.getItem('bb-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <!--
-  Redesign mockup "Membrane". Static, data copied from content/status.json of 2026-12-16T12:56:36Z
+  Redesign mockup "Membrane", v2. Static; data copied from content/status.json of 2026-12-16T12:56:36Z
   and the 135 archived readings. Every block maps to an existing field; see the notes at the bottom.
 -->
 <style>
   :root {
-    color-scheme: dark;
-    --bg: oklch(14.5% 0.025 268);
-    --bg-2: oklch(18.5% 0.03 268);
-    --bg-3: oklch(23% 0.035 268);
-    --rule: oklch(30% 0.03 268);
-    --muted: oklch(68% 0.03 268);
-    --ink-2: oklch(84% 0.02 268);
-    --ink: oklch(97% 0.01 268);
+    color-scheme: light dark;
+    --bg: light-dark(oklch(97.5% 0.008 268), oklch(14.5% 0.025 268));
+    --bg-2: light-dark(oklch(99.6% 0.003 268), oklch(18.5% 0.03 268));
+    --bg-3: light-dark(oklch(94.5% 0.012 268), oklch(23% 0.035 268));
+    --rule: light-dark(oklch(88% 0.014 268), oklch(30% 0.03 268));
+    --rule-soft: light-dark(oklch(92.5% 0.01 268), oklch(24% 0.03 268));
+    --muted: light-dark(oklch(48% 0.03 268), oklch(68% 0.03 268));
+    --ink-2: light-dark(oklch(32% 0.03 268), oklch(84% 0.02 268));
+    --ink: light-dark(oklch(18% 0.03 268), oklch(97% 0.01 268));
+    --link: light-dark(oklch(50% 0.14 245), oklch(80% 0.12 200));
+    --hot: light-dark(oklch(55% 0.18 35), oklch(80% 0.13 35));
+    --hover: light-dark(oklch(0% 0 0 / 0.035), oklch(100% 0 0 / 0.035));
+    --shadow-c: light-dark(oklch(30% 0.04 268 / 0.16), oklch(0% 0 0 / 0.45));
+    --glow-a: light-dark(oklch(90% 0.06 300 / 0.55), oklch(30% 0.08 300 / 0.45));
+    --glow-b: light-dark(oklch(92% 0.05 200 / 0.55), oklch(30% 0.07 200 / 0.35));
 
-    /* Thin-film iridescence: the only decorative colour, used on the bubble and the score. */
-    --film: conic-gradient(from 210deg, oklch(85% 0.13 200), oklch(75% 0.16 290), oklch(78% 0.17 340), oklch(88% 0.13 80), oklch(85% 0.13 200));
+    /* Thin-film iridescence: the only decorative colour, used on the bubble, the logo and the history line. */
+    --f1: light-dark(oklch(68% 0.13 210), oklch(85% 0.13 200));
+    --f2: light-dark(oklch(58% 0.18 290), oklch(75% 0.16 290));
+    --f3: light-dark(oklch(62% 0.19 345), oklch(78% 0.17 340));
+    --f4: light-dark(oklch(75% 0.15 75), oklch(88% 0.13 80));
+    --bubble-core: light-dark(oklch(99% 0.005 268), oklch(20% 0.04 268));
+    --bubble-rim: light-dark(oklch(72% 0.1 285), oklch(95% 0.05 280));
 
-    /* Bands. One family, cool to hot. */
-    --calm: oklch(78% 0.12 175);
-    --inflating: oklch(84% 0.14 90);
-    --stretched: oklch(73% 0.16 50);
-    --critical: oklch(64% 0.21 25);
-    --burst: oklch(97% 0.01 268);
+    /* Bands, cool to hot. Only the current one is at full strength. */
+    --calm: light-dark(oklch(58% 0.12 175), oklch(78% 0.12 175));
+    --inflating: light-dark(oklch(68% 0.15 80), oklch(84% 0.14 90));
+    --stretched: light-dark(oklch(62% 0.17 45), oklch(73% 0.16 50));
+    --critical: light-dark(oklch(54% 0.21 25), oklch(66% 0.21 25));
+    --burst: var(--ink);
+    --band: var(--stretched);
 
     /* Indicator groups, deliberately not band hues. */
-    --g-fragility: oklch(74% 0.15 295);
-    --g-trigger: oklch(80% 0.12 215);
-    --g-confirmation: oklch(85% 0.1 130);
+    --g-fragility: light-dark(oklch(54% 0.19 295), oklch(74% 0.15 295));
+    --g-trigger: light-dark(oklch(56% 0.13 235), oklch(80% 0.12 215));
+    --g-confirmation: light-dark(oklch(56% 0.14 140), oklch(85% 0.1 130));
 
     --display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
     --body: 'Inter', ui-sans-serif, system-ui, sans-serif;
@@ -45,20 +59,24 @@
     --gutter: clamp(1rem, 4vw, 2.5rem);
     --r: 18px;
   }
+  :root[data-theme='light'] { color-scheme: light; }
+  :root[data-theme='dark'] { color-scheme: dark; }
+
   * { box-sizing: border-box; }
   html { background: var(--bg); }
   body {
     margin: 0; color: var(--ink); font: 400 1rem/1.55 var(--body);
     background:
-      radial-gradient(60rem 40rem at 18% -10%, oklch(30% 0.08 300 / 0.45), transparent 60%),
-      radial-gradient(50rem 30rem at 95% 10%, oklch(30% 0.07 200 / 0.35), transparent 60%),
+      radial-gradient(60rem 40rem at 18% -10%, var(--glow-a), transparent 60%),
+      radial-gradient(50rem 30rem at 95% 10%, var(--glow-b), transparent 60%),
       var(--bg);
     -webkit-font-smoothing: antialiased;
   }
   a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
   .wrap { max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
   .mono { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-  sup.cite { font: 500 0.62rem var(--mono); color: oklch(80% 0.12 200); margin-left: 1px; }
+  sup.cite { font: 500 0.62rem var(--mono); color: var(--link); margin-left: 1px; }
   sup.cite a { text-decoration: none; }
   sup.cite a:hover { text-decoration: underline; }
   h2 { font: 600 clamp(1.5rem, 1.2vw + 1rem, 2rem)/1.1 var(--display); letter-spacing: -0.02em; margin: 0 0 0.35rem; }
@@ -68,49 +86,59 @@
   /* ── Top bar ───────────────────────────── */
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.1rem; border-bottom: 1px solid var(--rule); }
   .mark { display: flex; align-items: center; gap: 0.55rem; font: 800 1.15rem var(--display); letter-spacing: -0.02em; text-decoration: none; }
-  .mark i { width: 1.15rem; height: 1.15rem; border-radius: 50%; background: var(--film); box-shadow: inset 0 0 0 2px oklch(100% 0 0 / 0.25); }
+  .mark i { width: 1.15rem; height: 1.15rem; border-radius: 50%; background: conic-gradient(from 210deg, var(--f1), var(--f2), var(--f3), var(--f4), var(--f1)); box-shadow: inset 0 0 0 2px oklch(100% 0 0 / 0.3); }
   .mark b { font-weight: 400; color: var(--muted); }
   .bar nav { display: flex; gap: 1.25rem; }
   .bar nav a { text-decoration: none; color: var(--muted); font-size: 0.875rem; }
   .bar nav a:hover { color: var(--ink); }
-  .live { display: inline-flex; align-items: center; gap: 0.45rem; }
-  .live::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--calm); box-shadow: 0 0 0 4px oklch(78% 0.12 175 / 0.18); }
+  .bar-end { display: flex; align-items: center; gap: 0.9rem; }
+  .live { display: inline-flex; align-items: center; gap: 0.45rem; white-space: nowrap; }
+  .live::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--calm); box-shadow: 0 0 0 4px color-mix(in oklch, var(--calm) 20%, transparent); }
+  .theme { all: unset; cursor: pointer; font: 500 0.72rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 0.35rem 0.7rem; border: 1px solid var(--rule); border-radius: 99px; white-space: nowrap; }
+  .theme:hover { color: var(--ink); }
+  .theme:focus-visible { outline: 2px solid var(--link); }
 
   /* ── Hero ──────────────────────────────── */
   .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-block: clamp(2rem, 5vw, 4rem) 1rem; }
   .bubble-box { position: relative; aspect-ratio: 1; max-width: 32rem; width: 100%; justify-self: center; }
   .bubble-box svg { width: 100%; height: 100%; overflow: visible; }
-  .film { animation: breathe 6s ease-in-out infinite; transform-origin: 250px 250px; }
+  .film { animation: breathe 6s ease-in-out infinite; transform-origin: 250px 250px; transition: opacity 300ms; }
   @keyframes breathe { 50% { transform: scale(1.015, 0.99); } }
-  @media (prefers-reduced-motion: reduce) { .film { animation: none; } }
-  .score {
-    position: absolute; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none;
-  }
-  .score .n { font: 800 clamp(6rem, 12vw, 9.5rem)/0.85 var(--display); letter-spacing: -0.06em; }
+  #wall { transition: stroke-width 400ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .popped .film { animation: none; opacity: 0.55; }
+  @media (prefers-reduced-motion: reduce) { .film { animation: none; } #wall { transition: none; } }
+  .score { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none; }
+  .score .n { font: 800 clamp(6rem, 12vw, 9.5rem)/0.85 var(--display); letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
   .score .of { font: 500 0.8rem var(--mono); color: var(--ink-2); letter-spacing: 0.08em; margin-top: 0.4rem; }
-  .score .delta { margin-top: 0.85rem; justify-self: center; font: 500 0.75rem var(--mono); padding: 0.25rem 0.6rem; border-radius: 99px; background: oklch(64% 0.21 25 / 0.16); color: oklch(82% 0.11 35); }
+  .score .delta { margin-top: 0.85rem; justify-self: center; font: 500 0.75rem var(--mono); padding: 0.25rem 0.6rem; border-radius: 99px; }
+  .delta.up { background: color-mix(in oklch, var(--critical) 16%, transparent); color: var(--hot); }
+  .delta.down { background: color-mix(in oklch, var(--calm) 18%, transparent); color: var(--calm); }
+  .delta.flat { background: var(--bg-3); color: var(--muted); }
+  .delta:empty { display: none; }
 
   .ask { font: 600 0.95rem var(--mono); letter-spacing: 0.04em; color: var(--muted); margin: 0 0 0.6rem; }
   .answer { font: 800 clamp(2.6rem, 4.6vw + 0.5rem, 4.6rem)/0.95 var(--display); letter-spacing: -0.04em; margin: 0; }
-  .answer .band { color: var(--stretched); }
+  .answer .band { color: var(--band); }
+  .meaning:empty { display: none; }
+  .answer:has(+ .meaning:empty) { margin-bottom: 1.6rem; }
   .meaning { font: 400 clamp(1.1rem, 0.6vw + 0.95rem, 1.35rem)/1.4 var(--display); color: var(--ink-2); margin: 0.9rem 0 1.6rem; max-width: 32rem; }
   .news { border-left: 2px solid var(--rule); padding-left: 1rem; }
   .news h1 { font: 600 1.15rem/1.3 var(--body); margin: 0.35rem 0 0.4rem; letter-spacing: -0.01em; }
   .news p { margin: 0; color: var(--ink-2); font-size: 0.95rem; }
 
-  /* Band scale under the answer */
   .scale { margin-top: 2rem; }
   .scale-track { position: relative; display: grid; grid-template-columns: 25fr 25fr 25fr 24fr 1fr; gap: 3px; height: 10px; }
-  .scale-track span { border-radius: 99px; opacity: 0.35; }
+  .scale-track span { border-radius: 99px; opacity: 0.3; transition: opacity 200ms; }
   .scale-track span.on { opacity: 1; }
-  .scale-pin { position: absolute; top: -6px; width: 3px; height: 22px; border-radius: 2px; background: var(--ink); box-shadow: 0 0 0 3px var(--bg); }
+  .scale-pin { position: absolute; top: -6px; width: 3px; height: 22px; border-radius: 2px; background: var(--ink); box-shadow: 0 0 0 3px var(--bg); transition: left 400ms cubic-bezier(0.16, 1, 0.3, 1); }
   .scale-labels { display: grid; grid-template-columns: 25fr 25fr 25fr 24fr 1fr; margin-top: 0.5rem; }
+  .scale-labels span.on { color: var(--band); }
   .scale-labels span:last-child { text-align: right; white-space: nowrap; }
 
   /* ── Equation ──────────────────────────── */
   .eq { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto minmax(0, 0.8fr) auto minmax(0, 0.8fr) auto minmax(0, 0.9fr); align-items: stretch; gap: 0.6rem; margin-top: 1.25rem; }
   .eq .term { background: var(--bg-2); border: 1px solid var(--rule); border-radius: var(--r); padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.35rem; }
-  .eq .term.result { background: var(--bg-3); border-color: oklch(73% 0.16 50 / 0.6); }
+  .eq .term.result { background: var(--bg-3); border-color: color-mix(in oklch, var(--stretched) 60%, transparent); }
   .eq .op { display: grid; place-items: center; font: 400 1.6rem var(--display); color: var(--muted); }
   .eq .v { font: 800 2.1rem/1 var(--display); letter-spacing: -0.03em; }
   .eq .d { font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
@@ -121,71 +149,88 @@
 
   /* ── Signals ───────────────────────────── */
   .signals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
+  .signals.bulls { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .card { background: var(--bg-2); border: 1px solid var(--rule); border-radius: var(--r); padding: 1.1rem 1.15rem 1rem; display: flex; flex-direction: column; gap: 0.4rem; }
   .card .v { font: 800 2rem/1 var(--display); letter-spacing: -0.03em; display: flex; align-items: baseline; gap: 0.4rem; }
   .card .t { font: 500 0.9rem var(--mono); }
-  .t.up { color: oklch(78% 0.14 35); } .t.down { color: var(--calm); } .t.flat { color: var(--muted); }
+  .t.up { color: var(--hot); } .t.down { color: var(--calm); } .t.flat { color: var(--muted); }
   .card p { margin: 0; font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
   .card details { margin-top: auto; padding-top: 0.5rem; border-top: 1px dashed var(--rule); font-size: 0.82rem; color: var(--ink-2); }
   .card summary { cursor: pointer; color: var(--muted); font: 500 0.7rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; list-style: none; }
-  .card summary::before { content: '? '; color: oklch(80% 0.12 200); }
+  .card summary::-webkit-details-marker { display: none; }
+  .card summary::before { content: '? '; color: var(--link); }
   .card details[open] summary { margin-bottom: 0.35rem; }
   .card.bull { background: transparent; border-style: dashed; }
-  .signals.bulls { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
   /* ── Basket swarm ──────────────────────── */
-  .panel { background: var(--bg-2); border: 1px solid var(--rule); border-radius: calc(var(--r) + 6px); padding: clamp(1rem, 2.5vw, 1.75rem); }
-  .legend { display: flex; flex-wrap: wrap; gap: 1.1rem; margin-bottom: 0.75rem; }
+  .panel { background: var(--bg-2); border: 1px solid var(--rule); border-radius: calc(var(--r) + 6px); padding: clamp(0.9rem, 2.5vw, 1.75rem); }
+  .legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem; margin-bottom: 0.75rem; }
   .legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
   .legend i { width: 10px; height: 10px; border-radius: 50%; }
-  #swarm { width: 100%; height: auto; display: block; }
-  #swarm .dot { cursor: pointer; transition: opacity 150ms; }
+  .legend .count { margin-left: auto; }
+  #swarm, #hist { width: 100%; height: auto; display: block; overflow: visible; }
+  #swarm text, #hist text { font-family: var(--mono); font-size: 12px; fill: var(--muted); }
+  #swarm .dot { cursor: pointer; transition: opacity 150ms; outline: none; }
+  #swarm .dot:focus-visible { stroke-width: 3; }
   #swarm.dim .dot:not(.hot) { opacity: 0.25; }
-  .tip { position: fixed; z-index: 50; pointer-events: none; background: oklch(25% 0.035 268); border: 1px solid var(--rule); border-radius: 12px; padding: 0.6rem 0.75rem; max-width: 18rem; font-size: 0.8rem; box-shadow: 0 10px 30px oklch(0% 0 0 / 0.4); opacity: 0; transition: opacity 120ms; }
+  .tip { position: fixed; z-index: 50; pointer-events: none; background: var(--bg-3); border: 1px solid var(--rule); border-radius: 12px; padding: 0.6rem 0.75rem; max-width: 18rem; font-size: 0.8rem; box-shadow: 0 10px 30px var(--shadow-c); opacity: 0; transition: opacity 120ms; }
   .tip b { display: block; font-size: 0.88rem; margin-bottom: 0.15rem; }
   .rows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2rem; margin-top: 1.5rem; }
   .rows h3 { font: 500 0.72rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 0.4rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; }
-  .row { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 0.75rem; padding: 0.55rem 0; border-bottom: 1px solid oklch(30% 0.03 268 / 0.5); font-size: 0.84rem; }
-  .row:hover, .row.hot { background: oklch(100% 0 0 / 0.03); }
+  .row { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 0.75rem; padding: 0.55rem 0.35rem; margin-inline: -0.35rem; border-bottom: 1px solid var(--rule-soft); font-size: 0.84rem; border-radius: 6px; }
+  .row:hover, .row.hot { background: var(--hover); }
   .row .l { color: var(--ink-2); }
   .row .s { font: 600 0.84rem var(--mono); text-align: right; }
   .row .x { grid-column: 1 / -1; display: flex; align-items: center; gap: 0.6rem; color: var(--muted); font-size: 0.75rem; }
   .row .x .bar2 { flex: 1; height: 3px; background: var(--rule); border-radius: 99px; overflow: hidden; }
   .row .x .bar2 i { display: block; height: 100%; }
-  .row .flag { font: 500 0.62rem var(--mono); color: oklch(82% 0.11 35); text-transform: uppercase; letter-spacing: 0.05em; }
+  .row .flag { font: 500 0.62rem var(--mono); color: var(--hot); text-transform: uppercase; letter-spacing: 0.05em; }
 
   /* ── History ───────────────────────────── */
   .hist-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; }
-  .seg { display: inline-flex; background: var(--bg-2); border: 1px solid var(--rule); border-radius: 99px; padding: 3px; }
+  .seg { display: inline-flex; background: var(--bg-2); border: 1px solid var(--rule); border-radius: 99px; padding: 3px; margin-bottom: 0.75rem; }
   .seg button { all: unset; cursor: pointer; font: 500 0.75rem var(--mono); padding: 0.35rem 0.8rem; border-radius: 99px; color: var(--muted); }
   .seg button[aria-pressed='true'] { background: var(--bg-3); color: var(--ink); }
-  .seg button:focus-visible { outline: 2px solid oklch(80% 0.12 200); }
-  #hist { width: 100%; height: auto; display: block; }
+  .seg button:focus-visible { outline: 2px solid var(--link); }
 
   /* ── Analysis + sources ───────────────── */
   .read { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); }
   .read article p:not(.mono) { font: 400 1.05rem/1.7 var(--body); color: var(--ink-2); margin: 0 0 1.1rem; max-width: 40rem; }
-  .read article p:first-of-type::first-line { color: var(--ink); font-weight: 500; }
+  .read article p:not(.mono):first-of-type::first-line { color: var(--ink); font-weight: 500; }
   .src details { background: var(--bg-2); border: 1px solid var(--rule); border-radius: var(--r); padding: 1rem 1.15rem; }
   .src summary { cursor: pointer; font: 600 1rem var(--display); }
   .src summary .mono { margin-left: 0.5rem; }
-  .src ol { margin: 0.75rem 0 0; padding-left: 1.4rem; font-size: 0.8rem; color: var(--muted); max-height: 26rem; overflow: auto; }
-  .src li { margin-bottom: 0.55rem; }
-  .src li a { color: var(--ink-2); }
+  .src ol { margin: 0.75rem 0 0; padding-left: 1.6rem; font-size: 0.8rem; color: var(--muted); max-height: 28rem; overflow: auto; }
+  .src li { margin-bottom: 0.6rem; }
+  .src li a { color: var(--ink-2); text-decoration-color: var(--rule); text-underline-offset: 2px; }
+  .src li a:hover { text-decoration-color: currentColor; }
+  .src li:target { background: var(--hover); outline: 1px solid var(--link); border-radius: 4px; }
   .pubs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.9rem; }
   .pubs span { font-size: 0.72rem; padding: 0.2rem 0.55rem; border-radius: 99px; border: 1px solid var(--rule); color: var(--muted); }
 
   footer { margin-top: 4rem; border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 0.8rem; color: var(--muted); }
+  footer .end { margin-left: auto; }
 
-  .note { margin-top: 3rem; padding: 1rem 1.2rem; border: 1px dashed oklch(80% 0.12 200 / 0.5); border-radius: var(--r); font-size: 0.82rem; color: var(--muted); }
+  .note { margin-block: 1rem 6rem; padding: 1rem 1.2rem; border: 1px dashed color-mix(in oklch, var(--link) 50%, transparent); border-radius: var(--r); font-size: 0.82rem; color: var(--muted); }
   .note b { color: var(--ink-2); }
+  .note code { font-size: 0.78rem; }
+
+  /* Mockup-only control: preview the hero at any pressure. Not part of the design. */
+  .mock { position: fixed; right: 1rem; bottom: 1rem; z-index: 60; background: var(--bg-3); border: 1px dashed var(--link); border-radius: 14px; box-shadow: 0 10px 30px var(--shadow-c); font-size: 0.8rem; max-width: calc(100vw - 2rem); }
+  .mock summary { cursor: pointer; padding: 0.55rem 0.85rem; font: 500 0.7rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--link); }
+  .mock .in { padding: 0 0.85rem 0.85rem; display: grid; gap: 0.5rem; width: 17rem; max-width: 100%; }
+  .mock .r { display: flex; align-items: center; gap: 0.6rem; }
+  .mock input { flex: 1; accent-color: var(--band); }
+  .mock output { font: 600 0.9rem var(--mono); width: 2.2rem; text-align: right; }
+  .mock .presets { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  .mock button { all: unset; cursor: pointer; font: 500 0.68rem var(--mono); padding: 0.2rem 0.5rem; border: 1px solid var(--rule); border-radius: 99px; color: var(--muted); }
+  .mock button:hover { color: var(--ink); }
 
   @media (max-width: 960px) {
     .hero { grid-template-columns: 1fr; }
     .bubble-box { max-width: 22rem; }
     .eq { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .eq .op { display: none; }
-    .eq .bracket { display: none; }
+    .eq .op, .eq .bracket { display: none; }
     .signals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .signals.bulls { grid-template-columns: 1fr; }
     .rows { grid-template-columns: 1fr; }
@@ -194,6 +239,8 @@
   }
   @media (max-width: 520px) {
     .eq, .signals { grid-template-columns: 1fr; }
+    .live { display: none; }
+    .legend .count { margin-left: 0; flex-basis: 100%; }
   }
 </style>
 </head>
@@ -208,53 +255,55 @@
       <a href="#history">History</a>
       <a href="#sources">Sources</a>
     </nav>
-    <span class="mono live">16 Dec · 12:56 UTC</span>
+    <div class="bar-end">
+      <span class="mono live">16 Dec · 12:56 UTC</span>
+      <button class="theme" id="theme" type="button">◐ Auto</button>
+    </div>
   </header>
 
   <!-- ── Hero: the bubble is the gauge ── -->
   <div class="hero">
-    <div class="bubble-box">
+    <div class="bubble-box" id="bubble">
       <svg viewBox="0 0 500 500" role="img" aria-labelledby="bubble-title">
-        <title id="bubble-title">Pressure 69 out of 100, in the Stretched band. The bubble's wall is drawn thinner as pressure rises.</title>
+        <title id="bubble-title"></title>
         <defs>
           <radialGradient id="body" cx="50%" cy="50%" r="50%">
-            <stop offset="70%" stop-color="oklch(20% 0.04 268)" stop-opacity="0.15"/>
-            <stop offset="93%" stop-color="oklch(80% 0.1 280)" stop-opacity="0.22"/>
-            <stop offset="100%" stop-color="oklch(95% 0.05 280)" stop-opacity="0.5"/>
+            <stop offset="70%" style="stop-color:var(--bubble-core)" stop-opacity="0.15"/>
+            <stop offset="93%" style="stop-color:var(--bubble-rim)" stop-opacity="0.22"/>
+            <stop offset="100%" style="stop-color:var(--bubble-rim)" stop-opacity="0.5"/>
           </radialGradient>
           <linearGradient id="film" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="oklch(85% 0.13 200)"/>
-            <stop offset="35%" stop-color="oklch(75% 0.16 290)"/>
-            <stop offset="65%" stop-color="oklch(78% 0.17 340)"/>
-            <stop offset="100%" stop-color="oklch(88% 0.13 80)"/>
+            <stop offset="0%" style="stop-color:var(--f1)"/>
+            <stop offset="35%" style="stop-color:var(--f2)"/>
+            <stop offset="65%" style="stop-color:var(--f3)"/>
+            <stop offset="100%" style="stop-color:var(--f4)"/>
           </linearGradient>
           <radialGradient id="shine" cx="35%" cy="28%" r="22%">
             <stop offset="0%" stop-color="white" stop-opacity="0.75"/>
             <stop offset="100%" stop-color="white" stop-opacity="0"/>
           </radialGradient>
         </defs>
-        <!-- band ring: 0–100 mapped to 300° starting at bottom-left -->
         <g id="ring" fill="none" stroke-width="7" stroke-linecap="round"></g>
         <g id="ring-ticks"></g>
         <g class="film">
           <circle cx="250" cy="250" r="180" fill="url(#body)"/>
-          <!-- wall thickness = 2 + (100 - pressure) / 8 → 69 gives ≈ 5.9px; 100 would be a hairline -->
-          <circle id="wall" cx="250" cy="250" r="180" fill="none" stroke="url(#film)" stroke-width="5.9" opacity="0.9"/>
+          <!-- wall thickness = 1 + (100 − pressure) / 7: 69 → 5.4, 0 → 15.3, 100 → a broken hairline -->
+          <circle id="wall" cx="250" cy="250" r="180" fill="none" stroke="url(#film)" stroke-width="5.4" opacity="0.9"/>
           <ellipse cx="185" cy="160" rx="58" ry="36" fill="url(#shine)" transform="rotate(-32 185 160)"/>
           <circle cx="335" cy="352" r="9" fill="white" opacity="0.25"/>
         </g>
       </svg>
       <div class="score" aria-hidden="true">
-        <div class="n">69</div>
+        <div class="n" id="p-n">69</div>
         <div class="of">OF 100 · PRESSURE</div>
-        <div class="delta">▲ 1 since last reading</div>
+        <div class="delta" id="p-delta"></div>
       </div>
     </div>
 
     <div>
       <p class="ask">Will the AI bubble burst?</p>
-      <p class="answer">Not yet.<br>It's <span class="band">stretched.</span></p>
-      <p class="meaning">Most classic bubble signals are flashing. Timing is the open question.</p>
+      <p class="answer" id="p-answer">Not yet.<br>It's <span class="band">stretched.</span></p>
+      <p class="meaning" id="p-meaning">Most classic bubble signals are flashing. Timing is the open question.</p>
 
       <div class="news">
         <span class="mono">Today · 16 Dec 2026</span>
@@ -263,16 +312,16 @@
       </div>
 
       <div class="scale" aria-hidden="true">
-        <div class="scale-track">
-          <span style="background:var(--calm)"></span>
-          <span style="background:var(--inflating)"></span>
-          <span class="on" style="background:var(--stretched)"></span>
-          <span style="background:var(--critical)"></span>
-          <span style="background:var(--burst)"></span>
-          <i class="scale-pin" style="left:calc(69% - 1.5px)"></i>
+        <div class="scale-track" id="scale-track">
+          <span data-band="calm" style="background:var(--calm)"></span>
+          <span data-band="inflating" style="background:var(--inflating)"></span>
+          <span data-band="stretched" style="background:var(--stretched)"></span>
+          <span data-band="critical" style="background:var(--critical)"></span>
+          <span data-band="burst" style="background:var(--burst)"></span>
+          <i class="scale-pin" id="scale-pin"></i>
         </div>
-        <div class="scale-labels mono">
-          <span>Calm</span><span>Inflating</span><span style="color:var(--stretched)">Stretched</span><span>Critical</span><span>Pop</span>
+        <div class="scale-labels mono" id="scale-labels">
+          <span data-band="calm">Calm</span><span data-band="inflating">Inflating</span><span data-band="stretched">Stretched</span><span data-band="critical">Critical</span><span data-band="burst">Pop</span>
         </div>
       </div>
     </div>
@@ -330,25 +379,25 @@
     <div class="signals">
       <div class="card">
         <span class="mono">High-yield spread</span>
-        <span class="v">385 bp <span class="t up">↑</span></span>
+        <span class="v">385 bp <span class="t up" aria-label="up">↑</span></span>
         <p>Mon 14 Dec, wider from 376 bp on 10 Dec · score 38.1<sup class="cite"><a href="#s8">8</a></sup></p>
         <details><summary>What is this</summary>The extra interest risky companies pay to borrow compared with the US government. A small gap means lenders are relaxed; a widening gap often comes just before trouble.</details>
       </div>
       <div class="card">
         <span class="mono">Chips vs S&amp;P 500</span>
-        <span class="v">1.282 <span class="t flat">→</span></span>
+        <span class="v">1.282 <span class="t flat" aria-label="flat">→</span></span>
         <p>Tue 15 Dec; unchanged from 14 Dec · score 55.9<sup class="cite"><a href="#s23">23</a> <a href="#s24">24</a></sup></p>
         <details><summary>What is this</summary>The main chip-maker index compared with the S&amp;P 500. Chips are the picks and shovels of the AI boom, so this shows how much of the market's bet is riding on it.</details>
       </div>
       <div class="card">
         <span class="mono">Fed funds, 12-mo change</span>
-        <span class="v">+50 bp <span class="t up">↑</span></span>
+        <span class="v">+50 bp <span class="t up" aria-label="up">↑</span></span>
         <p>Target 4.00–4.25% after 10 Dec hike · score 33.3<sup class="cite"><a href="#s10">10</a></sup></p>
         <details><summary>What is this</summary>How much the Fed has raised its main interest rate over the past year. Higher rates make borrowing dearer and have pricked past bubbles; a year of cuts counts as zero here.</details>
       </div>
       <div class="card">
         <span class="mono">Nasdaq vs S&amp;P 500</span>
-        <span class="v">3.352 <span class="t up">↑</span></span>
+        <span class="v">3.352 <span class="t up" aria-label="up">↑</span></span>
         <p>Tue 15 Dec; up from 3.337 on 14 Dec · score 73.7<sup class="cite"><a href="#s21">21</a> <a href="#s22">22</a></sup></p>
         <details><summary>What is this</summary>How the tech-heavy Nasdaq compares with the broader S&amp;P 500. When this climbs, money is piling into tech faster than into everything else, which is what past bubbles looked like.</details>
       </div>
@@ -364,9 +413,9 @@
         <span><i style="background:var(--g-fragility)"></i>Fragility</span>
         <span><i style="background:var(--g-trigger)"></i>Trigger</span>
         <span><i style="background:var(--g-confirmation)"></i>Confirmation</span>
-        <span style="margin-left:auto">6 of 15 at a pre-burst level</span>
+        <span class="count">6 of 15 at a pre-burst level</span>
       </div>
-      <svg id="swarm" viewBox="0 0 1000 300" role="img" aria-label="Fifteen indicators plotted by score from 0 to 100. The list below gives every value."></svg>
+      <svg id="swarm" role="img" aria-label="Fifteen indicators plotted by score from 0 to 100. The list below gives every value."></svg>
       <div class="rows" id="rows"></div>
     </div>
   </section>
@@ -378,17 +427,17 @@
     <div class="signals bulls">
       <div class="card bull">
         <span class="mono">S&amp;P 500 forward P/E</span>
-        <span class="v">17.7 <span class="t down">↓</span></span>
+        <span class="v">17.7 <span class="t down" aria-label="down">↓</span></span>
         <p>Below the 10-year average of 19.1 and 5-year 19.8<sup class="cite"><a href="#s20">20</a></sup></p>
       </div>
       <div class="card bull">
         <span class="mono">S&amp;P 500 Q3 earnings growth</span>
-        <span class="v">+31.4% <span class="t up">↑</span></span>
+        <span class="v">+31.4% <span class="t up" aria-label="up">↑</span></span>
         <p>Blended, 88% reported; third straight quarter above 25%<sup class="cite"><a href="#s20">20</a></sup></p>
       </div>
       <div class="card bull">
         <span class="mono">TSMC November revenue</span>
-        <span class="v">+63.5% <span class="t up">↑</span></span>
+        <span class="v">+63.5% <span class="t up" aria-label="up">↑</span></span>
         <p>NT$561.9bn; 2026 revenue to date up 45.3% on 2025<sup class="cite"><a href="#s19">19</a></sup></p>
       </div>
     </div>
@@ -399,16 +448,16 @@
     <div class="hist-head">
       <div>
         <h2>Pressure over time</h2>
-        <p class="lede" style="margin-bottom:0.75rem">135 readings since 13 Oct 2026, two a day. Hover for any reading; each one has its own archived page.</p>
+        <p class="lede" style="margin-bottom:0.75rem">135 readings since 13 Oct 2026, two a day. Hover or tap the line for any reading.</p>
       </div>
       <div class="seg" role="group" aria-label="Range">
-        <button aria-pressed="false" data-days="7">7D</button>
-        <button aria-pressed="false" data-days="30">30D</button>
-        <button aria-pressed="true" data-days="0">All</button>
+        <button type="button" aria-pressed="false" data-days="7">7D</button>
+        <button type="button" aria-pressed="false" data-days="30">30D</button>
+        <button type="button" aria-pressed="true" data-days="0">All</button>
       </div>
     </div>
     <div class="panel">
-      <svg id="hist" viewBox="0 0 1000 345" role="img" aria-label="Line chart of the pressure score over time, between 64 and 78, now 69."></svg>
+      <svg id="hist" role="img" aria-label="Line chart of the pressure score over time, between 65 and 81, now 69."></svg>
     </div>
   </section>
 
@@ -424,7 +473,7 @@
       </article>
       <aside class="src" id="sources">
         <details>
-          <summary>25 sources <span class="mono">every claim links to one</span></summary>
+          <summary><span id="src-count"></span> sources <span class="mono">every claim links to one</span></summary>
           <ol id="srclist"></ol>
         </details>
         <div class="pubs" id="pubs"></div>
@@ -436,21 +485,37 @@
     <span>bubbleburst.lol · refreshed twice a day</span>
     <span>Written by Claude from the sources above</span>
     <span>Not financial advice</span>
-    <span style="margin-left:auto">Vibed by proatwork</span>
+    <span class="end">Vibed by proatwork</span>
   </footer>
 
   <div class="note">
-    <b>Mockup notes.</b> Static file, data copied from the 16 Dec 12:56 UTC reading. Every block maps to an existing field:
-    answer line ← band label + <code>BANDS.meaning</code> · news block ← <code>headline</code>, <code>summary</code> ·
+    <b>Mockup notes (v2).</b> Static file; data copied from the 16 Dec 12:56 UTC reading. Every block maps to an existing field:
+    answer line ← fixed copy per band (<code>BAND_COPY</code> in the script) + <code>BANDS.meaning</code> · news block ← <code>headline</code>, <code>summary</code> ·
     sum strip ← <code>composite</code> · signals ← <code>signals</code> · bubbles ← <code>indicators</code> ·
-    bull case ← <code>fundamentals</code> · read ← <code>analysis</code>. The "Not yet." prefix is new copy: it would be fixed text per band, not model output.
+    bull case ← <code>fundamentals</code> · read ← <code>analysis</code> · sources ← <code>sources</code>.
+    The theme button cycles auto → light → dark. Use the floating “Mockup controls” to see the hero in every band.
   </div>
 </div>
 
 <div class="tip" id="tip" role="tooltip"></div>
 
+<details class="mock">
+  <summary>Mockup controls</summary>
+  <div class="in">
+    <label class="r"><span class="mono">Pressure</span><input type="range" id="pv" min="0" max="100" value="69"><output id="pvo">69</output></label>
+    <div class="presets">
+      <button type="button" data-p="12">Calm 12</button>
+      <button type="button" data-p="38">Inflating 38</button>
+      <button type="button" data-p="69">Today 69</button>
+      <button type="button" data-p="86">Critical 86</button>
+      <button type="button" data-p="100">Burst 100</button>
+    </div>
+  </div>
+</details>
+
 <script>
 // ── Data copied from content/status.json (2026-12-16T12:56:36Z) ──
+const NOW = { pressure: 69, previous: 68 };
 const IND = [
   ["S&P 500 Shiller CAPE ratio","fragility",36.44,"ratio",71.5,1.5,"carried forward"],
   ["S&P 500 price to sales","fragility",3.41,"ratio",100,1,"carried forward"],
@@ -468,36 +533,93 @@ const IND = [
   ["Subprime auto delinquency","confirmation",6.23,"% 60+ days",100,0.5],
   ["Chicago Fed NFCI","confirmation",-0.42,"index",64.9,0.5],
 ].map(([label,group,value,unit,score,weight,flag],i)=>({i,label,group,value,unit,score,weight,flag}));
-
 const HIST = [["2026-10-13T00:50",72,null],["2026-10-13T00:57",73,null],["2026-10-13T01:05",73,null],["2026-10-13T07:46",76,null],["2026-10-13T08:59",77,null],["2026-10-13T19:21",78,null],["2026-10-13T22:51",78,null],["2026-10-13T23:41",78,73.6],["2026-10-15T00:27",79,72.8],["2026-10-15T21:56",81,71.7],["2026-10-16T00:57",81,71.7],["2026-10-16T12:58",81,71.7],["2026-10-17T00:59",80,70.9],["2026-10-17T12:57",80,70.9],["2026-10-18T00:56",80,70.9],["2026-10-18T12:58",80,70.9],["2026-10-19T00:05",80,70.9],["2026-10-19T00:57",80,70.9],["2026-10-19T12:59",80,70.9],["2026-10-20T00:57",77,71.5],["2026-10-20T12:58",77,71.5],["2026-10-21T00:57",75,71.3],["2026-10-21T12:58",75,71.3],["2026-10-22T00:57",73,71.7],["2026-10-22T12:57",73,71.7],["2026-10-23T00:57",72,69.5],["2026-10-23T12:57",72,69.5],["2026-10-24T00:57",72,69.5],["2026-10-24T13:01",72,69.6],["2026-10-25T00:56",72,69.6],["2026-10-25T12:57",72,69.6],["2026-10-26T00:57",72,69.6],["2026-10-26T13:19",72,69.6],["2026-10-27T00:59",72,70],["2026-10-27T13:00",72,70],["2026-10-28T00:56",72,70.6],["2026-10-28T13:00",72,70.6],["2026-10-29T00:59",72,71.2],["2026-10-29T13:15",72,71.2],["2026-10-30T00:57",71,70.4],["2026-10-30T12:57",71,70.4],["2026-10-31T00:59",71,69],["2026-10-31T12:56",71,69],["2026-11-01T00:57",71,69],["2026-11-01T12:57",71,69],["2026-11-02T00:57",71,69],["2026-11-02T13:19",71,69],["2026-11-03T00:58",69,68.1],["2026-11-03T12:57",69,68.1],["2026-11-04T00:57",69,68.6],["2026-11-04T12:57",69,68.6],["2026-11-05T00:57",69,68.2],["2026-11-05T13:00",69,68.2],["2026-11-07T12:57",70,66.7],["2026-11-08T00:58",70,66.7],["2026-11-08T12:56",70,66.7],["2026-11-09T00:56",70,66.7],["2026-11-09T12:59",70,66.7],["2026-11-10T01:05",69,67.7],["2026-11-10T12:58",69,67.7],["2026-11-11T00:58",69,68.4],["2026-11-11T12:57",69,68.4],["2026-11-12T00:56",69,69],["2026-11-12T13:01",69,69],["2026-11-12T14:34",69,69],["2026-11-12T14:57",69,69],["2026-11-13T00:57",69,69],["2026-11-13T13:33",71,69.5],["2026-11-14T00:57",71,69.6],["2026-11-14T12:56",71,69.6],["2026-11-15T00:56",71,69.6],["2026-11-15T12:56",71,69.6],["2026-11-16T00:56",71,69.6],["2026-11-16T12:59",71,69.6],["2026-11-17T00:59",72,68.7],["2026-11-17T12:57",72,68.7],["2026-11-18T01:05",70,68.2],["2026-11-18T12:56",70,68.2],["2026-11-19T00:56",70,67.8],["2026-11-19T12:57",70,67.8],["2026-11-20T00:57",71,67.6],["2026-11-20T12:57",71,67.6],["2026-11-21T01:05",73,65.1],["2026-11-21T12:56",73,65.1],["2026-11-22T00:57",73,65.1],["2026-11-22T12:56",73,65.1],["2026-11-23T00:56",73,65.1],["2026-11-23T12:56",73,65.1],["2026-11-24T00:57",73,65.1],["2026-11-24T12:57",73,64.7],["2026-11-25T00:59",71,64.9],["2026-11-25T12:59",71,64.9],["2026-11-26T00:57",71,64.6],["2026-11-26T12:57",71,64.6],["2026-11-27T00:58",71,64.6],["2026-11-27T12:59",69,64.7],["2026-11-28T00:56",65,64],["2026-11-28T12:57",65,64],["2026-11-29T00:57",65,64],["2026-11-29T12:57",65,64],["2026-11-30T00:57",65,64],["2026-11-30T12:57",65,64],["2026-12-01T00:57",65,64],["2026-12-01T12:57",65,64],["2026-12-02T00:57",65,64.3],["2026-12-02T12:57",65,64.3],["2026-12-02T12:59",65,64.3],["2026-12-03T00:57",65,65.3],["2026-12-03T12:58",65,65.3],["2026-12-04T00:57",65,65.3],["2026-12-04T12:56",65,65.3],["2026-12-05T00:56",69,65.8],["2026-12-05T12:57",69,65.8],["2026-12-06T00:56",69,65.8],["2026-12-06T12:56",69,65.8],["2026-12-07T00:56",69,65.8],["2026-12-07T12:56",69,65.8],["2026-12-08T00:57",69,65.8],["2026-12-08T12:56",69,65.8],["2026-12-09T00:56",69,65.8],["2026-12-09T12:57",66,64.5],["2026-12-10T00:59",66,64.9],["2026-12-10T12:56",66,64.9],["2026-12-11T00:56",67,64.2],["2026-12-11T12:56",67,64.2],["2026-12-12T00:58",67,64.2],["2026-12-12T12:57",67,64.2],["2026-12-13T00:56",66,64.5],["2026-12-13T12:56",66,64.5],["2026-12-14T00:56",66,64.5],["2026-12-14T12:56",66,64.5],["2026-12-15T00:56",66,64.5],["2026-12-15T12:56",66,64.5],["2026-12-16T00:56",68,66.3],["2026-12-16T12:56",69,66.5]]; // [timestamp, pressure, basket]
+const SRC = [["Stock Market Today, Dec. 15: Why Nvidia Stock Plunged Today as AMD and Broadcom Bucked the Semiconductor Sell-Off","The Motley Fool","https://www.fool.com/coverage/stock-market-today/2026/12/15/stock-market-today-dec-15-why-nvidia-stock-plunged-today-as-amd-and-broadcom-bucked-the-semiconductor-sell-off/","2026-12-15"],["Stock Market Today, Dec. 15: Oracle's Gains Aren't Enough to Overcome Sticky Inflation Data","The Motley Fool","https://fool.com/coverage/stock-market-today/2026/12/15/stock-market-today-dec-15-oracle-s-surge-isn-t-enough-to-overcome-sticky-inflation-data/","2026-12-15"],["Nasdaq Falls 0.87% to 23,106.43 as Nvidia Slides to a 2026 Low Despite Oracle's 10% Jump","BBN Times","https://www.bbntimes.com/technology/nasdaq-falls-0-87-to-23-106-43-as-nvidia-slides-to-a-2026-low-despite-oracle-s-10-jump","2026-12-15"],["Shiller PE Ratio","multpl.com","https://www.multpl.com/shiller-pe","2026-11-20"],["S&P 500 Price to Sales Ratio","multpl.com","https://www.multpl.com/s-p-500-price-to-sales","2026-11-20"],["Margin Statistics: debit balances in customers' securities margin accounts (xlsx)","FINRA","https://www.finra.org/sites/default/files/2021-03/margin-statistics.xlsx","2026-11-27"],["Table Data - Households and Nonprofit Organizations; Directly and Indirectly Held Corporate Equities as a Percentage of Financial Assets (BOGZ1FL153064486Q)","FRED, Federal Reserve Bank of St. Louis","https://fred.stlouisfed.org/data/BOGZ1FL153064486Q","2026-12-11"],["ICE BofA US High Yield Index Option-Adjusted Spread (BAMLH0A0HYM2), series CSV","FRED, Federal Reserve Bank of St. Louis","https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2","2026-12-15"],["Credit-to-GDP gap, United States, actual minus trend (WS_CREDIT_GAP Q.US.P.A.C)","Bank for International Settlements","https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CREDIT_GAP/1.0/Q.US.P.A.C?format=csv&lastNObservations=1","2026-12-15"],["Table Data - Federal Funds Target Range - Upper Limit (DFEDTARU)","FRED, Federal Reserve Bank of St. Louis","https://fred.stlouisfed.org/data/DFEDTARU","2026-12-15"],["10-Year Treasury Constant Maturity Rate (DGS10), series CSV","FRED, Federal Reserve Bank of St. Louis","https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10","2026-12-15"],["Unemployment Rate (UNRATE), series CSV","FRED, Federal Reserve Bank of St. Louis","https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE","2026-12-04"],["United States Car Loan Delinquency (Fitch subprime 60+ day index)","Trading Economics","https://tradingeconomics.com/united-states/car-loan-delinquency","2026-11-13"],["Chicago Fed National Financial Conditions Index (NFCI), series CSV","FRED, Federal Reserve Bank of St. Louis","https://fred.stlouisfed.org/graph/fredgraph.csv?id=NFCI","2026-12-04"],["XBRL company concept: Microsoft capex and operating cash flow (CIK 0000789019), 10-Q","U.S. Securities and Exchange Commission","https://data.sec.gov/api/xbrl/companyconcept/CIK0000789019/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json","2026-10-28"],["XBRL company concept: Alphabet capex and operating cash flow (CIK 0001652044), 10-Q","U.S. Securities and Exchange Commission","https://data.sec.gov/api/xbrl/companyconcept/CIK0001652044/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json","2026-10-29"],["XBRL company concept: Amazon purchases of property and equipment (CIK 0001018724), 10-Q","U.S. Securities and Exchange Commission","https://data.sec.gov/api/xbrl/companyconcept/CIK0001018724/us-gaap/PaymentsToAcquireProductiveAssets.json","2026-10-30"],["XBRL company concept: Meta Platforms capex and operating cash flow (CIK 0001326801), 10-Q","U.S. Securities and Exchange Commission","https://data.sec.gov/api/xbrl/companyconcept/CIK0001326801/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json","2026-10-22"],["Monthly Revenue 2026","TSMC Investor Relations","https://investor.tsmc.com/english/monthly-revenue/2026","2026-12-10"],["FactSet Earnings Insight, November 6, 2026","FactSet Research Systems","https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_110626.pdf","2026-11-06"],["NASDAQ Composite Index (NASDAQCOM), series CSV","FRED, Federal Reserve Bank of St. Louis","https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM","2026-12-15"],["S&P 500 (SP500), series CSV","FRED, Federal Reserve Bank of St. Louis","https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500","2026-12-15"],["PHLX Semiconductor Index (^SOX) daily chart data","Yahoo Finance","https://query1.finance.yahoo.com/v8/finance/chart/^SOX?range=5d&interval=1d","2026-12-15"],["S&P 500 (^GSPC) daily chart data","Yahoo Finance","https://query1.finance.yahoo.com/v8/finance/chart/^GSPC?range=5d&interval=1d","2026-12-15"],["Nvidia halts China shipments of several AI chips that meet U.S. export rules: Reuters","CNBC","https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html","2026-12-15"]];   // [title, publisher, url, date]
 
+// Bands as in src/lib/bands.ts; the answer copy is new and fixed per band.
 const BANDS = [
-  {id:'calm',min:0,max:24,c:'var(--calm)'},
-  {id:'inflating',min:25,max:49,c:'var(--inflating)'},
-  {id:'stretched',min:50,max:74,c:'var(--stretched)'},
-  {id:'critical',min:75,max:99,c:'var(--critical)'},
+  { id: 'calm', label: 'Calm', min: 0, max: 24, meaning: 'Prices roughly track earnings. Nothing to pop.' },
+  { id: 'inflating', label: 'Inflating', min: 25, max: 49, meaning: 'Spending and valuations are running ahead of revenue.' },
+  { id: 'stretched', label: 'Stretched', min: 50, max: 74, meaning: 'Most classic bubble signals are flashing. Timing is the open question.' },
+  { id: 'critical', label: 'Critical', min: 75, max: 99, meaning: 'Cracks are visible. One trigger could do it.' },
+  { id: 'burst', label: 'Burst', min: 100, max: 100, meaning: 'It popped.' },
 ];
-const GC = {fragility:'var(--g-fragility)',trigger:'var(--g-trigger)',confirmation:'var(--g-confirmation)'};
+const BAND_COPY = {
+  calm: ['No.', "It's", 'calm.'],
+  inflating: ['Not soon.', "It's", 'inflating.'],
+  stretched: ['Not yet.', "It's", 'stretched.'],
+  critical: ['It could.', "It's", 'critical.'],
+  burst: ['Yes.', 'It', 'popped.'],
+};
+const bandFor = p => BANDS.find(b => p >= b.min && p <= b.max);
+const GC = { fragility: 'var(--g-fragility)', trigger: 'var(--g-trigger)', confirmation: 'var(--g-confirmation)' };
 const NS = 'http://www.w3.org/2000/svg';
 const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent && parent.appendChild(n); return n; };
+const txt = (parent, x, y, s, attrs = {}) => { const t = el('text', { x, y, ...attrs }, parent); t.textContent = s; return t; };
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const fmt = v => Math.abs(v) >= 100 ? v.toFixed(0) : Math.abs(v) >= 10 ? v.toFixed(1) : v.toFixed(2);
 
-// ── Band ring around the bubble ──
+// ── Theme: auto → light → dark ──
 (() => {
-  const g = document.getElementById('ring'), t = document.getElementById('ring-ticks');
-  const R = 222, start = 120, sweep = 300; // degrees, clockwise from +x
-  const pt = (p, r = R) => { const a = (start + sweep * p / 100) * Math.PI / 180; return [250 + r * Math.cos(a), 250 + r * Math.sin(a)]; };
-  const arc = (a, b) => { const [x1,y1] = pt(a), [x2,y2] = pt(b); return `M${x1} ${y1} A${R} ${R} 0 ${sweep*(b-a)/100 > 180 ? 1 : 0} 1 ${x2} ${y2}`; };
-  for (const b of BANDS) el('path', { d: arc(b.min + 0.8, b.max + 0.2), stroke: b.c, opacity: b.id === 'stretched' ? 1 : 0.3 }, g);
-  const [px, py] = pt(69), [ix, iy] = pt(69, R - 22);
-  el('line', { x1: ix, y1: iy, x2: px, y2: py, stroke: 'var(--ink)', 'stroke-width': 3, 'stroke-linecap': 'round' }, t);
-  el('circle', { cx: px, cy: py, r: 8, fill: 'var(--ink)', stroke: 'var(--bg)', 'stroke-width': 4 }, t);
-  for (const v of [0, 25, 50, 75, 100]) { const [x, y] = pt(v, R + 22); const tx = el('text', { x, y: y + 4, 'text-anchor': 'middle', fill: 'var(--muted)', 'font-family': 'JetBrains Mono, monospace', 'font-size': 12 }, t); tx.textContent = v; }
+  const btn = document.getElementById('theme'), root = document.documentElement;
+  const order = ['auto', 'light', 'dark'], label = { auto: '◐ Auto', light: '☀ Light', dark: '☾ Dark' };
+  const show = () => { const t = root.dataset.theme || 'auto'; btn.textContent = label[t]; btn.setAttribute('aria-label', `Theme: ${t}. Change theme`); };
+  btn.addEventListener('click', () => {
+    const next = order[(order.indexOf(root.dataset.theme || 'auto') + 1) % 3];
+    if (next === 'auto') delete root.dataset.theme; else root.dataset.theme = next;
+    try { next === 'auto' ? localStorage.removeItem('bb-theme') : localStorage.setItem('bb-theme', next); } catch {}
+    show();
+  });
+  show();
 })();
 
-// ── Swarm ──
+// ── Hero: bubble, ring, answer, scale ──
+function renderHero(p, prev) {
+  const b = bandFor(p), [lead, verb, word] = BAND_COPY[b.id];
+  document.documentElement.style.setProperty('--band', `var(--${b.id})`);
+  document.getElementById('p-n').textContent = p;
+  document.getElementById('p-answer').innerHTML = `${lead}<br>${verb} <span class="band">${word}</span>`;
+  // At 100 the band meaning ("It popped.") would repeat the answer, so it is left out.
+  document.getElementById('p-meaning').textContent = b.id === 'burst' ? '' : b.meaning;
+  document.getElementById('bubble-title').textContent = `Pressure ${p} out of 100, in the ${b.label} band. The bubble's wall is drawn thinner as pressure rises.`;
+
+  const wall = document.getElementById('wall');
+  wall.setAttribute('stroke-width', p === 100 ? 3 : (1 + (100 - p) / 7).toFixed(1));
+  wall.setAttribute('stroke-dasharray', p === 100 ? '10 26' : 'none');
+  document.getElementById('bubble').classList.toggle('popped', p === 100);
+
+  const d = document.getElementById('p-delta');
+  if (prev == null) { d.textContent = ''; d.className = 'delta'; }
+  else { const v = p - prev; d.className = 'delta ' + (v > 0 ? 'up' : v < 0 ? 'down' : 'flat'); d.textContent = v > 0 ? `▲ ${v} since last reading` : v < 0 ? `▼ ${-v} since last reading` : '● unchanged since last reading'; }
+
+  // ring: 0–100 mapped onto 300°, starting bottom-left
+  const g = document.getElementById('ring'), t = document.getElementById('ring-ticks');
+  g.replaceChildren(); t.replaceChildren();
+  const R = 222, start = 120, sweep = 300;
+  const pt = (v, r = R) => { const a = (start + sweep * v / 100) * Math.PI / 180; return [250 + r * Math.cos(a), 250 + r * Math.sin(a)]; };
+  const arc = (a, z) => { const [x1, y1] = pt(a), [x2, y2] = pt(z); return `M${x1} ${y1} A${R} ${R} 0 ${sweep * (z - a) / 100 > 180 ? 1 : 0} 1 ${x2} ${y2}`; };
+  for (const bb of BANDS.slice(0, 4)) el('path', { d: arc(bb.min + 0.8, bb.max + 0.2), stroke: `var(--${bb.id})`, opacity: bb.id === b.id ? 1 : 0.28 }, g);
+  const [px, py] = pt(p), [ix, iy] = pt(p, R - 22);
+  el('line', { x1: ix, y1: iy, x2: px, y2: py, stroke: 'var(--ink)', 'stroke-width': 3, 'stroke-linecap': 'round' }, t);
+  el('circle', { cx: px, cy: py, r: 8, fill: 'var(--ink)', stroke: 'var(--bg)', 'stroke-width': 4 }, t);
+  for (const v of [0, 25, 50, 75, 100]) { const [x, y] = pt(v, R + 22); txt(t, x, y + 4, v, { 'text-anchor': 'middle', fill: 'var(--muted)', 'font-family': 'JetBrains Mono, monospace', 'font-size': 12 }); }
+
+  document.getElementById('scale-pin').style.left = `calc(${p}% - 1.5px)`;
+  document.querySelectorAll('#scale-track span, #scale-labels span').forEach(s => s.classList.toggle('on', s.dataset.band === b.id));
+}
+renderHero(NOW.pressure, NOW.previous);
+
+// Mockup control
+(() => {
+  const pv = document.getElementById('pv'), out = document.getElementById('pvo');
+  const set = v => { pv.value = v; out.textContent = v; renderHero(v, v === NOW.pressure ? NOW.previous : null); };
+  pv.addEventListener('input', () => set(+pv.value));
+  document.querySelectorAll('.mock [data-p]').forEach(b => b.addEventListener('click', () => set(+b.dataset.p)));
+})();
+
+// ── Tooltip + linked highlight ──
 const tip = document.getElementById('tip');
-function showTip(e, html) { tip.innerHTML = html; tip.style.opacity = 1; const x = Math.min(e.clientX + 14, innerWidth - 300); tip.style.left = x + 'px'; tip.style.top = (e.clientY + 14) + 'px'; }
+function showTip(x, y, html) { tip.innerHTML = html; tip.style.opacity = 1; tip.style.left = Math.max(8, Math.min(x + 14, innerWidth - tip.offsetWidth - 8)) + 'px'; tip.style.top = (y + 14) + 'px'; }
 function hideTip() { tip.style.opacity = 0; }
 function setHot(i) {
   const svg = document.getElementById('swarm');
@@ -505,50 +627,52 @@ function setHot(i) {
   svg.querySelectorAll('.dot').forEach(d => d.classList.toggle('hot', +d.dataset.i === i));
   document.querySelectorAll('.row').forEach(r => r.classList.toggle('hot', +r.dataset.i === i));
 }
-(() => {
-  const svg = document.getElementById('swarm');
-  const L = 40, Rr = 960, base = 240, X = s => L + (Rr - L) * s / 100;
-  for (const b of BANDS.concat([{id:'burst',min:100,max:100,c:'var(--burst)'}])) {
-    const x1 = X(b.min), x2 = b.id === 'burst' ? X(100) + 4 : X(b.max + 1);
-    el('rect', { x: x1, y: 10, width: Math.max(2, x2 - x1), height: base - 10, fill: b.c, opacity: b.id === 'stretched' ? 0.07 : 0.035 }, svg);
-  }
-  el('line', { x1: L, y1: base, x2: Rr, y2: base, stroke: 'var(--rule)' }, svg);
-  for (const v of [0, 25, 50, 75, 100]) {
-    el('line', { x1: X(v), y1: base, x2: X(v), y2: base + 6, stroke: 'var(--rule)' }, svg);
-    const tx = el('text', { x: X(v), y: base + 24, 'text-anchor': 'middle', fill: 'var(--muted)', 'font-family': 'JetBrains Mono, monospace', 'font-size': 13 }, svg); tx.textContent = v;
-  }
-  // headline marker
-  el('line', { x1: X(69), y1: 14, x2: X(69), y2: base, stroke: 'var(--ink)', 'stroke-dasharray': '3 4', opacity: 0.6 }, svg);
-  const mk = el('text', { x: X(69) + 8, y: 30, fill: 'var(--ink)', 'font-family': 'JetBrains Mono, monospace', 'font-size': 13 }, svg); mk.textContent = 'pressure 69';
-  const bk = el('text', { x: X(66.5) - 8, y: 30, 'text-anchor': 'end', fill: 'var(--muted)', 'font-family': 'JetBrains Mono, monospace', 'font-size': 13 }, svg); bk.textContent = 'basket 66.5';
-  el('line', { x1: X(66.5), y1: 38, x2: X(66.5), y2: base, stroke: 'var(--muted)', 'stroke-dasharray': '1 4', opacity: 0.6 }, svg);
 
-  // simple greedy beeswarm: stack up from the baseline
+// ── Swarm, drawn at the panel's real pixel width so text stays 12px on phones ──
+function drawSwarm() {
+  const svg = document.getElementById('swarm');
+  const W = Math.max(280, Math.round(svg.getBoundingClientRect().width));
+  svg.replaceChildren();
+  const k = W < 640 ? 0.62 : Math.min(1, W / 1000);
+  const L = 14 + 18 * k, R = W - 14 - 27 * k, X = s => L + (R - L) * s / 100;
+
   const placed = [];
-  const sorted = [...IND].sort((a, b) => b.weight - a.weight);
-  for (const d of sorted) {
-    const r = 9 + d.weight * 9, x = X(d.score);
-    let y = base - r - 3;
+  for (const d of [...IND].sort((a, b) => b.weight - a.weight)) {
+    const r = (9 + d.weight * 9) * k, x = X(d.score), gap = 3 * k;
+    let y = -r - 3;
     for (let guard = 0; guard < 200; guard++) {
-      const hit = placed.find(p => Math.hypot(p.x - x, p.y - y) < p.r + r + 3);
+      const hit = placed.find(p => Math.hypot(p.x - x, p.y - y) < p.r + r + gap - 0.01);
       if (!hit) break;
-      y = hit.y - Math.sqrt(Math.max(0, (hit.r + r + 3) ** 2 - (hit.x - x) ** 2)) - 0.5;
+      y = hit.y - Math.sqrt(Math.max(0, (hit.r + r + gap) ** 2 - (hit.x - x) ** 2)) - 0.5;
     }
     placed.push({ x, y, r, d });
   }
-  for (const p of placed) {
-    const c = el('circle', { class: 'dot', cx: p.x, cy: p.y, r: p.r, fill: GC[p.d.group], 'fill-opacity': 0.28, stroke: GC[p.d.group], 'stroke-width': 1.5, 'data-i': p.d.i, tabindex: 0 }, svg);
-    el('circle', { cx: p.x - p.r * 0.35, cy: p.y - p.r * 0.4, r: p.r * 0.22, fill: 'white', opacity: 0.35, 'pointer-events': 'none' }, svg);
-    const html = `<b>${p.d.label}</b>${fmt(p.d.value)} ${p.d.unit} · score ${p.d.score}${p.d.score === 100 ? ' (pre-burst level)' : ''} · weight ${p.d.weight}${p.d.flag ? `<br><span class="mono">${p.d.flag}</span>` : ''}`;
-    c.addEventListener('pointermove', e => { showTip(e, html); setHot(p.d.i); });
-    c.addEventListener('pointerleave', () => { hideTip(); setHot(null); });
-    c.addEventListener('focus', () => setHot(p.d.i));
-    c.addEventListener('blur', () => setHot(null));
-  }
-  const vb = Math.min(...placed.map(p => p.y - p.r)) - 10;
-  if (vb < 10) svg.setAttribute('viewBox', `0 ${vb - 30} 1000 ${300 - vb + 30}`);
+  const top = Math.min(...placed.map(p => p.y - p.r)) - 34;
+  svg.setAttribute('viewBox', `0 ${top} ${W} ${-top + 34}`);
 
-  // rows grouped
+  for (const b of BANDS) {
+    const x1 = X(b.min), x2 = b.id === 'burst' ? X(100) + 3 : X(b.max + 1);
+    el('rect', { x: x1, y: top + 4, width: Math.max(2, x2 - x1), height: -top - 4, fill: `var(--${b.id})`, opacity: b.id === 'stretched' ? 0.08 : 0.04 }, svg);
+  }
+  el('line', { x1: L, y1: 0, x2: R, y2: 0, stroke: 'var(--rule)' }, svg);
+  for (const v of [0, 25, 50, 75, 100]) { el('line', { x1: X(v), y1: 0, x2: X(v), y2: 6, stroke: 'var(--rule)' }, svg); txt(svg, X(v), 24, v, { 'text-anchor': 'middle' }); }
+  el('line', { x1: X(69), y1: top + 10, x2: X(69), y2: 0, stroke: 'var(--ink)', 'stroke-dasharray': '3 4', opacity: 0.6 }, svg);
+  txt(svg, X(69) + 6, top + 20, W < 640 ? '69' : 'pressure 69', { style: 'fill:var(--ink)' });
+  el('line', { x1: X(66.5), y1: top + 26, x2: X(66.5), y2: 0, stroke: 'var(--muted)', 'stroke-dasharray': '1 4', opacity: 0.7 }, svg);
+  txt(svg, X(66.5) - 6, top + 20, W < 640 ? '66.5' : 'basket 66.5', { 'text-anchor': 'end' });
+
+  for (const p of placed) {
+    const c = el('circle', { class: 'dot', cx: p.x, cy: p.y, r: p.r, fill: GC[p.d.group], 'fill-opacity': 0.28, stroke: GC[p.d.group], 'stroke-width': 1.5, 'data-i': p.d.i, tabindex: 0, role: 'img', 'aria-label': `${p.d.label}: score ${p.d.score}` }, svg);
+    el('circle', { cx: p.x - p.r * 0.35, cy: p.y - p.r * 0.4, r: p.r * 0.22, fill: 'white', opacity: 0.4, 'pointer-events': 'none' }, svg);
+    const html = `<b>${esc(p.d.label)}</b>${fmt(p.d.value)} ${p.d.unit} · score ${p.d.score}${p.d.score === 100 ? ' (pre-burst level)' : ''} · weight ${p.d.weight}${p.d.flag ? `<br><span class="mono">${p.d.flag}</span>` : ''}`;
+    c.addEventListener('pointermove', e => { showTip(e.clientX, e.clientY, html); setHot(p.d.i); });
+    c.addEventListener('pointerleave', () => { hideTip(); setHot(null); });
+    c.addEventListener('focus', () => { const b = c.getBoundingClientRect(); showTip(b.right, b.top, html); setHot(p.d.i); });
+    c.addEventListener('blur', () => { hideTip(); setHot(null); });
+  }
+}
+
+function buildRows() {
   const groups = { fragility: 75.9, trigger: 35.4, confirmation: 88.3 };
   const rows = document.getElementById('rows');
   for (const g in groups) {
@@ -556,86 +680,83 @@ function setHot(i) {
     col.innerHTML = `<h3><span style="color:${GC[g]}">● ${g}</span><span>${groups[g]}</span></h3>`;
     for (const d of IND.filter(d => d.group === g).sort((a, b) => b.score - a.score)) {
       const r = document.createElement('div'); r.className = 'row'; r.dataset.i = d.i;
-      r.innerHTML = `<span class="l">${d.label}</span><span class="s">${d.score === 100 ? '100' : d.score.toFixed(1)}</span>
+      r.innerHTML = `<span class="l">${esc(d.label)}</span><span class="s">${d.score === 100 ? '100' : d.score.toFixed(1)}</span>
         <span class="x">${fmt(d.value)} ${d.unit}<span class="bar2"><i style="width:${d.score}%;background:${GC[g]}"></i></span>${d.score === 100 ? '<span class="flag">pre-burst</span>' : ''}</span>`;
       r.addEventListener('pointerenter', () => setHot(d.i)); r.addEventListener('pointerleave', () => setHot(null));
       col.appendChild(r);
     }
     rows.appendChild(col);
   }
-})();
+}
 
-// ── History chart ──
-function drawHist(days) {
-  const svg = document.getElementById('hist'); svg.replaceChildren();
-  const last = new Date(HIST[HIST.length - 1][0] + 'Z');
-  const pts = days ? HIST.filter(h => (last - new Date(h[0] + 'Z')) / 864e5 <= days) : HIST;
-  const L = 44, R = 960, T = 16, B = 280;
-  const lo = 50, hi = 90; // zoomed into the range readings have used, band edges kept
+// ── History, also drawn at real pixel width ──
+let histDays = 0;
+function drawHist() {
+  const svg = document.getElementById('hist');
+  const W = Math.max(280, Math.round(svg.getBoundingClientRect().width)), narrow = W < 640;
+  const H = narrow ? 250 : 320;
+  svg.replaceChildren(); svg.setAttribute('viewBox', `0 0 ${W} ${H + 30}`);
+  const last = new Date(HIST.at(-1)[0] + 'Z');
+  const pts = histDays ? HIST.filter(h => (last - new Date(h[0] + 'Z')) / 864e5 <= histDays) : HIST;
+  const L = 30, R = W - 8, T = 12, B = H - 30;
+  const lo = 50, hi = 90;
   const t0 = +new Date(pts[0][0] + 'Z'), t1 = +last;
   const X = t => L + (R - L) * (t - t0) / Math.max(1, t1 - t0), Y = v => B - (B - T) * (v - lo) / (hi - lo);
-  for (const b of BANDS.filter(b => b.max >= lo)) {
+  for (const b of BANDS.filter(b => b.max >= lo && b.min < hi)) {
     const y1 = Y(Math.min(hi, b.max + 1)), y2 = Y(Math.max(lo, b.min));
-    el('rect', { x: L, y: y1, width: R - L, height: y2 - y1, fill: b.c, opacity: 0.05 }, svg);
-    const tx = el('text', { x: R - 6, y: y1 + 16, 'text-anchor': 'end', fill: b.c, opacity: 0.7, 'font-family': 'JetBrains Mono, monospace', 'font-size': 12 }, svg); tx.textContent = b.id.toUpperCase();
+    el('rect', { x: L, y: y1, width: R - L, height: y2 - y1, fill: `var(--${b.id})`, opacity: 0.06 }, svg);
+    txt(svg, R - 6, y1 + 16, b.label.toUpperCase(), { 'text-anchor': 'end', style: `fill:var(--${b.id})` });
   }
   for (const v of [50, 60, 70, 75, 80, 90]) {
-    if (v === 75) { el('line', { x1: L, y1: Y(v), x2: R, y2: Y(v), stroke: 'var(--rule)' }, svg); continue; }
     el('line', { x1: L, y1: Y(v), x2: R, y2: Y(v), stroke: 'var(--rule)', 'stroke-dasharray': v === 75 ? '' : '2 5' }, svg);
-    const tx = el('text', { x: L - 8, y: Y(v) + 4, 'text-anchor': 'end', fill: 'var(--muted)', 'font-family': 'JetBrains Mono, monospace', 'font-size': 12 }, svg); tx.textContent = v;
+    if (v !== 75) txt(svg, L - 6, Y(v) + 4, v, { 'text-anchor': 'end' });
   }
   const xy = pts.map(h => [X(+new Date(h[0] + 'Z')), Y(h[1])]);
   const line = xy.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
   const basket = pts.filter(h => h[2] != null).map((h, i) => (i ? 'L' : 'M') + X(+new Date(h[0] + 'Z')).toFixed(1) + ' ' + Y(h[2]).toFixed(1)).join('');
-  el('defs', {}, svg).innerHTML = '<linearGradient id="hl" x1="0" x2="1"><stop offset="0" stop-color="oklch(85% 0.13 200)"/><stop offset=".5" stop-color="oklch(75% 0.16 290)"/><stop offset="1" stop-color="oklch(78% 0.17 340)"/></linearGradient><linearGradient id="ha" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="oklch(75% 0.16 290)" stop-opacity=".25"/><stop offset="1" stop-color="oklch(75% 0.16 290)" stop-opacity="0"/></linearGradient>';
+  el('defs', {}, svg).innerHTML = '<linearGradient id="hl" x1="0" x2="1"><stop offset="0" style="stop-color:var(--f1)"/><stop offset=".5" style="stop-color:var(--f2)"/><stop offset="1" style="stop-color:var(--f3)"/></linearGradient><linearGradient id="ha" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--f2)" stop-opacity=".22"/><stop offset="1" style="stop-color:var(--f2)" stop-opacity="0"/></linearGradient>';
   el('path', { d: line + `L${xy.at(-1)[0]} ${B}L${xy[0][0]} ${B}Z`, fill: 'url(#ha)' }, svg);
   el('path', { d: basket, fill: 'none', stroke: 'var(--muted)', 'stroke-width': 1.2, 'stroke-dasharray': '3 4' }, svg);
   el('path', { d: line, fill: 'none', stroke: 'url(#hl)', 'stroke-width': 2.5, 'stroke-linejoin': 'round' }, svg);
   const [lx, ly] = xy.at(-1);
-  el('circle', { cx: lx, cy: ly, r: 6, fill: 'var(--ink)', stroke: 'var(--bg)', 'stroke-width': 3 }, svg);
-  // x labels
+  el('circle', { cx: lx, cy: ly, r: 5, fill: 'var(--ink)', stroke: 'var(--bg-2)', 'stroke-width': 3 }, svg);
   const fmtD = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
-  const n = 5; for (let k = 0; k <= n; k++) { const t = t0 + (t1 - t0) * k / n; const tx = el('text', { x: X(t), y: B + 24, 'text-anchor': k === 0 ? 'start' : k === n ? 'end' : 'middle', fill: 'var(--muted)', 'font-family': 'JetBrains Mono, monospace', 'font-size': 12 }, svg); tx.textContent = fmtD(new Date(t)); }
-  const lg = el('text', { x: L, y: 338, fill: 'var(--muted)', 'font-family': 'JetBrains Mono, monospace', 'font-size': 12 }, svg); lg.textContent = '━ published pressure    ┄ basket (indicator mean)';
-  // hover
+  const n = narrow ? 3 : 5;
+  for (let k = 0; k <= n; k++) { const t = t0 + (t1 - t0) * k / n; txt(svg, X(t), B + 22, fmtD(new Date(t)), { 'text-anchor': k === 0 ? 'start' : k === n ? 'end' : 'middle' }); }
+  const lg = el('g', { transform: `translate(${L} ${H + 18})` }, svg);
+  el('line', { x1: 0, y1: -4, x2: 18, y2: -4, style: 'stroke:var(--f2)', 'stroke-width': 2.5 }, lg); txt(lg, 24, 0, 'published');
+  el('line', { x1: 110, y1: -4, x2: 128, y2: -4, stroke: 'var(--muted)', 'stroke-dasharray': '3 4' }, lg); txt(lg, 134, 0, 'basket');
+
   const cross = el('line', { y1: T, y2: B, stroke: 'var(--ink)', opacity: 0, 'stroke-width': 1 }, svg);
+  const dot = el('circle', { r: 4, fill: 'var(--ink)', opacity: 0 }, svg);
   const hit = el('rect', { x: L, y: T, width: R - L, height: B - T, fill: 'transparent' }, svg);
   hit.addEventListener('pointermove', e => {
-    const box = svg.getBoundingClientRect(); const sx = (e.clientX - box.left) * 1000 / box.width;
+    const box = svg.getBoundingClientRect(), sx = (e.clientX - box.left) * W / box.width;
     let best = 0; xy.forEach((p, i) => { if (Math.abs(p[0] - sx) < Math.abs(xy[best][0] - sx)) best = i; });
     cross.setAttribute('x1', xy[best][0]); cross.setAttribute('x2', xy[best][0]); cross.setAttribute('opacity', 0.3);
-    const h = pts[best]; const d = new Date(h[0] + 'Z');
-    showTip(e, `<b>${h[1]} / 100</b>${d.toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'UTC' })} UTC${h[2] != null ? ` · basket ${h[2]}` : ''}<br><span class="mono">open archived reading →</span>`);
+    dot.setAttribute('cx', xy[best][0]); dot.setAttribute('cy', xy[best][1]); dot.setAttribute('opacity', 1);
+    const h = pts[best], d = new Date(h[0] + 'Z');
+    showTip(e.clientX, e.clientY, `<b>${h[1]} / 100 · ${bandFor(h[1]).label}</b>${d.toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'UTC' })} UTC${h[2] != null ? ` · basket ${h[2]}` : ''}`);
   });
-  hit.addEventListener('pointerleave', () => { cross.setAttribute('opacity', 0); hideTip(); });
+  hit.addEventListener('pointerleave', () => { cross.setAttribute('opacity', 0); dot.setAttribute('opacity', 0); hideTip(); });
 }
 document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  drawHist(+b.dataset.days);
+  histDays = +b.dataset.days; drawHist();
 }));
-drawHist(0);
+
+buildRows();
+drawSwarm(); drawHist();
+let lastW = 0;
+new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w !== lastW) { lastW = w; drawSwarm(); drawHist(); } }).observe(document.querySelector('.wrap'));
 
 // ── Sources ──
-const SRC = [
-  ["Stock Market Today, Dec. 15: Why Nvidia Stock Plunged Today…","The Motley Fool"],
-  ["Stock Market Today, Dec. 15: Oracle's Gains Aren't Enough…","The Motley Fool"],
-  ["Nasdaq Falls 0.87% to 23,106.43 as Nvidia Slides to a 2026 Low","BBN Times"],
-  ["Shiller PE Ratio","multpl.com"],["S&P 500 Price to Sales Ratio","multpl.com"],
-  ["Margin Statistics","FINRA"],["Household corporate equities as % of financial assets","FRED"],
-  ["ICE BofA US High Yield OAS","FRED"],["Credit-to-GDP gap, United States","BIS"],
-  ["Federal Funds Target Range, upper limit","FRED"],["10-Year Treasury yield","FRED"],
-  ["Unemployment Rate","FRED"],["US car loan delinquency (Fitch subprime)","Trading Economics"],
-  ["Chicago Fed NFCI","FRED"],["Microsoft capex and operating cash flow, 10-Q","SEC"],
-  ["Alphabet capex and operating cash flow, 10-Q","SEC"],["Amazon purchases of property and equipment, 10-Q","SEC"],
-  ["Meta Platforms capex and operating cash flow, 10-Q","SEC"],["Monthly Revenue 2026","TSMC"],
-  ["Earnings Insight, November 6, 2026","FactSet"],["NASDAQ Composite Index","FRED"],["S&P 500","FRED"],
-  ["PHLX Semiconductor Index daily chart","Yahoo Finance"],["S&P 500 daily chart","Yahoo Finance"],
-  ["Nvidia halts China shipments of several AI chips","CNBC"],
-];
-document.getElementById('srclist').innerHTML = SRC.map(([t, p], i) => `<li id="s${i + 1}"><a href="#">${t.replace(/&/g, '&amp;')}</a><br>${p}</li>`).join('');
-const counts = {}; SRC.forEach(([, p]) => counts[p] = (counts[p] || 0) + 1);
-document.getElementById('pubs').innerHTML = Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([p, n]) => `<span>${p.replace(/&/g, '&amp;')} · ${n}</span>`).join('');
-document.querySelectorAll('sup.cite a').forEach(a => a.addEventListener('click', () => document.querySelector('.src details').open = true));
+document.getElementById('src-count').textContent = SRC.length;
+const fmtDate = s => new Date(s + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+document.getElementById('srclist').innerHTML = SRC.map(([t, p, u, d], i) => `<li id="s${i + 1}"><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a><br>${esc(p)} · ${fmtDate(d)}</li>`).join('');
+const counts = {}; SRC.forEach(([, p]) => { const k = p.startsWith('FRED') ? 'FRED' : p; counts[k] = (counts[k] || 0) + 1; });
+document.getElementById('pubs').innerHTML = Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([p, n]) => `<span>${esc(p)} · ${n}</span>`).join('');
+document.querySelectorAll('sup.cite a').forEach(a => a.addEventListener('click', () => { document.querySelector('.src details').open = true; }));
 </script>
 </body>
 </html>
