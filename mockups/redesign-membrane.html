@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Will the AI bubble burst? 69/100, Stretched · bubbleburst.lol (redesign mockup)</title>
-<meta name="claude:search" content="A redesign mockup of a one-page AI bubble tracker. A large iridescent soap bubble acts as a 0 to 100 pressure gauge, with a plain answer beside it, a sum showing how the score is built, signal cards, a bubble chart of fifteen indicators, a history line chart and cited sources. Dark and light themes; a slider previews the page at any score. Also: market dashboard, financial gauge, bubble meter.">
+<meta name="claude:search" content="A redesign mockup of a one-page AI bubble tracker. A glass tube filling with rising fizz acts as a 0 to 100 pressure gauge, with a plain answer beside it, a sum showing how the score is built, signal cards, a bubble chart of fifteen indicators, a history line chart and cited sources. Dark and light themes; a slider previews the page at any score. Also: market dashboard, financial gauge, bubble meter.">
 
 <script>try { const t = localStorage.getItem('bb-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -102,17 +102,15 @@
 
   /* ── Hero ──────────────────────────────── */
   .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-block: clamp(2rem, 5vw, 4rem) 1rem; }
-  .bubble-box { position: relative; aspect-ratio: 1; max-width: 32rem; width: 100%; justify-self: center; }
-  .bubble-box svg { width: 100%; height: 100%; overflow: visible; }
-  .film { animation: breathe 6s ease-in-out infinite; transform-origin: 250px 250px; transition: opacity 300ms; }
-  @keyframes breathe { 50% { transform: scale(1.015, 0.99); } }
-  #wall { transition: stroke-width 400ms cubic-bezier(0.16, 1, 0.3, 1); }
-  .popped .film { animation: none; opacity: 0.55; }
-  @media (prefers-reduced-motion: reduce) { .film { animation: none; } #wall { transition: none; } }
-  .score { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none; }
-  .score .n { font: 800 clamp(6rem, 12vw, 9.5rem)/0.85 var(--display); letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
-  .score .of { font: 500 0.8rem var(--mono); color: var(--ink-2); letter-spacing: 0.08em; margin-top: 0.4rem; }
-  .score .delta { margin-top: 0.85rem; justify-self: center; font: 500 0.75rem var(--mono); padding: 0.25rem 0.6rem; border-radius: 99px; }
+  .gauge { margin: 0; width: 100%; max-width: 30rem; justify-self: center; display: grid; justify-items: center; gap: 0.6rem; }
+  .gauge svg { width: 100%; height: auto; overflow: visible; }
+  .gauge svg text { font-family: var(--mono); fill: var(--muted); }
+  .gauge svg text:not([font-size]) { font-size: 12px; }
+  .gauge .big { font-family: var(--display); font-weight: 800; fill: var(--ink); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+  .fizz { animation: rise var(--d, 3s) linear infinite; animation-delay: var(--delay, 0s); opacity: 0; }
+  @keyframes rise { 0% { transform: translateY(0); opacity: 0; } 12% { opacity: 0.85; } 90% { opacity: 0.85; } 100% { transform: translateY(var(--rise)); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .fizz { animation: none; opacity: 0.6; } }
+  .delta { font: 500 0.75rem var(--mono); padding: 0.25rem 0.6rem; border-radius: 99px; }
   .delta.up { background: color-mix(in oklch, var(--critical) 16%, transparent); color: var(--hot); }
   .delta.down { background: color-mix(in oklch, var(--calm) 18%, transparent); color: var(--calm); }
   .delta.flat { background: var(--bg-3); color: var(--muted); }
@@ -128,14 +126,6 @@
   .news h1 { font: 600 1.15rem/1.3 var(--body); margin: 0.35rem 0 0.4rem; letter-spacing: -0.01em; }
   .news p { margin: 0; color: var(--ink-2); font-size: 0.95rem; }
 
-  .scale { margin-top: 2rem; }
-  .scale-track { position: relative; display: grid; grid-template-columns: 25fr 25fr 25fr 24fr 1fr; gap: 3px; height: 10px; }
-  .scale-track span { border-radius: 99px; opacity: 0.3; transition: opacity 200ms; }
-  .scale-track span.on { opacity: 1; }
-  .scale-pin { position: absolute; top: -6px; width: 3px; height: 22px; border-radius: 2px; background: var(--ink); box-shadow: 0 0 0 3px var(--bg); transition: left 400ms cubic-bezier(0.16, 1, 0.3, 1); }
-  .scale-labels { display: grid; grid-template-columns: 25fr 25fr 25fr 24fr 1fr; margin-top: 0.5rem; }
-  .scale-labels span.on { color: var(--band); }
-  .scale-labels span:last-child { text-align: right; white-space: nowrap; }
 
   /* ── Equation ──────────────────────────── */
   .eq { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto minmax(0, 0.8fr) auto minmax(0, 0.8fr) auto minmax(0, 0.9fr); align-items: stretch; gap: 0.6rem; margin-top: 1.25rem; }
@@ -230,7 +220,7 @@
 
   @media (max-width: 960px) {
     .hero { grid-template-columns: 1fr; }
-    .bubble-box { max-width: 22rem; }
+    .gauge { max-width: 22rem; }
     .eq { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .eq .op, .eq .bracket { display: none; }
     .signals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -263,44 +253,12 @@
     </div>
   </header>
 
-  <!-- ── Hero: the bubble is the gauge ── -->
+  <!-- ── Hero: the fizz tube is the gauge ── -->
   <div class="hero">
-    <div class="bubble-box" id="bubble">
-      <svg viewBox="0 0 500 500" role="img" aria-labelledby="bubble-title">
-        <title id="bubble-title"></title>
-        <defs>
-          <radialGradient id="body" cx="50%" cy="50%" r="50%">
-            <stop offset="70%" style="stop-color:var(--bubble-core)" stop-opacity="0.15"/>
-            <stop offset="93%" style="stop-color:var(--bubble-rim)" stop-opacity="0.22"/>
-            <stop offset="100%" style="stop-color:var(--bubble-rim)" stop-opacity="0.5"/>
-          </radialGradient>
-          <linearGradient id="film" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" style="stop-color:var(--f1)"/>
-            <stop offset="35%" style="stop-color:var(--f2)"/>
-            <stop offset="65%" style="stop-color:var(--f3)"/>
-            <stop offset="100%" style="stop-color:var(--f4)"/>
-          </linearGradient>
-          <radialGradient id="shine" cx="35%" cy="28%" r="22%">
-            <stop offset="0%" stop-color="white" stop-opacity="0.75"/>
-            <stop offset="100%" stop-color="white" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <g id="ring" fill="none" stroke-width="7" stroke-linecap="round"></g>
-        <g id="ring-ticks"></g>
-        <g class="film">
-          <circle cx="250" cy="250" r="180" fill="url(#body)"/>
-          <!-- wall thickness = 1 + (100 − pressure) / 7: 69 → 5.4, 0 → 15.3, 100 → a broken hairline -->
-          <circle id="wall" cx="250" cy="250" r="180" fill="none" stroke="url(#film)" stroke-width="5.4" opacity="0.9"/>
-          <ellipse cx="185" cy="160" rx="58" ry="36" fill="url(#shine)" transform="rotate(-32 185 160)"/>
-          <circle cx="335" cy="352" r="9" fill="white" opacity="0.25"/>
-        </g>
-      </svg>
-      <div class="score" aria-hidden="true">
-        <div class="n" id="p-n">69</div>
-        <div class="of">OF 100 · PRESSURE</div>
-        <div class="delta" id="p-delta"></div>
-      </div>
-    </div>
+    <figure class="gauge">
+      <svg id="gauge" viewBox="0 0 400 430" role="img" aria-labelledby="gauge-title"><title id="gauge-title"></title></svg>
+      <figcaption class="delta" id="p-delta"></figcaption>
+    </figure>
 
     <div>
       <p class="ask">Will the AI bubble burst?</p>
@@ -313,19 +271,6 @@
         <p>On Tuesday 15 December the S&amp;P 500 fell 1.3% to 6,893 and the Nasdaq 0.87%; Nvidia hit a 2026 low. The basket scores 66.5; pressure is 69.<sup class="cite"><a href="#s1">1</a> <a href="#s2">2</a> <a href="#s3">3</a></sup></p>
       </div>
 
-      <div class="scale" aria-hidden="true">
-        <div class="scale-track" id="scale-track">
-          <span data-band="calm" style="background:var(--calm)"></span>
-          <span data-band="inflating" style="background:var(--inflating)"></span>
-          <span data-band="stretched" style="background:var(--stretched)"></span>
-          <span data-band="critical" style="background:var(--critical)"></span>
-          <span data-band="burst" style="background:var(--burst)"></span>
-          <i class="scale-pin" id="scale-pin"></i>
-        </div>
-        <div class="scale-labels mono" id="scale-labels">
-          <span data-band="calm">Calm</span><span data-band="inflating">Inflating</span><span data-band="stretched">Stretched</span><span data-band="critical">Critical</span><span data-band="burst">Pop</span>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -575,39 +520,49 @@ const fmt = v => Math.abs(v) >= 100 ? v.toFixed(0) : Math.abs(v) >= 10 ? v.toFix
   show();
 })();
 
-// ── Hero: bubble, ring, answer, scale ──
+// ── Hero: the fizz tube, answer and delta ──
+function drawFizz(svg, p) {
+  const title = svg.querySelector('title'); svg.replaceChildren(title);
+  const x = 190, w = 76, top = 24, bot = 400, Y = v => bot - (bot - top) * v / 100, level = Y(p), b = bandFor(p);
+  el('defs', {}, svg).innerHTML = `
+    <radialGradient id="zbody" cx="50%" cy="50%" r="50%"><stop offset="60%" style="stop-color:var(--bubble-core)" stop-opacity=".12"/><stop offset="100%" style="stop-color:var(--bubble-rim)" stop-opacity=".45"/></radialGradient>
+    <linearGradient id="zfilm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--f1)"/><stop offset=".35" style="stop-color:var(--f2)"/><stop offset=".65" style="stop-color:var(--f3)"/><stop offset="1" style="stop-color:var(--f4)"/></linearGradient>
+    <linearGradient id="zv" x1="0" y1="1" x2="0" y2="0"><stop offset="0" style="stop-color:var(--f1)"/><stop offset=".5" style="stop-color:var(--f2)"/><stop offset="1" style="stop-color:var(--f3)"/></linearGradient>
+    <clipPath id="zclip"><rect x="${x}" y="${top}" width="${w}" height="${bot - top}" rx="${w / 2}"/></clipPath>`;
+  el('rect', { x, y: top, width: w, height: bot - top, rx: w / 2, fill: 'url(#zbody)', stroke: 'var(--rule)', 'stroke-width': 1.5, 'stroke-dasharray': p === 100 ? '6 6' : 'none' }, svg);
+  const liquid = el('g', { 'clip-path': 'url(#zclip)' }, svg);
+  el('rect', { x, y: level, width: w, height: bot - level, fill: 'url(#zv)', opacity: 0.55 }, liquid);
+  el('line', { x1: x, y1: level, x2: x + w, y2: level, stroke: 'url(#zfilm)', 'stroke-width': 3 }, liquid);
+  for (let i = 0; i < 16; i++) {
+    const bx = x + 12 + ((i * 37) % (w - 24)), r = 2 + (i * 7) % 6, start = bot - 8 - ((i * 53) % 30);
+    el('circle', { class: 'fizz', cx: bx, cy: start, r, fill: 'none', stroke: 'white', 'stroke-width': 1.2, style: `--rise:${Math.min(0, level - start + r)}px;--d:${2.2 + (i % 5) * 0.5}s;--delay:${-(i * 0.37)}s` }, liquid);
+  }
+  el('ellipse', { cx: x + 20, cy: top + 80, rx: 6, ry: 40, fill: 'white', opacity: 0.18 }, svg);
+  // band scale on the right
+  for (const bb of BANDS.slice(0, 4)) {
+    el('rect', { x: x + w + 12, y: Y(bb.max + 1) + 1, width: 5, height: Y(bb.min) - Y(bb.max + 1) - 2, rx: 2.5, fill: `var(--${bb.id})`, opacity: bb.id === b.id ? 1 : 0.35 }, svg);
+    txt(svg, x + w + 26, (Y(bb.min) + Y(bb.max + 1)) / 2 + 4, bb.label.toLowerCase(), { style: `fill:var(--${bb.id})`, 'font-weight': bb.id === b.id ? 600 : 400 });
+  }
+  for (const v of [0, 25, 50, 75, 100]) txt(svg, 398, Y(v) + 4, v, { 'text-anchor': 'end', opacity: 0.7 });
+  // the number rides the surface
+  const ny = Math.max(top + 72, Math.min(bot - 26, level + 32));
+  el('line', { x1: x - 18, y1: level, x2: x - 4, y2: level, stroke: 'var(--ink)', 'stroke-width': 1.5 }, svg);
+  txt(svg, x - 24, ny, p, { class: 'big', 'font-size': 96, 'text-anchor': 'end' });
+  txt(svg, x - 26, ny + 22, 'of 100', { 'text-anchor': 'end' });
+  if (p === 100) for (let i = 0; i < 7; i++) el('circle', { cx: x + 8 + i * 10, cy: top - 8 - (i % 3) * 9, r: 2 + (i % 3), fill: 'none', stroke: 'url(#zfilm)', 'stroke-width': 1.5 }, svg);
+}
 function renderHero(p, prev) {
   const b = bandFor(p), [lead, verb, word] = BAND_COPY[b.id];
   document.documentElement.style.setProperty('--band', `var(--${b.id})`);
-  document.getElementById('p-n').textContent = p;
   document.getElementById('p-answer').innerHTML = `${lead}<br>${verb} <span class="band">${word}</span>`;
   // At 100 the band meaning ("It popped.") would repeat the answer, so it is left out.
   document.getElementById('p-meaning').textContent = b.id === 'burst' ? '' : b.meaning;
-  document.getElementById('bubble-title').textContent = `Pressure ${p} out of 100, in the ${b.label} band. The bubble's wall is drawn thinner as pressure rises.`;
-
-  const wall = document.getElementById('wall');
-  wall.setAttribute('stroke-width', p === 100 ? 3 : (1 + (100 - p) / 7).toFixed(1));
-  wall.setAttribute('stroke-dasharray', p === 100 ? '10 26' : 'none');
-  document.getElementById('bubble').classList.toggle('popped', p === 100);
-
+  const svg = document.getElementById('gauge');
+  svg.querySelector('title').textContent = `Pressure ${p} out of 100, in the ${b.label} band. A tube fills with fizz as pressure rises.`;
+  drawFizz(svg, p);
   const d = document.getElementById('p-delta');
   if (prev == null) { d.textContent = ''; d.className = 'delta'; }
   else { const v = p - prev; d.className = 'delta ' + (v > 0 ? 'up' : v < 0 ? 'down' : 'flat'); d.textContent = v > 0 ? `▲ ${v} since last reading` : v < 0 ? `▼ ${-v} since last reading` : '● unchanged since last reading'; }
-
-  // ring: 0–100 mapped onto 300°, starting bottom-left
-  const g = document.getElementById('ring'), t = document.getElementById('ring-ticks');
-  g.replaceChildren(); t.replaceChildren();
-  const R = 222, start = 120, sweep = 300;
-  const pt = (v, r = R) => { const a = (start + sweep * v / 100) * Math.PI / 180; return [250 + r * Math.cos(a), 250 + r * Math.sin(a)]; };
-  const arc = (a, z) => { const [x1, y1] = pt(a), [x2, y2] = pt(z); return `M${x1} ${y1} A${R} ${R} 0 ${sweep * (z - a) / 100 > 180 ? 1 : 0} 1 ${x2} ${y2}`; };
-  for (const bb of BANDS.slice(0, 4)) el('path', { d: arc(bb.min + 0.8, bb.max + 0.2), stroke: `var(--${bb.id})`, opacity: bb.id === b.id ? 1 : 0.28 }, g);
-  const [px, py] = pt(p), [ix, iy] = pt(p, R - 22);
-  el('line', { x1: ix, y1: iy, x2: px, y2: py, stroke: 'var(--ink)', 'stroke-width': 3, 'stroke-linecap': 'round' }, t);
-  el('circle', { cx: px, cy: py, r: 8, fill: 'var(--ink)', stroke: 'var(--bg)', 'stroke-width': 4 }, t);
-  for (const v of [0, 25, 50, 75, 100]) { const [x, y] = pt(v, R + 22); txt(t, x, y + 4, v, { 'text-anchor': 'middle', fill: 'var(--muted)', 'font-family': 'JetBrains Mono, monospace', 'font-size': 12 }); }
-
-  document.getElementById('scale-pin').style.left = `calc(${p}% - 1.5px)`;
-  document.querySelectorAll('#scale-track span, #scale-labels span').forEach(s => s.classList.toggle('on', s.dataset.band === b.id));
 }
 renderHero(NOW.pressure, NOW.previous);
 
