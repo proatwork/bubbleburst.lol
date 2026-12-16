@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-16T00:56:49Z",
-  "pressure": 68,
-  "previousPressure": 66,
-  "headline": "Pressure rises to 68 as stocks slide again and the Fed hikes",
-  "summary": "The S&P 500 fell 1.15% on Monday 14 December to 6,984.58, more than 10% below its autumn high. The basket scores 66.3; pressure is 68. [28][21][22]",
+  "updatedAt": "2026-12-16T12:56:36Z",
+  "pressure": 69,
+  "previousPressure": 68,
+  "headline": "Pressure rises to 69 as Nvidia hits a 2026 low and hike fears grow",
+  "summary": "On Tuesday 15 December the S&P 500 fell 1.3% to 6,893 and the Nasdaq 0.87%; Nvidia hit a 2026 low. The basket scores 66.5; pressure is 69. [1][2][3]",
   "signals": [
     {
       "label": "High-yield spread",
@@ -18,8 +18,8 @@
     {
       "label": "Chips vs S&P 500 ratio",
       "value": "1.282",
-      "note": "Mon 15 Dec; down from 1.297 on 11 Dec; score 55.9",
-      "trend": "down",
+      "note": "Tue 15 Dec; unchanged from 1.282 on 14 Dec; score 55.9",
+      "trend": "flat",
       "eli5": "The main chip-maker index compared with the S&P 500. Chips are the picks and shovels of the AI boom, so this shows how much of the market's bet is riding on it.",
       "sources": [
         23,
@@ -33,15 +33,14 @@
       "trend": "up",
       "eli5": "How much the Fed has raised its main interest rate over the past year. Higher rates make borrowing dearer and have pricked past bubbles; a year of cuts counts as zero here.",
       "sources": [
-        10,
-        28
+        10
       ]
     },
     {
       "label": "Nasdaq vs S&P 500 ratio",
-      "value": "3.337",
-      "note": "Mon 14 Dec, little changed from 3.338; score 72.3",
-      "trend": "flat",
+      "value": "3.352",
+      "note": "Tue 15 Dec; up from 3.337 on 14 Dec; score 73.7",
+      "trend": "up",
       "eli5": "How the tech-heavy Nasdaq compares with the broader S&P 500. When this climbs, money is piling into tech faster than into everything else, which is what past bubbles looked like.",
       "sources": [
         21,
@@ -50,28 +49,28 @@
     }
   ],
   "analysis": [
-    "The basket scores 66.3: fragility 75.8, trigger 35.4, confirmation 88.3. Price to sales (3.41), household equities (48.2% of financial assets), subprime auto delinquency (6.23%), TSMC growth (59.7%) and hyperscaler capex at 115% of operating cash flow sit beyond any prior burst. The BIS credit gap (−11.3 points) is calmest. [5][7][13][19][15][16][17][18][9]",
-    "On Monday 14 December the S&P 500 fell 1.15% to 6,984.58 and the Nasdaq Composite 1.18% to 23,308.75, both more than 10% below their autumn highs; the chip index lost 3.1% and Nvidia 3.1%. Nscale paused a US data-centre build over a funding shortfall. This follows the 2.9% fall on Thursday 10 December. [28][1][2][3][25][26]",
-    "The Fed raised its target upper bound to 4.25% on 10 December, 50 bp above a year earlier; futures price 83% odds of another quarter-point rise in January. The 10-year yield was 4.86% and the high-yield spread 385 bp, wider but not stressed. Why 68: the basket is 66.3, and the unresolved AI-funding sell-off adds 2 points. [10][8][11][28][27]"
+    "The basket scores 66.5: fragility 75.9, trigger 35.4, confirmation 88.3. Price to sales (3.41), household equities (48.6% of financial assets), subprime auto delinquency (6.23%), TSMC growth (63.5% in November) and hyperscaler capex at 115% of operating cash flow sit beyond any prior burst. The BIS credit gap (−9.4 points) is calmest. [5][7][13][19][15][16][17][18][9]",
+    "On Tuesday 15 December the S&P 500 fell 1.3% to 6,893, the Nasdaq Composite 0.87% to 23,106 and the Dow 1.62%, erasing its 2026 gain. Nvidia fell 3.6% to $119.18, a 2026 low, after Reuters reported it halted China shipments of several chips. Oracle rose 9.9% on results but burned about $24 billion of free cash flow. [1][2][3][25]",
+    "Core producer prices rose 0.4%, about twice forecasts, reviving fear of another Fed hike on 26–27 January; the Fed's upper bound is 4.25%, 50 bp above a year earlier. The 10-year yield was 4.86% and the high-yield spread 385 bp on 14 December. Why 69: the basket is 66.5, and a third straight fall in the S&P 500 plus Nvidia's low add 2 points. [2][3][10][11][8]"
   ],
   "sources": [
     {
-      "title": "Dow drops 1,500 points for worst day since early November as Nvidia nears new 2026 low",
-      "publisher": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/09/stock-market-today-live-updates.html",
-      "date": "2026-12-10"
-    },
-    {
-      "title": "Stock Market Today, Dec. 10: Nvidia Slides on Possible Fines and Export-Control Risks in Late 10-Q",
+      "title": "Stock Market Today, Dec. 15: Why Nvidia Stock Plunged Today as AMD and Broadcom Bucked the Semiconductor Sell-Off",
       "publisher": "The Motley Fool",
-      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/10/stock-market-today-dec-10-nvidia-slides-on-possible-fines-and-export-control-risks-in-late-10-q/",
-      "date": "2026-12-10"
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/15/stock-market-today-dec-15-why-nvidia-stock-plunged-today-as-amd-and-broadcom-bucked-the-semiconductor-sell-off/",
+      "date": "2026-12-15"
     },
     {
-      "title": "Stocks close down 2.9% on AI funding fears, S&P 500 ends 10 points from a correction",
-      "publisher": "The Company Chronicle",
-      "url": "https://thecompanychronicle.com/story/stocks-close-sp500-10-points-above-correction-ai-funding-december-10-2026",
-      "date": "2026-12-10"
+      "title": "Stock Market Today, Dec. 15: Oracle's Gains Aren't Enough to Overcome Sticky Inflation Data",
+      "publisher": "The Motley Fool",
+      "url": "https://fool.com/coverage/stock-market-today/2026/12/15/stock-market-today-dec-15-oracle-s-surge-isn-t-enough-to-overcome-sticky-inflation-data/",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Nasdaq Falls 0.87% to 23,106.43 as Nvidia Slides to a 2026 Low Despite Oracle's 10% Jump",
+      "publisher": "BBN Times",
+      "url": "https://www.bbntimes.com/technology/nasdaq-falls-0-87-to-23-106-43-as-nvidia-slides-to-a-2026-low-despite-oracle-s-10-jump",
+      "date": "2026-12-15"
     },
     {
       "title": "Shiller PE Ratio",
@@ -95,7 +94,7 @@
       "title": "Table Data - Households and Nonprofit Organizations; Directly and Indirectly Held Corporate Equities as a Percentage of Financial Assets (BOGZ1FL153064486Q)",
       "publisher": "FRED, Federal Reserve Bank of St. Louis",
       "url": "https://fred.stlouisfed.org/data/BOGZ1FL153064486Q",
-      "date": "2026-10-15"
+      "date": "2026-12-11"
     },
     {
       "title": "ICE BofA US High Yield Index Option-Adjusted Spread (BAMLH0A0HYM2), series CSV",
@@ -107,7 +106,7 @@
       "title": "Credit-to-GDP gap, United States, actual minus trend (WS_CREDIT_GAP Q.US.P.A.C)",
       "publisher": "Bank for International Settlements",
       "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CREDIT_GAP/1.0/Q.US.P.A.C?format=csv&lastNObservations=1",
-      "date": "2026-10-15"
+      "date": "2026-12-15"
     },
     {
       "title": "Table Data - Federal Funds Target Range - Upper Limit (DFEDTARU)",
@@ -167,7 +166,7 @@
       "title": "Monthly Revenue 2026",
       "publisher": "TSMC Investor Relations",
       "url": "https://investor.tsmc.com/english/monthly-revenue/2026",
-      "date": "2026-11-10"
+      "date": "2026-12-10"
     },
     {
       "title": "FactSet Earnings Insight, November 6, 2026",
@@ -200,27 +199,9 @@
       "date": "2026-12-15"
     },
     {
-      "title": "Stock Market Close December 10, 2026: S&P 500 7,046.57 (−2.91%)",
-      "publisher": "Portfolio Terminal",
-      "url": "https://portfolio-terminal.com/markets/stock-market-close/december-10-2026",
-      "date": "2026-12-10"
-    },
-    {
-      "title": "How major US stock indexes fared Thursday 12/10/2026",
-      "publisher": "La Nación (AP market data)",
-      "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-thursday-12102026-nid10122026/",
-      "date": "2026-12-11"
-    },
-    {
-      "title": "Stock market today, December 10, 2026: 30-Year Auction Tails by the Most Since June Despite Strong Demand",
-      "publisher": "TheStreet Pro",
-      "url": "https://pro.thestreet.com/stock-market-today/30-year-auction-tails-by-the-most-since-june-despite-strong-demand",
-      "date": "2026-12-10"
-    },
-    {
-      "title": "Wall Street Falls Over 1% as AI Financing and Rate Worries Weigh on Tech and Banks",
-      "publisher": "The Boston Report",
-      "url": "https://thebostonreport.com/2026/12/15/wall-street-falls-ai-financing-rate-worries-december-14-2026/",
+      "title": "Nvidia halts China shipments of several AI chips that meet U.S. export rules: Reuters",
+      "publisher": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html",
       "date": "2026-12-15"
     }
   ],
@@ -268,15 +249,15 @@
       "id": "nasdaqToSp500Ratio",
       "label": "Nasdaq Composite ÷ S&P 500",
       "group": "fragility",
-      "value": 3.337,
+      "value": 3.3519,
       "unit": "index ratio",
-      "asOf": "2026-12-14",
-      "score": 72.3,
-      "previousScore": 72.4,
+      "asOf": "2026-12-15",
+      "score": 73.7,
+      "previousScore": 72.3,
       "weight": 1,
       "direction": "higher",
-      "trend": "down",
-      "detail": "Nasdaq Composite ÷ S&P 500 close, 11 Dec 2026, FRED",
+      "trend": "up",
+      "detail": "Nasdaq Composite ÷ S&P 500 close, 15 Dec 2026, FRED",
       "eli5": "How the tech-heavy Nasdaq compares with the broader S&P 500. When this climbs, money is piling into tech faster than into everything else, which is what past bubbles looked like.",
       "sources": [
         21,
@@ -305,15 +286,15 @@
       "id": "householdEquityShare",
       "label": "Household equities, share of financial assets",
       "group": "fragility",
-      "value": 48.2301,
+      "value": 48.6174,
       "unit": "% of financial assets",
-      "asOf": "2026-06-30",
+      "asOf": "2026-09-30",
       "score": 100,
       "previousScore": 100,
       "weight": 0.75,
       "direction": "higher",
       "trend": "flat",
-      "detail": "Fed Z.1 households, Q2 2026, FRED BOGZ1FL153064486Q",
+      "detail": "Fed Z.1 households, Q3 2026, FRED BOGZ1FL153064486Q",
       "eli5": "The slice of ordinary households' savings that sits in shares. The bigger the slice, the fewer new buyers are left to push prices up, and the harder a fall would hit.",
       "sources": [
         7
@@ -323,15 +304,15 @@
       "id": "soxToSp500Ratio",
       "label": "Semiconductor index ÷ S&P 500",
       "group": "fragility",
-      "value": 1.282,
+      "value": 1.2824,
       "unit": "index ratio",
       "asOf": "2026-12-15",
       "score": 55.9,
-      "previousScore": 57.0,
+      "previousScore": 55.9,
       "weight": 1,
       "direction": "higher",
       "trend": "down",
-      "detail": "PHLX Semiconductor ÷ S&P 500 close, 11 Dec 2026, Yahoo",
+      "detail": "PHLX Semiconductor ÷ S&P 500 close, 15 Dec 2026, Yahoo",
       "eli5": "The main chip-maker index compared with the S&P 500. Chips are the picks and shovels of the AI boom, so this shows how much of the market's bet is riding on it.",
       "sources": [
         23,
@@ -365,15 +346,15 @@
       "id": "tsmcRevenueGrowth",
       "label": "TSMC monthly revenue growth",
       "group": "fragility",
-      "value": 59.7,
+      "value": 63.5,
       "unit": "% y/y",
-      "asOf": "2026-10-31",
+      "asOf": "2026-11-30",
       "score": 100,
       "previousScore": 100,
       "weight": 0.75,
       "direction": "higher",
       "trend": "flat",
-      "detail": "October 2026 revenue NT$586.89bn, TSMC investor site",
+      "detail": "November 2026 revenue NT$561.91bn, TSMC investor site",
       "eli5": "How fast sales are growing at TSMC, the company that makes nearly every advanced AI chip. Its order book is an early read on whether AI demand is still speeding up.",
       "sources": [
         19
@@ -402,15 +383,15 @@
       "id": "bisCreditGap",
       "label": "BIS US credit-to-GDP gap",
       "group": "trigger",
-      "value": -11.3204,
+      "value": -9.4095,
       "unit": "percentage points",
-      "asOf": "2026-03-31",
+      "asOf": "2026-06-30",
       "score": 0,
       "previousScore": 0,
       "weight": 0.75,
       "direction": "higher",
       "trend": "flat",
-      "detail": "Credit-to-GDP gap, Q1 2026, BIS statistics API",
+      "detail": "Credit-to-GDP gap, Q2 2026, BIS statistics API",
       "eli5": "How far total US borrowing has run ahead of its usual path relative to the size of the economy. Near zero is routine; a big positive gap has come before most credit busts.",
       "sources": [
         9
@@ -509,12 +490,12 @@
   ],
   "composite": {
     "method": "weighted-mean",
-    "indicatorScore": 66.3,
-    "fragilityScore": 75.8,
+    "indicatorScore": 66.5,
+    "fragilityScore": 75.9,
     "triggerScore": 35.4,
     "confirmationScore": 88.3,
     "newsAdjustment": 2,
-    "reason": "A second 1%+ fall in a week, Nscale pausing a data-centre build for lack of funding, and futures pricing 83% odds of another Fed hike.",
+    "reason": "Third straight fall in the S&P 500, Nvidia at a 2026 low after pausing China shipments, and hot core producer prices raising January Fed-hike fears.",
     "indicatorCount": 15,
     "missingCount": 0
   },
@@ -540,9 +521,9 @@
       ]
     },
     {
-      "label": "TSMC October revenue growth",
-      "value": "+59.7% y/y",
-      "note": "NT$586.89bn; 2026 revenue to date up 43.3% on 2025",
+      "label": "TSMC November revenue growth",
+      "value": "+63.5% y/y",
+      "note": "NT$561.9bn; 2026 revenue to date up 45.3% on 2025",
       "trend": "up",
       "eli5": "How fast sales are growing at TSMC, the company that makes nearly every advanced AI chip. Its order book is an early read on whether AI demand is still speeding up.",
       "sources": [
