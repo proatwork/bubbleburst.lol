@@ -27,7 +27,7 @@ export const LIMITS = {
   indicatorUnitMax: 28,
   indicatorDetailMax: 64,
   indicatorWeightMin: 0.5,
-  indicatorWeightMax: 2,
+  indicatorWeightMax: 3,
   /** How far the published indicatorScore may sit from the weighted mean of the listed scores. */
   compositeTolerance: 1,
   newsAdjustmentMax: 5,
@@ -36,4 +36,8 @@ export const LIMITS = {
   /** Unscored "fundamentals check" tiles: the counter-evidence the score ignores on purpose. */
   fundamentalsMin: 1,
   fundamentalsMax: 3,
+
+  /** Unscored "Is it happening?" tiles: lagging readings that confirm a downturn once it has started. */
+  watchMin: 1,
+  watchMax: 4,
 } as const;

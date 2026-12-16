@@ -286,6 +286,7 @@ Formulas use the full CSV unless noted. In FRED CSVs a missing value is an empty
    - That is deliberate: fragility measures the build-up, trigger the release.
    - The headline still drops slightly in an acute crisis. Accept that and say so on the page, or drop the complacency reading.
    - **My pick:** keep it at 0.75. It is the only indicator that is high right now on direct evidence (87.5).
+   - **Decision (2026-12-16):** dropped. The headline should not fall as a crisis starts. Fragility now totals 5.75 and the basket 14.75.
 2. **Group weights.** Proposed totals are fragility 6.5, trigger 7.5 and confirmation 1.5. The literature's best predictors (credit gap, DSR, credit+price booms) are slow fragility measures. Most of the daily movement will come from trigger.
    - If the page is meant to move during the day, that split is right.
    - If it should answer "how likely is a crisis in 2–3 years", raise fragility to about 9.

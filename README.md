@@ -1,6 +1,6 @@
 # Bubble Burst — manual
 
-One static page that answers "is a financial crisis coming?" several times a day: a pressure score from 0 to 100, how that number is made, four signals, a basket of scored indicators, an unscored fundamentals check, the score's history, a short analysis and the sources behind every claim. Built with Astro, deployed as plain HTML to Cloudflare Pages. All copy lives in one JSON file; the history chart is built from the archived copies of it.
+One static page that answers "is a financial crisis coming?" several times a day: a pressure score from 0 to 100, how that number is made, four signals, a basket of scored indicators, unscored "Is it happening?" and fundamentals strips, the score's history, a short analysis and the sources behind every claim. Built with Astro, deployed as plain HTML to Cloudflare Pages. All copy lives in one JSON file; the history chart is built from the archived copies of it.
 
 ## Requirements
 
@@ -55,10 +55,11 @@ Field by field:
 | `sources` | 3–30 items with `title`, `publisher`, `url` (https only, unique) and `date`. **Every source must be cited at least once** — by a paragraph, a signal, a fundamentals tile, the summary or an indicator |
 | `generatedBy` | Model or author identifier shown in the footer |
 | `indicators` | Optional, 1–20 items: the scored basket (see below). When present, `composite` is required and the page shows the basket table and the "how the number is made" strip |
-| `composite` | How the basket was combined: `method` (`"weighted-mean"`), `indicatorScore`, optional `fragilityScore`, `triggerScore`, `confirmationScore`, `newsAdjustment` (integer −5…5), optional `reason` (≤ 160), `indicatorCount` (must equal the number of indicators listed), `missingCount` |
+| `composite` | How the basket was combined: `method` (`"weighted-mean"`), `indicatorScore`, optional `fragilityScore`, `triggerScore`, `confirmationScore` (legacy: older readings only), `newsAdjustment` (integer −5…5), optional `reason` (≤ 160), `indicatorCount` (must equal the number of indicators listed), `missingCount` |
+| `watch` | Optional, 1–4 tiles shaped like `signals`: lagging readings (Sahm rule, loan delinquency, hedge-fund leverage) that confirm a downturn once it has started. Not scored; shown as an outlined "Is it happening?" strip |
 | `fundamentals` | Optional, 1–3 tiles shaped like `signals`: the readings the score ignores on purpose. Shown as an outlined "Fundamentals check" strip |
 
-Each indicator has `id` (camelCase, unique), `label` (≤ 56), `group` (`fragility`, `trigger` or `confirmation`), `value` (a number), `unit` (≤ 28), `asOf` (the date the figure refers to), `score` (0–100, one decimal), optional `previousScore`, `weight` (0.5–2), optional `direction` (`higher` or `lower` = more crisis risk), optional `trend`, optional `stale` (carried forward because both fetches failed), optional `verified` (false for a feed never fetched successfully in testing), `detail` (≤ 64, what the figure measures and where it comes from), optional `eli5` (≤ 200) and `sources`. The reference levels, fetch URLs and weights are not in the JSON; they live in `ROUTINE.md`.
+Each indicator has `id` (camelCase, unique), `label` (≤ 56), `group` (`fragility` or `trigger`; `confirmation` only in older readings), `value` (a number), `unit` (≤ 28), `asOf` (the date the figure refers to), `score` (0–100, one decimal), optional `previousScore`, `weight` (0.5–3), optional `direction` (`higher` or `lower` = more crisis risk), optional `trend`, optional `stale` (carried forward because both fetches failed), optional `verified` (false for a feed never fetched successfully in testing), `detail` (≤ 64, what the figure measures and where it comes from), optional `eli5` (≤ 200) and `sources`. The reference levels, fetch URLs and weights are not in the JSON; they live in `ROUTINE.md`.
 
 `eli5` is the plain-language "what is this?" for a signal, a fundamentals tile or an indicator: one or two sentences for someone who has never heard of the figure. When present, the tile's label or the indicator's name gets a dotted underline and shows the text on hover, keyboard focus or tap. The fixed wording for each basket indicator is in `ROUTINE.md`; the "how the number is made" strip has its own, kept in `src/components/Composite.astro`.
 

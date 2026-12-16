@@ -201,9 +201,9 @@ test('asOf must be a real calendar date', () => {
   expectInvalid(s, 'calendar date');
 });
 
-test('indicator weights stay between 0.5 and 2', () => {
+test('indicator weights stay between 0.5 and 3', () => {
   const s = loadBasketFixture();
-  s.indicators![0].weight = 3;
+  s.indicators![0].weight = 3.5;
   expectInvalid(s, 'weight');
 });
 
@@ -233,4 +233,16 @@ test('up to 30 sources are accepted', () => {
   s.sources.push({ title: `Extra ${n}`, publisher: 'Test', url: `https://example.com/${n}`, date: '2026-10-01' });
   s.signals[0].sources.push(n);
   expectInvalid(s, 'sources');
+});
+
+test('watch tiles are optional, unscored, 1–4 long, and their citations are checked', () => {
+  const s = loadBasketFixture();
+  s.watch = [{ label: 'Sahm rule', value: '−0.03 pp', note: 'unemployment is not rising', trend: 'flat', sources: [1] }];
+  assert.equal(parseStatus(s).watch!.length, 1);
+  const bad = loadBasketFixture();
+  bad.watch = [{ label: 'Sahm rule', value: '−0.03 pp', note: 'unemployment is not rising', sources: [99] }];
+  expectInvalid(bad, 'watch.0.sources');
+  const many = loadBasketFixture();
+  many.watch = Array.from({ length: 5 }, () => ({ label: 'Tile', value: '1', note: 'note', sources: [1] }));
+  expectInvalid(many, 'watch');
 });

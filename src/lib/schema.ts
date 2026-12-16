@@ -105,6 +105,7 @@ export const CompositeSchema = z.strictObject({
   indicatorScore: score,
   fragilityScore: score.optional(),
   triggerScore: score.optional(),
+  /** Legacy: older readings had a scored confirmation group. The current basket has none. */
   confirmationScore: score.optional(),
   newsAdjustment: z.number().int().min(-LIMITS.newsAdjustmentMax).max(LIMITS.newsAdjustmentMax),
   reason: text(LIMITS.compositeReasonMax).optional(),
@@ -137,6 +138,8 @@ export const StatusSchema = z
     composite: CompositeSchema.optional(),
     /** Unscored counter-evidence tiles, shaped like signals. */
     fundamentals: z.array(SignalSchema).min(LIMITS.fundamentalsMin).max(LIMITS.fundamentalsMax).optional(),
+    /** Unscored "Is it happening?" tiles: lagging readings that confirm a downturn, shaped like signals. */
+    watch: z.array(SignalSchema).min(LIMITS.watchMin).max(LIMITS.watchMax).optional(),
   })
   .superRefine((status, ctx) => {
     const sourceCount = status.sources.length;
@@ -164,6 +167,7 @@ export const StatusSchema = z
 
     status.signals.forEach((signal, i) => check(signal.sources, ['signals', i, 'sources']));
     status.fundamentals?.forEach((tile, i) => check(tile.sources, ['fundamentals', i, 'sources']));
+    status.watch?.forEach((tile, i) => check(tile.sources, ['watch', i, 'sources']));
     status.indicators?.forEach((indicator, i) => check(indicator.sources, ['indicators', i, 'sources']));
 
     if (status.indicators) {

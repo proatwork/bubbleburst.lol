@@ -4,7 +4,7 @@ import { BANDS, type Band, PRESSURE_MAX } from './bands.ts';
  * Which sub-score an indicator feeds.
  * fragility: how much debt, debt cost and asset-price froth has built up (slow, non-timing).
  * trigger: the things that have historically set crises off (rates, funding, the dollar, bank shares, market stress).
- * confirmation: lagging series that only confirm a crisis already under way; low weight by design.
+ * confirmation: legacy group from older readings; the current basket shows lagging series as unscored `watch` tiles instead.
  */
 export const INDICATOR_GROUPS = ['fragility', 'trigger', 'confirmation'] as const;
 export type IndicatorGroup = (typeof INDICATOR_GROUPS)[number];
@@ -16,8 +16,8 @@ export const GROUP_LABEL: Record<IndicatorGroup, string> = {
 };
 
 export const GROUP_MEANING: Record<IndicatorGroup, string> = {
-  fragility: 'How much debt, debt cost and asset-price froth has built up. Says how far there is to fall, not when.',
-  trigger: 'Rates, funding, the dollar and market stress: what has historically set crises off.',
+  fragility: 'How much debt and debt cost has built up, at home and in dollars abroad. Says how far there is to fall, not when.',
+  trigger: 'Bank shares, rates after a long easing, the yield curve, lending standards and market stress: what has set crises off.',
   confirmation: 'Lagging series that only confirm a crisis under way. Kept at low weight.',
 };
 
