@@ -1,9 +1,9 @@
-import sys; sys.path.insert(0,'/private/tmp/claude-501/s/897286636917/scratchpad/work')
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 import warnings; warnings.filterwarnings('ignore')
 Hh=piv('H','770'); dH=Hh-Hh.shift(12)
 rp=pd.read_pickle(D+'rpp.pkl'); lhp=(np.log(rp/rp.shift(12))*100).reindex(d3.index)
-cr=pd.read_csv(D+'crisis.csv')
+cr=pd.read_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)),'lv_crisis_starts.csv'))
 P=[c for c in COUNTRIES if c in lhp.columns and c in dH.columns and c not in ('XM','US')]
 red=(dH[P]>=7.6)&(lhp[P]>=12.67); av=dH[P].notna()&lhp[P].notna()
 tot=red.where(av,False).sum(axis=1); n=av.sum(axis=1); share=(tot/n*100).where(n>=12)

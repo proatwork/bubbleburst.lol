@@ -1,10 +1,10 @@
 """Country-quarter test of the red-zone flag (credit-to-GDP +T pp and real house prices +H % over 12 quarters)
 against Laeven-Valencia systemic banking crisis start years (crisis.csv: cty,year)."""
-import sys; sys.path.insert(0,'/private/tmp/claude-501/s/897286636917/scratchpad/work')
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 import warnings; warnings.filterwarnings('ignore')
 rp=pd.read_pickle(D+'rpp.pkl'); hp3=((rp/rp.shift(12)-1)*100).reindex(d3.index)
-cr=pd.read_csv(D+'crisis.csv')
+cr=pd.read_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)),'lv_crisis_starts.csv'))
 P=[c for c in COUNTRIES if c in hp3.columns and c!='XM']
 yr=pd.Series([int(t[:4]) for t in d3.index],index=d3.index)
 def test(T,Hh,cols=P,start=1975,end=2014,guard=False):

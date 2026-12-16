@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/private/tmp/claude-501/s/897286636917/scratchpad/work')
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 import warnings; warnings.filterwarnings('ignore')
 rp=pd.read_pickle(D+'rpp.pkl'); dsr=pd.read_pickle(D+'dsr.pkl')

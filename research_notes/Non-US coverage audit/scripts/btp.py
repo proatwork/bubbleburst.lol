@@ -1,5 +1,5 @@
 import pandas as pd, numpy as np, warnings; warnings.filterwarnings('ignore')
-D='/private/tmp/claude-501/s/897286636917/scratchpad/dl/'
+import os; D=os.environ.get('BB_DATA', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')).rstrip('/')+'/'
 def irs(c):
     x=pd.read_csv(D+f'irs_{c}.csv',usecols=['TIME_PERIOD','OBS_VALUE']); return x.set_index('TIME_PERIOD').OBS_VALUE
 it,de=irs('IT'),irs('DE')

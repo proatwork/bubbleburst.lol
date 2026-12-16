@@ -1,10 +1,10 @@
 """Does red-zone breadth among OTHER economies predict a country's LV crisis within 3 years, beyond its own red-zone flag?
 Linear probability model on country-quarters 1975-2014, crisis windows excluded (GHSS Table 7 analogue)."""
-import sys; sys.path.insert(0,'/private/tmp/claude-501/s/897286636917/scratchpad/work')
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 import warnings; warnings.filterwarnings('ignore')
 rp=pd.read_pickle(D+'rpp.pkl'); hp3=((rp/rp.shift(12)-1)*100).reindex(d3.index)
-cr=pd.read_csv(D+'crisis.csv')
+cr=pd.read_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)),'lv_crisis_starts.csv'))
 P=[c for c in COUNTRIES if c in hp3.columns and c!='XM']
 red=((d3[P]>=8)&(hp3[P]>=15)); av=d3[P].notna()&hp3[P].notna()
 tot=red.where(av,False).sum(axis=1); n=av.sum(axis=1)

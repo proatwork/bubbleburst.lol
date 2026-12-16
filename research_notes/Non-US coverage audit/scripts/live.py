@@ -1,5 +1,5 @@
 import pandas as pd, numpy as np
-L='/private/tmp/claude-501/s/897286636917/scratchpad/live/'
+import os; L=os.environ.get('BB_DATA', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')).rstrip('/')+'/live/'
 cg=pd.read_csv(L+'cg.csv'); sp=pd.read_csv(L+'spp.csv'); tu=pd.read_csv(L+'tcusd.csv')
 R=cg.pivot(index='TIME_PERIOD',columns='BORROWERS_CTY',values='OBS_VALUE')
 H=sp.pivot(index='TIME_PERIOD',columns='REF_AREA',values='OBS_VALUE')

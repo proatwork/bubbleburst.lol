@@ -1,11 +1,11 @@
 """GHSS household R-zone with their Table 1 cutoffs (household credit/GDP +7.60 pp, real house prices +12.67% log) vs the private-credit version."""
-import sys; sys.path.insert(0,'/private/tmp/claude-501/s/897286636917/scratchpad/work')
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 import warnings; warnings.filterwarnings('ignore')
 Hh=piv('H','770'); dH=Hh-Hh.shift(12)
 rp=pd.read_pickle(D+'rpp.pkl'); hp3=((rp/rp.shift(12)-1)*100).reindex(d3.index); lhp=(np.log(rp/rp.shift(12))*100).reindex(d3.index)
-cr=pd.read_csv(D+'crisis.csv')
-P=[c for c in COUNTRIES if c in hp3.columns and c!='XM']
+cr=pd.read_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)),'lv_crisis_starts.csv'))
+P=[c for c in COUNTRIES if c in hp3.columns and c not in ('XM','US')]
 def run(red,av,label):
     tot=red.where(av,False).sum(axis=1); n=av.sum(axis=1); rows=[]
     for t in d3.index:

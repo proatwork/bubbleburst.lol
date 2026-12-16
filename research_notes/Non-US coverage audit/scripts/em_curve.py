@@ -1,6 +1,6 @@
 """EM credit overlap (BIS GLI all non-US vs EME-only vs LBS cross-border claims on EMEs) and an ex-US 'global' 10y-3m slope from OECD data on FRED."""
 import pandas as pd, numpy as np, glob, os, warnings; warnings.filterwarnings('ignore')
-D='/private/tmp/claude-501/s/897286636917/scratchpad/dl/'
+import os; D=os.environ.get('BB_DATA', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')).rstrip('/')+'/'
 def bis(f):
     x=pd.read_csv(D+f); return x.set_index('TIME_PERIOD')['OBS_VALUE']
 g3p=bis('gli.csv'); g4t=bis('gli4t.csv'); lbs=bis('lbs4t.csv')

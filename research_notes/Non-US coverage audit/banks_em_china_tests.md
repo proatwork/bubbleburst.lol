@@ -43,7 +43,7 @@ As an indicator, an average of the European and Japanese drawdowns behaves like 
 - BIS dollar credit to EME non-banks, `https://stats.bis.org/api/v2/data/dataflow/BIS/WS_GLI/1.0/Q.USD.4T.N.A.I.B.771?format=csv`: 8.71% y/y in 2026-Q2. BIS cross-border bank claims on EMEs, `https://stats.bis.org/api/v2/data/dataflow/BIS/WS_LBS_D_PUB/1.0/Q.G.C.A.TO1.A.5J.A.5A.A.4T.N?format=csv`: 10.31% in 2026-Q2, history from 1978.
 - Overlap with the slot the basket already has (`globalUsdCredit`, all non-US borrowers), quarterly 1999–2026: GLI non-US vs GLI EME 0.84; vs LBS EME 0.79; GLI EME vs LBS EME 0.86. Readings: 2007-Q2 24.4 / 18.1 / 24.7; 2008-Q2 13.3 / 25.1 / 26.8; 2026-Q2 8.1 / 8.7 / 10.3. [judgment]
 - Aldasoro, Borio & Drehmann tested cross-border credit and found a usable crisis signal [published test]. The basket's GLI slot is the nearest keyless form of it, so an EME-only copy would double-count. The one place LBS beats the GLI is history (1978 against 1999): useful for back-tests, not for a second scored slot. [judgment]
-- Cesa-Bianchi, Martin & Thwaites find the foreign-credit effect is not significant for emerging markets, and that US financial conditions (VIX, spreads, short rates) predict crises abroad about as well as foreign credit [published test]. The basket's dollar, Fed-rate and OFR FSI slots already carry those. [judgment]
+- Cesa-Bianchi, Martin & Thwaites find the foreign-credit effect is not significant for emerging markets, and that loose US conditions (low VIX, low spreads, low short rates) predict crises abroad about as well as foreign credit [published test]. No EM-specific keyless series adds to that. [judgment]
 
 ## Q5. China beyond the DSR: nothing to add
 

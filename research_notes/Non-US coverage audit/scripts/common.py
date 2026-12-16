@@ -1,5 +1,5 @@
 import pandas as pd, numpy as np
-D='/private/tmp/claude-501/s/897286636917/scratchpad/dl/'
+import os; D=os.environ.get('BB_DATA', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')).rstrip('/')+'/'
 tc=pd.read_pickle(D+'tc.pkl')
 def piv(b,u):
     s=tc[(tc.TC_BORROWERS==b)&(tc.UNIT_TYPE==u)&tc.TIME_PERIOD.notna()]

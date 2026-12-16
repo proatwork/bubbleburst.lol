@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/private/tmp/claude-501/s/897286636917/scratchpad/work')
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 C=[c for c in COUNTRIES if c not in ('US','XM')]
 pool=d3[C].stack()
