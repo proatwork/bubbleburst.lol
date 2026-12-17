@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fizz tube variants · bubbleburst.lol</title>
+<meta name="claude:search" content="Five variations of a fizz-tube pressure gauge for a bubble tracker, side by side: the current rising tube, a graduated cylinder tinted by band, a soda bottle whose cap pops at 100, a champagne flute whose foam overflows, and a sideways tube. One slider and band presets drive all five. Also: thermometer gauge, liquid level meter, design exploration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: light-dark(oklch(97.5% 0.008 268), oklch(14.5% 0.025 268));
+    --bg-2: light-dark(oklch(99.6% 0.003 268), oklch(18.5% 0.03 268));
+    --bg-3: light-dark(oklch(94.5% 0.012 268), oklch(23% 0.035 268));
+    --rule: light-dark(oklch(85% 0.016 268), oklch(32% 0.03 268));
+    --muted: light-dark(oklch(48% 0.03 268), oklch(68% 0.03 268));
+    --ink-2: light-dark(oklch(32% 0.03 268), oklch(84% 0.02 268));
+    --ink: light-dark(oklch(18% 0.03 268), oklch(97% 0.01 268));
+    --link: light-dark(oklch(50% 0.14 245), oklch(80% 0.12 200));
+    --f1: light-dark(oklch(68% 0.13 210), oklch(85% 0.13 200));
+    --f2: light-dark(oklch(58% 0.18 290), oklch(75% 0.16 290));
+    --f3: light-dark(oklch(62% 0.19 345), oklch(78% 0.17 340));
+    --f4: light-dark(oklch(75% 0.15 75), oklch(88% 0.13 80));
+    --foam: light-dark(oklch(99% 0.015 85), oklch(95% 0.02 85));
+    --bubble-core: light-dark(oklch(99% 0.005 268), oklch(20% 0.04 268));
+    --bubble-rim: light-dark(oklch(72% 0.1 285), oklch(95% 0.05 280));
+    --calm: light-dark(oklch(58% 0.12 175), oklch(78% 0.12 175));
+    --inflating: light-dark(oklch(68% 0.15 80), oklch(84% 0.14 90));
+    --stretched: light-dark(oklch(62% 0.17 45), oklch(73% 0.16 50));
+    --critical: light-dark(oklch(54% 0.21 25), oklch(66% 0.21 25));
+    --burst: var(--ink);
+    --band: var(--stretched);
+    --display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+    --body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  }
+  :root[data-theme=light] { color-scheme: light; }
+  :root[data-theme=dark] { color-scheme: dark; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+  main { max-width: 76rem; margin-inline: auto; padding: 0 clamp(1rem, 4vw, 2.5rem) 4rem; }
+  h1 { font: 800 clamp(2rem, 3vw + 1rem, 3rem)/1.05 var(--display); letter-spacing: -0.03em; margin: 2.5rem 0 0.5rem; }
+  .intro { color: var(--muted); max-width: 44rem; margin: 0 0 1.5rem; }
+
+  .ctl { position: sticky; top: 0; z-index: 5; background: color-mix(in oklch, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); padding: 0.75rem 0; margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
+  .ctl label { display: flex; align-items: center; gap: 0.75rem; flex: 1 1 16rem; font-size: 0.9rem; color: var(--muted); }
+  .ctl input { flex: 1; accent-color: var(--band); height: 44px; }
+  .ctl output { font: 800 1.6rem/1 var(--display); color: var(--ink); width: 3.2ch; text-align: right; font-variant-numeric: tabular-nums; }
+  .ctl .band { font-weight: 600; color: var(--band); width: 5.5rem; }
+  .presets { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  button { font: 500 0.8rem var(--body); color: var(--ink-2); background: var(--bg-2); border: 1px solid var(--rule); border-radius: 99px; padding: 0 0.85rem; min-height: 36px; cursor: pointer; }
+  button:hover { border-color: var(--muted); }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  button[aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
+  article { background: var(--bg-2); border: 1px solid var(--rule); border-radius: 22px; padding: 1.25rem 1.25rem 1.1rem; display: flex; flex-direction: column; }
+  article h2 { font: 600 1.35rem/1.1 var(--display); letter-spacing: -0.02em; margin: 0 0 0.25rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; }
+  article h2 span { font: 500 0.8rem var(--body); color: var(--muted); letter-spacing: 0; }
+  article > p { margin: 0 0 0.75rem; color: var(--muted); font-size: 0.9rem; }
+  .stage { flex: 1; display: grid; place-items: center; padding-block: 0.75rem; min-height: 18rem; }
+  .stage svg { width: 100%; max-width: 24rem; height: auto; overflow: visible; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 0.75rem; margin: 0.75rem 0 0; padding-top: 0.75rem; border-top: 1px solid var(--rule); font-size: 0.85rem; }
+  dt { color: var(--muted); }
+  dd { margin: 0; color: var(--ink-2); }
+
+  svg text { font-family: var(--mono); fill: var(--muted); }
+  svg text:not([font-size]) { font-size: 12px; }
+  svg .big { font-family: var(--display); font-weight: 800; fill: var(--ink); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+  .fizz { animation: rise var(--d, 3s) linear infinite; animation-delay: var(--delay, 0s); opacity: 0; }
+  @keyframes rise { 0% { transform: translateY(0); opacity: 0; } 12% { opacity: 0.85; } 90% { opacity: 0.85; } 100% { transform: translateY(var(--rise)); opacity: 0; } }
+  .drift { animation: drift var(--d, 3s) linear infinite; animation-delay: var(--delay, 0s); opacity: 0; }
+  @keyframes drift { 0% { transform: translateX(0); opacity: 0; } 12% { opacity: 0.85; } 90% { opacity: 0.85; } 100% { transform: translateX(var(--dx)); opacity: 0; } }
+  .cap { transition: transform 500ms cubic-bezier(0.34, 1.5, 0.64, 1); }
+  @media (prefers-reduced-motion: reduce) { .fizz, .drift { animation: none; opacity: 0.6; } .cap { transition: none; } }
+  .foot { margin-top: 2rem; color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Five takes on the fizz tube</h1>
+  <p class="intro">The current hero gauge and four variations on it, all at the same score. Move the slider or pick a band; check 100 for each one's burst state.</p>
+
+  <div class="ctl">
+    <label for="p">Score <input type="range" id="p" min="0" max="100" value="69"><output id="po">69</output><span class="band" id="pb">Stretched</span></label>
+    <div class="presets" id="presets"></div>
+  </div>
+
+  <div class="grid">
+    <article>
+      <h2>A · Tube <span>current mockup</span></h2>
+      <p>Iridescent fizz in a rounded tube; band bars and a 0–100 scale on the right.</p>
+      <div class="stage"><svg id="g-a" viewBox="0 0 400 430" role="img"></svg></div>
+      <dl><dt>Good for</dt><dd>Matches the rest of the mockup; clear scale.</dd><dt>Watch out</dt><dd>Closest to a thermometer.</dd></dl>
+    </article>
+    <article>
+      <h2>B · Cylinder <span>tinted by band</span></h2>
+      <p>A graduated lab cylinder. The liquid takes the band's colour and the marks are etched on the glass.</p>
+      <div class="stage"><svg id="g-b" viewBox="0 0 400 430" role="img"></svg></div>
+      <dl><dt>Good for</dt><dd>The band reads from colour alone; most precise to read.</dd><dt>Watch out</dt><dd>Drops the iridescent brand colour; more lab than fun.</dd></dl>
+    </article>
+    <article>
+      <h2>C · Soda bottle <span>the cap pops</span></h2>
+      <p>The bottle fills toward the neck. The cap, in the band's colour, lifts and strains above 75 and flies off at 100.</p>
+      <div class="stage"><svg id="g-c" viewBox="0 0 400 430" role="img"></svg></div>
+      <dl><dt>Good for</dt><dd>The pop tells the story; the best burst state and the most playful.</dd><dt>Watch out</dt><dd>The narrow neck makes 85–100 look like a small step.</dd></dl>
+    </article>
+    <article>
+      <h2>D · Champagne flute <span>foam grows</span></h2>
+      <p>A single stream of bubbles rises in a flute. The foam head thickens with pressure and spills over the rim at 100.</p>
+      <div class="stage"><svg id="g-d" viewBox="0 0 400 430" role="img"></svg></div>
+      <dl><dt>Good for</dt><dd>Elegant; "the party" fits a boom.</dd><dt>Watch out</dt><dd>Champagne can read as bullish; the narrow bowl makes low scores tiny.</dd></dl>
+    </article>
+    <article>
+      <h2>E · Sideways <span>header and phone</span></h2>
+      <p>The same tube laid flat. Bands run left to right underneath and the number rides the surface.</p>
+      <div class="stage"><svg id="g-e" viewBox="0 0 400 200" role="img"></svg></div>
+      <dl><dt>Good for</dt><dd>A short, wide slot: a header strip, social card or the top of a phone screen.</dd><dt>Watch out</dt><dd>Bubbles drifting sideways is less natural; less presence as a hero.</dd></dl>
+    </article>
+  </div>
+
+  <p class="foot">Mockup. Bands as on the live site: Calm 0–24, Inflating 25–49, Stretched 50–74, Critical 75–99, Burst 100. Today's reading is 69.</p>
+</main>
+
+<script>
+{
+  const BANDS = [
+    { id: 'calm', label: 'Calm', min: 0, max: 24 },
+    { id: 'inflating', label: 'Inflating', min: 25, max: 49 },
+    { id: 'stretched', label: 'Stretched', min: 50, max: 74 },
+    { id: 'critical', label: 'Critical', min: 75, max: 99 },
+    { id: 'burst', label: 'Burst', min: 100, max: 100 },
+  ];
+  const FOUR = BANDS.slice(0, 4);
+  const PRESETS = [['Calm', 12], ['Inflating', 38], ['Today', 69], ['Critical', 86], ['Burst', 100]];
+  const bandFor = p => BANDS.find(b => p >= b.min && p <= b.max);
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, a, parent) => { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); parent && parent.appendChild(n); return n; };
+  const txt = (parent, x, y, s, a = {}) => { const t = el('text', { x, y, ...a }, parent); t.textContent = s; return t; };
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+  function base(svg, k) {
+    svg.replaceChildren();
+    const defs = el('defs', {}, svg);
+    defs.innerHTML = `
+      <radialGradient id="${k}glass" cx="50%" cy="50%" r="60%"><stop offset="55%" style="stop-color:var(--bubble-core)" stop-opacity=".1"/><stop offset="100%" style="stop-color:var(--bubble-rim)" stop-opacity=".4"/></radialGradient>
+      <linearGradient id="${k}film" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--f1)"/><stop offset=".35" style="stop-color:var(--f2)"/><stop offset=".65" style="stop-color:var(--f3)"/><stop offset="1" style="stop-color:var(--f4)"/></linearGradient>
+      <linearGradient id="${k}v" x1="0" y1="1" x2="0" y2="0"><stop offset="0" style="stop-color:var(--f1)"/><stop offset=".5" style="stop-color:var(--f2)"/><stop offset="1" style="stop-color:var(--f3)"/></linearGradient>
+      <linearGradient id="${k}h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--f1)"/><stop offset=".5" style="stop-color:var(--f2)"/><stop offset="1" style="stop-color:var(--f3)"/></linearGradient>
+      <linearGradient id="${k}gold" x1="0" y1="1" x2="0" y2="0"><stop offset="0" style="stop-color:var(--f4)"/><stop offset="1" style="stop-color:var(--f3)"/></linearGradient>`;
+    return defs;
+  }
+  const clipPath = (defs, id, shape, a) => el(shape, a, el('clipPath', { id }, defs));
+
+  // Rising bubbles: xs(i) gives each bubble's x, they start near bot and fade at the surface.
+  function fizz(parent, n, xs, bot, level, rMax = 7, stroke = 'white') {
+    for (let i = 0; i < n; i++) {
+      const r = 1.5 + (i * 7) % rMax, start = bot - 6 - ((i * 53) % 26);
+      el('circle', { class: 'fizz', cx: xs(i), cy: start, r, fill: 'none', stroke, 'stroke-width': 1.2, style: `--rise:${Math.min(0, level - start + r)}px;--d:${2.2 + (i % 5) * 0.5}s;--delay:${-(i * 0.37)}s` }, parent);
+    }
+  }
+  // The number rides the liquid surface, left of the vessel.
+  function rideNumber(svg, xRight, level, top, bot, p, size = 84) {
+    const ny = clamp(level + size * 0.33, top + size * 0.75, bot - 24);
+    el('line', { x1: xRight + 6, y1: level, x2: xRight + 20, y2: level, stroke: 'var(--ink)', 'stroke-width': 1.5 }, svg);
+    txt(svg, xRight, ny, p, { class: 'big', 'font-size': size, 'text-anchor': 'end' });
+    txt(svg, xRight - 2, ny + 20, 'of 100', { 'text-anchor': 'end' });
+  }
+  // Band bars and names on the right of a vertical vessel.
+  function bandScale(svg, x, Y, b, ticks) {
+    for (const bb of FOUR) {
+      const on = bb.id === b.id;
+      el('rect', { x, y: Y(bb.max + 1) + 1, width: 5, height: Y(bb.min) - Y(bb.max + 1) - 2, rx: 2.5, fill: `var(--${bb.id})`, opacity: on ? 1 : 0.35 }, svg);
+      txt(svg, x + 14, (Y(bb.min) + Y(bb.max + 1)) / 2 + 4, bb.label.toLowerCase(), { style: `fill:var(--${bb.id})`, 'font-weight': on ? 600 : 400 });
+    }
+    if (ticks) for (const v of [0, 25, 50, 75, 100]) txt(svg, 398, Y(v) + 4, v, { 'text-anchor': 'end', opacity: 0.7 });
+  }
+
+  // A · Tube (as in the main mockup)
+  function drawA(svg, p) {
+    const defs = base(svg, 'a'), b = bandFor(p);
+    const x = 190, w = 76, top = 24, bot = 400, Y = v => bot - (bot - top) * v / 100, level = Y(p);
+    clipPath(defs, 'aclip', 'rect', { x, y: top, width: w, height: bot - top, rx: w / 2 });
+    el('rect', { x, y: top, width: w, height: bot - top, rx: w / 2, fill: 'url(#aglass)', stroke: 'var(--rule)', 'stroke-width': 1.5, 'stroke-dasharray': p === 100 ? '6 6' : 'none' }, svg);
+    const liq = el('g', { 'clip-path': 'url(#aclip)' }, svg);
+    el('rect', { x, y: level, width: w, height: bot - level, fill: 'url(#av)', opacity: 0.55 }, liq);
+    el('line', { x1: x, y1: level, x2: x + w, y2: level, stroke: 'url(#afilm)', 'stroke-width': 3 }, liq);
+    fizz(liq, 16, i => x + 12 + ((i * 37) % (w - 24)), bot, level);
+    el('ellipse', { cx: x + 20, cy: top + 80, rx: 6, ry: 40, fill: 'white', opacity: 0.18 }, svg);
+    bandScale(svg, x + w + 12, Y, b, true);
+    rideNumber(svg, x - 24, level, top, bot, p);
+    if (p === 100) for (let i = 0; i < 7; i++) el('circle', { cx: x + 8 + i * 10, cy: top - 8 - (i % 3) * 9, r: 2 + (i % 3), fill: 'none', stroke: 'url(#afilm)', 'stroke-width': 1.5 }, svg);
+  }
+
+  // B · Graduated cylinder, liquid in the band colour
+  function drawB(svg, p) {
+    const defs = base(svg, 'b'), b = bandFor(p), col = `var(--${b.id === 'burst' ? 'critical' : b.id})`;
+    const x = 180, w = 100, rim = 26, top = 50, bot = 398, Y = v => bot - (bot - top) * v / 100, level = Y(p);
+    clipPath(defs, 'bclip', 'rect', { x: x + 1.5, y: rim, width: w - 3, height: bot - rim + 2 });
+    el('rect', { x, y: rim, width: w, height: bot - rim + 4, fill: 'url(#bglass)' }, svg);
+    const liq = el('g', { 'clip-path': 'url(#bclip)' }, svg);
+    el('rect', { x, y: level, width: w, height: bot - level + 4, style: `fill:${col}`, opacity: 0.58 }, liq);
+    el('path', { d: `M${x} ${level - 5}Q${x + w / 2} ${level + 6} ${x + w} ${level - 5}`, fill: 'none', style: `stroke:${col}`, 'stroke-width': 2.5 }, liq);
+    fizz(liq, 14, i => x + 34 + ((i * 29) % (w - 46)), bot, level, 6);
+    // glass: open top with a pouring lip, and a foot
+    el('path', { d: `M${x - 8} ${rim - 6}L${x} ${rim}L${x} ${bot}Q${x} ${bot + 4} ${x + 4} ${bot + 4}L${x + w - 4} ${bot + 4}Q${x + w} ${bot + 4} ${x + w} ${bot}L${x + w} ${rim}L${x + w + 8} ${rim - 6}`, fill: 'none', stroke: 'var(--muted)', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }, svg);
+    el('rect', { x: x - 30, y: bot + 4, width: w + 60, height: 10, rx: 5, fill: 'var(--rule)' }, svg);
+    for (let v = 0; v <= 100; v += 5) {
+      const major = v % 25 === 0;
+      el('line', { x1: x + 1, y1: Y(v), x2: x + (major ? 22 : 12), y2: Y(v), stroke: 'var(--ink-2)', 'stroke-width': major ? 1.5 : 1, opacity: 0.55 }, svg);
+      if (major) txt(svg, x + 26, Y(v) + 4, v, { style: 'fill:var(--ink-2)', opacity: 0.75 });
+    }
+    el('rect', { x: x + w - 14, y: rim + 20, width: 5, height: bot - rim - 60, rx: 2.5, fill: 'white', opacity: 0.16 }, svg);
+    bandScale(svg, x + w + 14, Y, b, false);
+    rideNumber(svg, x - 26, level, top, bot, p);
+    if (p === 100) for (const [dx, len] of [[0, 46], [9, 28]]) el('path', { d: `M${x + w + 6 + dx} ${rim - 4}q4 ${len / 2} 2 ${len}`, fill: 'none', style: `stroke:${col}`, 'stroke-width': 4, 'stroke-linecap': 'round', opacity: 0.6 }, svg);
+  }
+
+  // C · Soda bottle, the cap pops
+  function drawC(svg, p) {
+    const defs = base(svg, 'c'), b = bandFor(p), cx = 240;
+    const body = `M${cx - 25} 62L${cx + 25} 62L${cx + 25} 92C${cx + 25} 120 ${cx + 60} 130 ${cx + 60} 165L${cx + 60} 385Q${cx + 60} 400 ${cx + 45} 400L${cx - 45} 400Q${cx - 60} 400 ${cx - 60} 385L${cx - 60} 165C${cx - 60} 130 ${cx - 25} 120 ${cx - 25} 92Z`;
+    const top = 66, bot = 398, Y = v => bot - (bot - top) * v / 100, level = Y(p);
+    clipPath(defs, 'cclip', 'path', { d: body });
+    el('path', { d: body, fill: 'url(#cglass)', stroke: 'var(--rule)', 'stroke-width': 1.5 }, svg);
+    const liq = el('g', { 'clip-path': 'url(#cclip)' }, svg);
+    el('rect', { x: cx - 60, y: level, width: 120, height: bot - level + 4, fill: 'url(#cv)', opacity: 0.6 }, liq);
+    el('line', { x1: cx - 60, y1: level, x2: cx + 60, y2: level, stroke: 'url(#cfilm)', 'stroke-width': 3 }, liq);
+    fizz(liq, 18, i => cx - 48 + ((i * 41) % 96), bot, level);
+    el('ellipse', { cx: cx - 44, cy: 250, rx: 6, ry: 60, fill: 'white', opacity: 0.18 }, svg);
+    // cap: lifts with pressure, tilts above 75, flies off at 100
+    const lift = p === 100 ? -58 : -(p / 100) * 7, tilt = p === 100 ? -38 : p >= 75 ? -((p - 75) / 25) * 9 : 0, dx = p === 100 ? -52 : 0;
+    const cap = el('g', { class: 'cap', style: `transform:translate(${dx}px,${lift}px) rotate(${tilt}deg);transform-origin:${cx}px 52px` }, svg);
+    el('rect', { x: cx - 30, y: 38, width: 60, height: 26, rx: 5, fill: `var(--${b.id === 'burst' ? 'critical' : b.id})` }, cap);
+    for (let i = 0; i < 9; i++) el('line', { x1: cx - 24 + i * 6, y1: 42, x2: cx - 24 + i * 6, y2: 60, stroke: 'black', opacity: 0.18 }, cap);
+    if (p >= 75 && p < 100) {
+      const s = 0.3 + 0.7 * (p - 75) / 25;
+      for (const side of [-1, 1]) for (let i = 0; i < 3; i++) {
+        const y = 40 + i * 9, x1 = cx + side * 38, x2 = cx + side * (46 + 4 * s);
+        el('line', { x1, y1: y + lift, x2, y2: y - 3 + lift, stroke: 'var(--critical)', 'stroke-width': 2, 'stroke-linecap': 'round', opacity: s }, svg);
+      }
+    }
+    if (p === 100) {
+      for (let i = 0; i < 12; i++) { const a = -150 + i * 11, r = 22 + (i % 4) * 9; el('circle', { cx: cx + Math.cos(a * Math.PI / 180) * r, cy: 50 + Math.sin(a * Math.PI / 180) * r, r: 2 + (i % 3), fill: 'none', stroke: 'url(#cfilm)', 'stroke-width': 1.5 }, svg); }
+      el('path', { d: `M${cx - 22} 64Q${cx - 30} 40 ${cx} 34Q${cx + 30} 40 ${cx + 22} 64Z`, fill: 'var(--foam)', stroke: 'var(--rule)' }, svg);
+    }
+    bandScale(svg, cx + 72, Y, b, false);
+    rideNumber(svg, cx - 84, level, top, bot, p);
+  }
+
+  // D · Champagne flute, foam head grows and spills at 100
+  function drawD(svg, p) {
+    const defs = base(svg, 'd'), b = bandFor(p), cx = 232;
+    const bowl = `M${cx - 45} 44L${cx + 45} 44C${cx + 42} 160 ${cx + 30} 258 ${cx + 6} 298Q${cx} 306 ${cx - 6} 298C${cx - 30} 258 ${cx - 42} 160 ${cx - 45} 44Z`;
+    const top = 50, bot = 300, Y = v => bot - (bot - top) * v / 100, level = Y(p);
+    clipPath(defs, 'dclip', 'path', { d: bowl });
+    el('line', { x1: cx, y1: 304, x2: cx, y2: 388, stroke: 'var(--rule)', 'stroke-width': 4, 'stroke-linecap': 'round' }, svg);
+    el('ellipse', { cx, cy: 392, rx: 54, ry: 8, fill: 'url(#dglass)', stroke: 'var(--rule)', 'stroke-width': 1.5 }, svg);
+    el('path', { d: bowl, fill: 'url(#dglass)', stroke: 'var(--rule)', 'stroke-width': 1.5 }, svg);
+    const liq = el('g', { 'clip-path': 'url(#dclip)' }, svg);
+    el('rect', { x: cx - 46, y: level, width: 92, height: bot - level + 8, fill: 'url(#dgold)', opacity: 0.6 }, liq);
+    fizz(liq, 12, i => cx + ((i % 3) - 1) * 2, 298, level, 3);
+    const foam = 3 + 13 * p / 100;
+    if (p > 0) {
+      el('rect', { x: cx - 46, y: level - foam, width: 92, height: foam, fill: 'var(--foam)', opacity: 0.9 }, liq);
+      for (let x = cx - 46; x <= cx + 46; x += 7) el('circle', { cx: x, cy: level - foam, r: 3 + (x % 3), fill: 'var(--foam)' }, liq);
+    }
+    if (p === 100) {
+      el('path', { d: `M${cx - 50} 46Q${cx - 46} 18 ${cx} 16Q${cx + 46} 18 ${cx + 50} 46Z`, fill: 'var(--foam)', stroke: 'var(--rule)' }, svg);
+      for (const [x, len] of [[cx - 44, 60], [cx + 43, 90], [cx + 30, 34]]) el('path', { d: `M${x} 44q${x < cx ? -3 : 3} ${len / 2} ${x < cx ? -1 : 1} ${len}`, fill: 'none', stroke: 'var(--foam)', 'stroke-width': 6, 'stroke-linecap': 'round' }, svg);
+    }
+    el('path', { d: `M${cx - 36} 60C${cx - 34} 140 ${cx - 26} 210 ${cx - 14} 250`, fill: 'none', stroke: 'white', 'stroke-width': 4, 'stroke-linecap': 'round', opacity: 0.18 }, svg);
+    bandScale(svg, cx + 58, Y, b, false);
+    rideNumber(svg, cx - 66, level, top, bot + 60, p);
+  }
+
+  // E · Sideways tube
+  function drawE(svg, p) {
+    const defs = base(svg, 'e'), b = bandFor(p);
+    const x0 = 20, x1 = 380, y = 90, h = 46, X = v => x0 + (x1 - x0) * v / 100, edge = X(p);
+    clipPath(defs, 'eclip', 'rect', { x: x0, y, width: x1 - x0, height: h, rx: h / 2 });
+    el('rect', { x: x0, y, width: x1 - x0, height: h, rx: h / 2, fill: 'url(#eglass)', stroke: 'var(--rule)', 'stroke-width': 1.5, 'stroke-dasharray': p === 100 ? '6 6' : 'none' }, svg);
+    const liq = el('g', { 'clip-path': 'url(#eclip)' }, svg);
+    el('rect', { x: x0, y, width: edge - x0, height: h, fill: 'url(#eh)', opacity: 0.55 }, liq);
+    el('line', { x1: edge, y1: y, x2: edge, y2: y + h, stroke: 'url(#efilm)', 'stroke-width': 3 }, liq);
+    for (let i = 0; i < 16; i++) {
+      const r = 1.5 + (i * 7) % 6, sx = x0 + 6 + ((i * 29) % 40), cy = y + 9 + ((i * 17) % (h - 18));
+      el('circle', { class: 'drift', cx: sx, cy, r, fill: 'none', stroke: 'white', 'stroke-width': 1.2, style: `--dx:${Math.max(0, edge - sx - r)}px;--d:${2.4 + (i % 5) * 0.6}s;--delay:${-(i * 0.41)}s` }, liq);
+    }
+    el('rect', { x: x0 + 24, y: y + 7, width: x1 - x0 - 48, height: 5, rx: 2.5, fill: 'white', opacity: 0.18 }, svg);
+    for (const bb of FOUR) {
+      const on = bb.id === b.id, a = X(bb.min) + 1.5, z = X(bb.max + 1) - 1.5;
+      el('rect', { x: a, y: y + h + 12, width: z - a, height: 5, rx: 2.5, fill: `var(--${bb.id})`, opacity: on ? 1 : 0.35 }, svg);
+      txt(svg, (a + z) / 2, y + h + 34, bb.label.toLowerCase(), { 'text-anchor': 'middle', style: `fill:var(--${bb.id})`, 'font-weight': on ? 600 : 400 });
+    }
+    const nx = clamp(edge, x0 + 34, x1 - 34);
+    el('line', { x1: edge, y1: y - 12, x2: edge, y2: y - 2, stroke: 'var(--ink)', 'stroke-width': 1.5 }, svg);
+    txt(svg, nx, y - 18, p, { class: 'big', 'font-size': 60, 'text-anchor': 'middle' });
+    if (p === 100) for (let i = 0; i < 8; i++) el('circle', { cx: x1 + 8 + (i % 3) * 9, cy: y + 4 + i * 5, r: 2 + (i % 3), fill: 'none', stroke: 'url(#efilm)', 'stroke-width': 1.5 }, svg);
+  }
+
+  const G = [['g-a', drawA], ['g-b', drawB], ['g-c', drawC], ['g-d', drawD], ['g-e', drawE]];
+  const input = document.getElementById('p'), out = document.getElementById('po'), bandOut = document.getElementById('pb'), presets = document.getElementById('presets');
+  presets.innerHTML = PRESETS.map(([n, v]) => `<button type="button" data-v="${v}">${n} ${v}</button>`).join('');
+  function render(p) {
+    const b = bandFor(p);
+    document.documentElement.style.setProperty('--band', `var(--${b.id})`);
+    input.value = p; out.textContent = p; bandOut.textContent = b.label;
+    presets.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.v === p));
+    for (const [id, draw] of G) { const s = document.getElementById(id); draw(s, p); s.setAttribute('aria-label', `Pressure ${p} out of 100, ${b.label}`); }
+  }
+  input.addEventListener('input', () => render(+input.value));
+  presets.addEventListener('click', e => { const v = e.target.closest('button')?.dataset.v; if (v) render(+v); });
+  render(69);
+}
+</script>
+</body>
+</html>
