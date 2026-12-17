@@ -135,6 +135,11 @@ const headingId = heading ? `${slug}-heading` : undefined;
       grid-template-columns: minmax(0, 1fr) repeat(3, minmax(0, 1fr));
     }
 
+    /* Five tiles (the watch strip): one row of five rather than four plus an orphan. */
+    .strip[data-count='5'] {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
     .tile:nth-child(n + 3) {
       border-top: 0;
     }

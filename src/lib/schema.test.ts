@@ -235,14 +235,17 @@ test('up to 30 sources are accepted', () => {
   expectInvalid(s, 'sources');
 });
 
-test('watch tiles are optional, unscored, 1–4 long, and their citations are checked', () => {
+test('watch tiles are optional, unscored, 1–5 long, and their citations are checked', () => {
   const s = loadBasketFixture();
   s.watch = [{ label: 'Sahm rule', value: '−0.03 pp', note: 'unemployment is not rising', trend: 'flat', sources: [1] }];
   assert.equal(parseStatus(s).watch!.length, 1);
   const bad = loadBasketFixture();
   bad.watch = [{ label: 'Sahm rule', value: '−0.03 pp', note: 'unemployment is not rising', sources: [99] }];
   expectInvalid(bad, 'watch.0.sources');
+  const five = loadBasketFixture();
+  five.watch = Array.from({ length: 5 }, () => ({ label: 'Tile', value: '1', note: 'note', sources: [1] }));
+  assert.equal(parseStatus(five).watch!.length, 5);
   const many = loadBasketFixture();
-  many.watch = Array.from({ length: 5 }, () => ({ label: 'Tile', value: '1', note: 'note', sources: [1] }));
+  many.watch = Array.from({ length: 6 }, () => ({ label: 'Tile', value: '1', note: 'note', sources: [1] }));
   expectInvalid(many, 'watch');
 });

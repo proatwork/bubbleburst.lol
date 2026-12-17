@@ -138,7 +138,7 @@ export const StatusSchema = z
     composite: CompositeSchema.optional(),
     /** Unscored counter-evidence tiles, shaped like signals. */
     fundamentals: z.array(SignalSchema).min(LIMITS.fundamentalsMin).max(LIMITS.fundamentalsMax).optional(),
-    /** Unscored "Is it happening?" tiles: lagging readings that confirm a downturn, shaped like signals. */
+    /** Unscored "Is it happening?" tiles: readings that confirm trouble once it has started, shaped like signals. */
     watch: z.array(SignalSchema).min(LIMITS.watchMin).max(LIMITS.watchMax).optional(),
   })
   .superRefine((status, ctx) => {

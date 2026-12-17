@@ -37,7 +37,7 @@ export const LIMITS = {
   fundamentalsMin: 1,
   fundamentalsMax: 3,
 
-  /** Unscored "Is it happening?" tiles: lagging readings that confirm a downturn once it has started. */
+  /** Unscored "Is it happening?" tiles: readings that confirm trouble once it has started rather than warn of it. */
   watchMin: 1,
-  watchMax: 4,
+  watchMax: 5,
 } as const;
