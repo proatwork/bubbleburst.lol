@@ -1,63 +1,218 @@
 {
-  "updatedAt": "2026-12-17T00:56:48Z",
-  "pressure": 68,
-  "previousPressure": 69,
-  "headline": "Pressure eases to 68 as chip stocks rebound, but credit spreads widen",
-  "summary": "On Wednesday 16 December the S&P 500 rose 1.17% to 6,974 and the Nasdaq 1.48% as chipmakers rebounded. The basket scores 66.6; pressure is 68. [1][2]",
+  "updatedAt": "2026-12-17T01:10:01Z",
+  "pressure": 22,
+  "headline": "Not soon: debt is low, but bank shares and the Fed raise pressure",
+  "summary": "Pressure is 22/100 (Calm) on the new crisis basket. Debt and housing readings show no build-up, but bank shares are down 23% from their highs, the Fed is hiking and the dollar is at a 21-month high.",
   "signals": [
     {
-      "label": "High-yield spread",
-      "value": "391 bp",
-      "note": "Tue 15 Dec, wider from 385 bp on 14 Dec; score 35.3",
-      "trend": "up",
-      "eli5": "The extra interest risky companies pay to borrow compared with the US government. A small gap means lenders are relaxed; a widening gap often comes just before trouble.",
+      "label": "US bank stocks, off 12-month high",
+      "value": "23.1%",
+      "note": "down from 12-month high; score 72.3",
+      "trend": "flat",
+      "eli5": "How far US bank shares have fallen from their high of the past year. Big falls in bank stocks have come before credit crunches, even when there was no bank run.",
+      "sources": [
+        9,
+        26
+      ]
+    },
+    {
+      "label": "Europe and Japan bank stocks",
+      "value": "23.8%",
+      "note": "avg drop from 12-month high; score 75.4",
+      "trend": "flat",
+      "eli5": "How far European and Japanese bank shares have fallen from their high of the past year. It shows whether bank trouble is spreading beyond the US.",
+      "sources": [
+        10
+      ]
+    },
+    {
+      "label": "Shiller CAPE",
+      "value": "38.3",
+      "note": "partial-month price, Dec 2026; score 78.4",
+      "trend": "flat",
+      "eli5": "Share prices divided by ten years of average company profits, so one good or bad year cannot fool it. The higher it is, the more people are paying for each dollar of profit.",
       "sources": [
         8
       ]
     },
     {
-      "label": "Chips vs S&P 500 ratio",
-      "value": "1.344",
-      "note": "Wed 16 Dec; up from 1.282 on 15 Dec; score 60.2",
-      "trend": "up",
-      "eli5": "The main chip-maker index compared with the S&P 500. Chips are the picks and shovels of the AI boom, so this shows how much of the market's bet is riding on it.",
+      "label": "Fed rate rise from 3-year low",
+      "value": "50 bp",
+      "note": "hike on Wed 9 Dec to 4.25%; score 16.7",
+      "trend": "flat",
+      "eli5": "How far the Federal Reserve has raised its key rate from its lowest point of the past three years. Rate rises after a long spell of cheap money are what most often expose weak borrowers and banks.",
       "sources": [
-        23,
-        1
-      ]
-    },
-    {
-      "label": "10-year Treasury yield",
-      "value": "4.84%",
-      "note": "Tue 15 Dec, from 4.86% on 14 Dec; score 56.0",
-      "trend": "down",
-      "eli5": "The interest rate the US government pays to borrow for ten years. When it rises, safe bonds compete with shares, and expensive stocks are the first to look less attractive.",
-      "sources": [
-        11
-      ]
-    },
-    {
-      "label": "Nasdaq vs S&P 500 ratio",
-      "value": "3.352",
-      "note": "Tue 15 Dec, latest FRED close; score 73.7",
-      "trend": "up",
-      "eli5": "How the tech-heavy Nasdaq compares with the broader S&P 500. When this climbs, money is piling into tech faster than into everything else, which is what past bubbles looked like.",
-      "sources": [
-        21,
-        22
+        12,
+        29
       ]
     }
   ],
   "analysis": [
-    "The basket scores 66.6: fragility 76.5, trigger 34.6, confirmation 88.9. Price to sales (3.41), household equities (48.6% of financial assets), subprime auto delinquency (6.23%), TSMC growth (63.5% in November) and hyperscaler capex at 115% of operating cash flow sit beyond any prior burst. The BIS credit gap (−9.4 points) is calmest. [5][7][13][19][15][16][17][18][9]",
-    "On Wednesday 16 December the S&P 500 rose 1.17% to about 6,974 and the Nasdaq Composite 1.48% to about 23,448, reversing part of Tuesday's fall. Nvidia gained 3.4% to $123.28 after reports that Washington may allow more chip exports to China; AMD rose 9.3% and Micron about 7.9%. Micron reports on Thursday 17 December. [1][2][3]",
-    "The 10-year yield was 4.84% on 15 December and the high-yield spread 391 bp, up from 385 bp a day earlier; the Fed's upper bound is 4.25%, 50 bp above a year ago. [11][8][10] Why 68: the basket is 66.6, and the chip rebound offsets wider spreads, leaving a net nudge of 1 point."
+    "The indicator score is 20.5 out of 100: fragility averages 11.3 and triggers 32.9. Furthest into crisis territory are the Shiller CAPE at 38.3, European and Japanese bank shares 23.8% below their 12-month highs and US bank shares 23.1% below. Debt readings are calm: US credit-to-GDP is 9.1 points below its level three years ago, the debt service ratio is 14.2% of income, and none of 39 economies is in a borrowed housing boom. [8][9][10][1][2][6]",
+    "Trigger pressure comes from banks and rates. The Fed raised its target by 25 bp on Wednesday 9 December, 50 bp above its 3-year low, and projects two more hikes in 2027. On Monday 14 December JPMorgan fell almost 3% and Bank of America and Wells Fargo about 2%. Reuters said on Wednesday 16 December that the dollar index reached a 21-month high of 106.57. The yield curve is still upward sloping at 0.51 pp. [12][29][26][27][11]",
+    "News added 2 points: a hawkish Fed, a stronger dollar and weak bank shares outweighed Wednesday 16 December's chip-led stock rebound. This is the first reading on the financial-crisis basket, so 22 is the indicator score plus news, not a move from the earlier 68 on the old basket. The score is low because the slow debt and housing readings, the best-documented warnings, show no build-up. [27][28][4][3]"
   ],
   "sources": [
     {
-      "title": "Stock Market Today, Dec. 16: Nvidia Rises After Beijing Readout on Expanded Chip Exports",
-      "publisher": "The Motley Fool",
-      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/16/stock-market-today-dec-16-nvidia-rises-after-beijing-readout-on-expanded-chip-exports/",
+      "title": "Credit-to-GDP ratio, United States, private non-financial sector (WS_CREDIT_GAP)",
+      "publisher": "Bank for International Settlements",
+      "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CREDIT_GAP/1.0/Q.US.P.A.A?format=csv&lastNObservations=13",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Debt service ratios, United States, private non-financial sector (WS_DSR)",
+      "publisher": "Bank for International Settlements",
+      "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_DSR/1.0/Q.US.P?format=csv&lastNObservations=1",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Debt service ratios, China, private non-financial sector (WS_DSR)",
+      "publisher": "Bank for International Settlements",
+      "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_DSR/1.0/Q.CN.P?format=csv&lastNObservations=1",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Real Residential Property Prices for United States (QUSR628BIS)",
+      "publisher": "FRED, Federal Reserve Bank of St. Louis",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=QUSR628BIS",
+      "date": "2026-04-01"
+    },
+    {
+      "title": "Global liquidity indicators: US-dollar credit to non-banks outside the US (WS_GLI)",
+      "publisher": "Bank for International Settlements",
+      "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_GLI/1.0/Q.USD.3P.N.A.I.B.771?format=csv&lastNObservations=1",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Total credit statistics",
+      "publisher": "Bank for International Settlements",
+      "url": "https://data.bis.org/topics/TOTAL_CREDIT",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Chicago Fed National Financial Conditions Nonfinancial Leverage Subindex (NFCINONFINLEVERAGE)",
+      "publisher": "FRED, Federal Reserve Bank of St. Louis",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NFCINONFINLEVERAGE",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Online data Robert Shiller (S&P 500 CAPE)",
+      "publisher": "Robert Shiller / shillerdata.com",
+      "url": "https://shillerdata.com/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Nasdaq US Benchmark Banks Index, drop from 12-month high computed (NASDAQNQUSB3010)",
+      "publisher": "FRED, Federal Reserve Bank of St. Louis",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQNQUSB3010",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Nasdaq Developed Europe and Japan bank indexes, drops from 12-month high computed (NASDAQNQDMEU3010)",
+      "publisher": "FRED, Federal Reserve Bank of St. Louis",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQNQDMEU3010",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Daily Treasury Par Yield Curve Rates, December 2026",
+      "publisher": "U.S. Department of the Treasury",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/all/202612?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612&page&_format=csv",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Federal Funds Target Range - Upper Limit (DFEDTARU)",
+      "publisher": "FRED, Federal Reserve Bank of St. Louis",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Net percentage of banks tightening standards for commercial and industrial loans, large and mid-sized firms (DRTSCILM)",
+      "publisher": "FRED, Federal Reserve Bank of St. Louis",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DRTSCILM",
+      "date": "2026-10-01"
+    },
+    {
+      "title": "Excess bond premium (ebp_csv.csv)",
+      "publisher": "Federal Reserve Board",
+      "url": "https://www.federalreserve.gov/econres/notes/feds-notes/ebp_csv.csv",
+      "date": "2026-11-01"
+    },
+    {
+      "title": "OFR Financial Stress Index data",
+      "publisher": "Office of Financial Research",
+      "url": "https://www.financialresearch.gov/financial-stress-index/data/fsi.csv",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Treasury term premia (ACM model)",
+      "publisher": "Federal Reserve Bank of New York",
+      "url": "https://www.newyorkfed.org/research/data_indicators/term-premia-tabs",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Interest rate: JGB 10-year yield, Japan",
+      "publisher": "Ministry of Finance Japan",
+      "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Nominal Broad U.S. Dollar Index (DTWEXBGS)",
+      "publisher": "FRED, Federal Reserve Bank of St. Louis",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "90-day AA financial commercial paper rate (minus 3-month T-bill, DTB3) (RIFSPPFAAD90NB)",
+      "publisher": "FRED, Federal Reserve Bank of St. Louis",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RIFSPPFAAD90NB",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Real-time Sahm Rule Recession Indicator (SAHMREALTIME)",
+      "publisher": "FRED, Federal Reserve Bank of St. Louis",
+      "url": "https://fred.stlouisfed.org/data/SAHMREALTIME",
+      "date": "2026-11-01"
+    },
+    {
+      "title": "Delinquency Rate on All Loans, All Commercial Banks (DRALACBS)",
+      "publisher": "FRED, Federal Reserve Bank of St. Louis",
+      "url": "https://fred.stlouisfed.org/data/DRALACBS",
+      "date": "2026-07-01"
+    },
+    {
+      "title": "Delinquency Rate on Commercial Real Estate Loans excl. Farmland (DRCRELEXFACBS)",
+      "publisher": "FRED, Federal Reserve Bank of St. Louis",
+      "url": "https://fred.stlouisfed.org/data/DRCRELEXFACBS",
+      "date": "2026-07-01"
+    },
+    {
+      "title": "Hedge fund leverage: ten largest funds, Form PF",
+      "publisher": "Office of Financial Research",
+      "url": "https://data.financialresearch.gov/hf/v1/series/timeseries?mnemonic=FPF-ALLQHF_GAVN10_LEVERAGERATIO_AVERAGE",
+      "date": "2026-06-30"
+    },
+    {
+      "title": "Long-term interest rates, Italy and Germany (IRS), spread derived",
+      "publisher": "European Central Bank",
+      "url": "https://data-api.ecb.europa.eu/service/data/IRS/M.IT.L.L40.CI.0000.EUR.N.Z?format=csvdata",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "Federal government current expenditures: interest payments (A091RC1Q027SBEA), divided by receipts (FGRECPT)",
+      "publisher": "FRED, Federal Reserve Bank of St. Louis",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=A091RC1Q027SBEA",
+      "date": "2026-07-01"
+    },
+    {
+      "title": "Dow drops nearly 500 points as tech and bank stocks flounder",
+      "publisher": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/13/stock-market-today-live-updates.html",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "US stocks inch higher with tech, longer-dated US Treasury yields up",
+      "publisher": "Reuters (via Kitco)",
+      "url": "https://www.kitco.com/news/off-the-wire/2026-12-16/us-stocks-inch-higher-tech-longer-dated-us-treasury-yields",
       "date": "2026-12-16"
     },
     {
@@ -67,455 +222,409 @@
       "date": "2026-12-16"
     },
     {
-      "title": "Stock Market Today, Dec. 16: Nvidia Rises After Beijing Readout on Expanded Chip Exports",
-      "publisher": "Yahoo Finance (Motley Fool)",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-16-221653070.html",
-      "date": "2026-12-16"
-    },
-    {
-      "title": "Shiller PE Ratio",
-      "publisher": "multpl.com",
-      "url": "https://www.multpl.com/shiller-pe",
-      "date": "2026-11-20"
-    },
-    {
-      "title": "S&P 500 Price to Sales Ratio",
-      "publisher": "multpl.com",
-      "url": "https://www.multpl.com/s-p-500-price-to-sales",
-      "date": "2026-11-20"
-    },
-    {
-      "title": "Margin Statistics: debit balances in customers' securities margin accounts (xlsx)",
-      "publisher": "FINRA",
-      "url": "https://www.finra.org/sites/default/files/2021-03/margin-statistics.xlsx",
-      "date": "2026-11-27"
-    },
-    {
-      "title": "Table Data - Households and Nonprofit Organizations; Directly and Indirectly Held Corporate Equities as a Percentage of Financial Assets (BOGZ1FL153064486Q)",
-      "publisher": "FRED, Federal Reserve Bank of St. Louis",
-      "url": "https://fred.stlouisfed.org/data/BOGZ1FL153064486Q",
-      "date": "2026-12-11"
-    },
-    {
-      "title": "ICE BofA US High Yield Index Option-Adjusted Spread (BAMLH0A0HYM2), series CSV",
-      "publisher": "FRED, Federal Reserve Bank of St. Louis",
-      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2",
-      "date": "2026-12-15"
-    },
-    {
-      "title": "Credit-to-GDP gap, United States, actual minus trend (WS_CREDIT_GAP Q.US.P.A.C)",
-      "publisher": "Bank for International Settlements",
-      "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CREDIT_GAP/1.0/Q.US.P.A.C?format=csv&lastNObservations=1",
-      "date": "2026-12-15"
-    },
-    {
-      "title": "Table Data - Federal Funds Target Range - Upper Limit (DFEDTARU)",
-      "publisher": "FRED, Federal Reserve Bank of St. Louis",
-      "url": "https://fred.stlouisfed.org/data/DFEDTARU",
-      "date": "2026-12-15"
-    },
-    {
-      "title": "10-Year Treasury Constant Maturity Rate (DGS10), series CSV",
-      "publisher": "FRED, Federal Reserve Bank of St. Louis",
-      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
-      "date": "2026-12-15"
-    },
-    {
-      "title": "Unemployment Rate (UNRATE), series CSV",
-      "publisher": "FRED, Federal Reserve Bank of St. Louis",
-      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE",
-      "date": "2026-12-04"
-    },
-    {
-      "title": "United States Car Loan Delinquency (Fitch subprime 60+ day index)",
-      "publisher": "Trading Economics",
-      "url": "https://tradingeconomics.com/united-states/car-loan-delinquency",
-      "date": "2026-11-13"
-    },
-    {
-      "title": "Chicago Fed National Financial Conditions Index (NFCI), series CSV",
-      "publisher": "FRED, Federal Reserve Bank of St. Louis",
-      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NFCI",
-      "date": "2026-12-11"
-    },
-    {
-      "title": "XBRL company concept: Microsoft capex and operating cash flow (CIK 0000789019), 10-Q",
-      "publisher": "U.S. Securities and Exchange Commission",
-      "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000789019/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json",
-      "date": "2026-10-28"
-    },
-    {
-      "title": "XBRL company concept: Alphabet capex and operating cash flow (CIK 0001652044), 10-Q",
-      "publisher": "U.S. Securities and Exchange Commission",
-      "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001652044/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json",
-      "date": "2026-10-29"
-    },
-    {
-      "title": "XBRL company concept: Amazon purchases of property and equipment (CIK 0001018724), 10-Q",
-      "publisher": "U.S. Securities and Exchange Commission",
-      "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001018724/us-gaap/PaymentsToAcquireProductiveAssets.json",
-      "date": "2026-10-30"
-    },
-    {
-      "title": "XBRL company concept: Meta Platforms capex and operating cash flow (CIK 0001326801), 10-Q",
-      "publisher": "U.S. Securities and Exchange Commission",
-      "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001326801/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json",
-      "date": "2026-10-22"
-    },
-    {
-      "title": "Monthly Revenue 2026",
-      "publisher": "TSMC Investor Relations",
-      "url": "https://investor.tsmc.com/english/monthly-revenue/2026",
-      "date": "2026-12-10"
-    },
-    {
-      "title": "FactSet Earnings Insight, November 6, 2026",
-      "publisher": "FactSet Research Systems",
-      "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_110626.pdf",
-      "date": "2026-11-06"
-    },
-    {
-      "title": "NASDAQ Composite Index (NASDAQCOM), series CSV",
-      "publisher": "FRED, Federal Reserve Bank of St. Louis",
-      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM",
-      "date": "2026-12-15"
-    },
-    {
-      "title": "S&P 500 (SP500), series CSV",
-      "publisher": "FRED, Federal Reserve Bank of St. Louis",
-      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500",
-      "date": "2026-12-15"
-    },
-    {
-      "title": "PHLX Semiconductor Index (^SOX) daily chart data",
-      "publisher": "Yahoo Finance",
-      "url": "https://query1.finance.yahoo.com/v8/finance/chart/^SOX?range=5d&interval=1d",
-      "date": "2026-12-16"
+      "title": "Fed delivers 25bp hike at final meeting of 2026",
+      "publisher": "Central Banking",
+      "url": "https://www.centralbanking.com/node/7978186",
+      "date": "2026-12-09"
     }
   ],
   "generatedBy": "claude-sonnet-5-5",
   "indicators": [
     {
-      "id": "shillerCape",
-      "label": "S&P 500 Shiller CAPE ratio",
+      "id": "usCreditGrowth3y",
+      "label": "US private credit-to-GDP, 3-year change (BIS)",
       "group": "fragility",
-      "value": 36.44,
-      "unit": "ratio (10-yr real earnings)",
-      "asOf": "2026-11-20",
-      "score": 71.5,
-      "previousScore": 71.5,
-      "weight": 1.5,
+      "value": -9.1063,
+      "unit": "pp of GDP, 3 yrs",
+      "asOf": "2026-06-30",
+      "score": 0,
+      "weight": 2.0,
       "direction": "higher",
       "trend": "flat",
-      "detail": "Shiller CAPE, 20 Nov 2026, multpl.com",
-      "eli5": "Share prices divided by ten years of average company profits, so one good or bad year cannot fool it. The higher it is, the more people are paying for each dollar of profit.",
+      "detail": "BIS credit-to-GDP, 2026 Q2 vs 2023 Q2",
+      "eli5": "How much faster US borrowing has grown than the economy over three years. Fast credit booms have come before most banking crises of the past 150 years.",
       "sources": [
-        4
-      ],
-      "stale": true
-    },
-    {
-      "id": "sp500PriceToSales",
-      "label": "S&P 500 price to sales",
-      "group": "fragility",
-      "value": 3.41,
-      "unit": "ratio (price / 12-mth sales)",
-      "asOf": "2026-11-20",
-      "score": 100,
-      "previousScore": 100,
-      "weight": 1,
-      "direction": "higher",
-      "trend": "flat",
-      "detail": "Price to trailing 12-month sales, 20 Nov 2026, multpl.com",
-      "eli5": "The value of the 500 biggest US companies divided by their sales. Sales are harder to dress up than profits, so a high ratio says prices have run far ahead of what firms sell.",
-      "sources": [
-        5
-      ],
-      "stale": true
-    },
-    {
-      "id": "nasdaqToSp500Ratio",
-      "label": "Nasdaq Composite ÷ S&P 500",
-      "group": "fragility",
-      "value": 3.3519,
-      "unit": "index ratio",
-      "asOf": "2026-12-15",
-      "score": 73.7,
-      "previousScore": 72.3,
-      "weight": 1,
-      "direction": "higher",
-      "trend": "up",
-      "detail": "Nasdaq Composite ÷ S&P 500 close, 15 Dec 2026, FRED",
-      "eli5": "How the tech-heavy Nasdaq compares with the broader S&P 500. When this climbs, money is piling into tech faster than into everything else, which is what past bubbles looked like.",
-      "sources": [
-        21,
-        22
+        1
       ]
     },
     {
-      "id": "marginDebtGrowth",
-      "label": "Margin debt growth, year on year",
+      "id": "usDebtServiceRatio",
+      "label": "US private-sector debt service ratio (BIS)",
       "group": "fragility",
-      "value": 22.3635,
-      "unit": "% y/y",
-      "asOf": "2026-10-31",
-      "score": 20.6,
-      "previousScore": 20.6,
-      "weight": 1,
+      "value": 14.2,
+      "unit": "% of income",
+      "asOf": "2026-06-30",
+      "score": 0,
+      "weight": 2.0,
       "direction": "higher",
       "trend": "flat",
-      "detail": "FINRA margin debit balances, Oct 2026 vs Oct 2025",
-      "eli5": "How much more money investors have borrowed from their brokers to buy shares than a year ago. Borrowed bets pile up in a boom and get sold in a hurry when prices fall.",
+      "detail": "Interest and principal paid, % of income, BIS, 2026 Q2",
+      "eli5": "The share of their income that US households and companies spend just on interest and repayments. When it climbs high, a small shock can make many borrowers miss payments.",
+      "sources": [
+        2
+      ]
+    },
+    {
+      "id": "realHousePriceGrowth",
+      "label": "US real house prices, change on a year earlier",
+      "group": "fragility",
+      "value": -2.6025,
+      "unit": "% y/y",
+      "asOf": "2026-04-01",
+      "score": 0,
+      "weight": 1.25,
+      "direction": "higher",
+      "trend": "flat",
+      "detail": "BIS real residential prices, 2026 Q2 vs 2025 Q2, via FRED",
+      "eli5": "How fast US home prices are rising after inflation. Fast house-price booms built on borrowed money have come before the worst banking crises in history.",
+      "sources": [
+        4
+      ]
+    },
+    {
+      "id": "globalUsdCredit",
+      "label": "Dollar credit to borrowers outside the US (BIS)",
+      "group": "fragility",
+      "value": 8.052,
+      "unit": "% y/y",
+      "asOf": "2026-06-30",
+      "score": 20.3,
+      "weight": 1.25,
+      "direction": "higher",
+      "trend": "flat",
+      "detail": "USD bank loans and bonds to non-banks abroad, BIS, 2026 Q2",
+      "eli5": "How fast borrowers outside the US are taking on US-dollar debt. When the dollar later rises or dries up, that debt gets harder to repay everywhere at once.",
+      "sources": [
+        5
+      ]
+    },
+    {
+      "id": "globalHouseholdBoom",
+      "label": "Economies in a household credit and house-price boom",
+      "group": "fragility",
+      "value": 0.0,
+      "unit": "% of non-US economies",
+      "asOf": "2026-06-30",
+      "score": 0,
+      "weight": 1.5,
+      "direction": "higher",
+      "trend": "flat",
+      "detail": "0 of 39 economies in a borrowed housing boom, BIS, 2026 Q2",
+      "eli5": "The share of other countries where home loans and house prices have both shot up over three years. When many boom at once, banking crises have tended to follow in several of them.",
       "sources": [
         6
       ]
     },
     {
-      "id": "householdEquityShare",
-      "label": "Household equities, share of financial assets",
+      "id": "nonfinLeverage",
+      "label": "Chicago Fed nonfinancial leverage subindex",
       "group": "fragility",
-      "value": 48.6174,
-      "unit": "% of financial assets",
-      "asOf": "2026-09-30",
-      "score": 100,
-      "previousScore": 100,
-      "weight": 0.75,
+      "value": -0.39,
+      "unit": "index (0 = average)",
+      "asOf": "2026-12-11",
+      "score": 4.4,
+      "weight": 1.0,
       "direction": "higher",
       "trend": "flat",
-      "detail": "Fed Z.1 households, Q3 2026, FRED BOGZ1FL153064486Q",
-      "eli5": "The slice of ordinary households' savings that sits in shares. The bigger the slice, the fewer new buyers are left to push prices up, and the harder a fall would hit.",
+      "detail": "Chicago Fed NFCI leverage subindex, week of 11 Dec 2026",
+      "eli5": "A Chicago Fed gauge of how much US households and firms are borrowing compared with normal. Above zero means more borrowing than usual, which leaves less room for a shock.",
       "sources": [
         7
       ]
     },
     {
-      "id": "soxToSp500Ratio",
-      "label": "Semiconductor index ÷ S&P 500",
+      "id": "chinaDebtServiceRatio",
+      "label": "China private-sector debt service ratio (BIS)",
       "group": "fragility",
-      "value": 1.3435,
-      "unit": "index ratio",
-      "asOf": "2026-12-16",
-      "score": 60.2,
-      "previousScore": 55.9,
-      "weight": 1,
-      "direction": "higher",
-      "trend": "up",
-      "detail": "PHLX Semiconductor ÷ S&P 500 close, 16 Dec 2026",
-      "eli5": "The main chip-maker index compared with the S&P 500. Chips are the picks and shovels of the AI boom, so this shows how much of the market's bet is riding on it.",
-      "sources": [
-        23,
-        1
-      ],
-      "verified": false
-    },
-    {
-      "id": "hyperscalerCapexToOcf",
-      "label": "Hyperscaler capex ÷ cash flow",
-      "group": "fragility",
-      "value": 115.0578,
-      "unit": "% of OCF",
-      "asOf": "2026-09-30",
-      "score": 100,
-      "previousScore": 100,
-      "weight": 1,
-      "direction": "higher",
-      "trend": "flat",
-      "detail": "MSFT+GOOGL+AMZN+META, Q3 2026, SEC XBRL 10-Q data",
-      "eli5": "What Microsoft, Alphabet, Amazon and Meta spend on data centres and chips, as a share of the cash their businesses make. Near 100% means they spend about all they earn.",
-      "sources": [
-        15,
-        16,
-        17,
-        18
-      ],
-      "verified": false
-    },
-    {
-      "id": "tsmcRevenueGrowth",
-      "label": "TSMC monthly revenue growth",
-      "group": "fragility",
-      "value": 63.5,
-      "unit": "% y/y",
-      "asOf": "2026-11-30",
-      "score": 100,
-      "previousScore": 100,
+      "value": 19.0,
+      "unit": "% of income",
+      "asOf": "2026-06-30",
+      "score": 40.0,
       "weight": 0.75,
       "direction": "higher",
       "trend": "flat",
-      "detail": "November 2026 revenue NT$561.91bn, TSMC investor site",
-      "eli5": "How fast sales are growing at TSMC, the company that makes nearly every advanced AI chip. Its order book is an early read on whether AI demand is still speeding up.",
+      "detail": "Interest and principal paid, % of income, BIS, 2026 Q2",
+      "eli5": "The share of their income that Chinese households and companies spend on debt payments. China has the world's second-biggest credit system, so strain there spreads worldwide.",
       "sources": [
-        19
-      ],
-      "verified": false
+        3
+      ]
     },
     {
-      "id": "highYieldSpread",
-      "label": "US high-yield spread (ICE BofA OAS)",
-      "group": "trigger",
-      "value": 391,
-      "unit": "basis points",
-      "asOf": "2026-12-15",
-      "score": 35.3,
-      "previousScore": 38.1,
-      "weight": 0.5,
-      "direction": "lower",
-      "trend": "down",
-      "detail": "ICE BofA US high-yield OAS, 15 Dec, FRED",
-      "eli5": "The extra interest risky companies pay to borrow compared with the US government. A small gap means lenders are relaxed; a widening gap often comes just before trouble.",
+      "id": "shillerCape",
+      "label": "S&P 500 Shiller CAPE ratio",
+      "group": "fragility",
+      "value": 38.33,
+      "unit": "ratio (10-yr real earnings)",
+      "asOf": "2026-12-01",
+      "score": 78.4,
+      "weight": 0.75,
+      "direction": "higher",
+      "trend": "flat",
+      "detail": "Price over 10-yr average real earnings; Dec 2026, partial month",
+      "eli5": "Share prices divided by ten years of average company profits, so one good or bad year cannot fool it. The higher it is, the more people are paying for each dollar of profit.",
       "sources": [
         8
       ]
     },
     {
-      "id": "bisCreditGap",
-      "label": "BIS US credit-to-GDP gap",
+      "id": "bankEquityDrawdown",
+      "label": "US bank stocks, drop from 12-month high",
       "group": "trigger",
-      "value": -9.4095,
-      "unit": "percentage points",
-      "asOf": "2026-06-30",
-      "score": 0,
-      "previousScore": 0,
-      "weight": 0.75,
+      "value": 23.07,
+      "unit": "% below 12-month high",
+      "asOf": "2026-12-15",
+      "score": 72.3,
+      "weight": 1.0,
       "direction": "higher",
       "trend": "flat",
-      "detail": "Credit-to-GDP gap, Q2 2026, BIS statistics API",
-      "eli5": "How far total US borrowing has run ahead of its usual path relative to the size of the economy. Near zero is routine; a big positive gap has come before most credit busts.",
+      "detail": "Nasdaq US Benchmark Banks, close of 15 Dec 2026, via FRED",
+      "eli5": "How far US bank shares have fallen from their high of the past year. Big falls in bank stocks have come before credit crunches, even when there was no bank run.",
       "sources": [
         9
       ]
     },
     {
-      "id": "fedFundsRate",
-      "label": "Fed funds target, 12-month change",
+      "id": "nonUsBankDrawdown",
+      "label": "Europe and Japan bank stocks, drop from 12-month high",
       "group": "trigger",
-      "value": 50,
-      "unit": "bp (cuts clamp at 0)",
-      "asOf": "2026-12-16",
-      "score": 33.3,
-      "previousScore": 0,
-      "weight": 1,
+      "value": 23.84,
+      "unit": "% below 12-month high",
+      "asOf": "2026-12-15",
+      "score": 75.4,
+      "weight": 0.5,
       "direction": "higher",
-      "trend": "up",
-      "detail": "4.00–4.25% after 10 Dec hike; 3.75% a year ago, FRED",
-      "eli5": "How much the Fed has raised its main interest rate over the past year. Higher rates make borrowing dearer and have pricked past bubbles; a year of cuts counts as zero here.",
+      "trend": "flat",
+      "detail": "Europe 23.2%, Japan 24.5%; Nasdaq bank indexes via FRED",
+      "eli5": "How far European and Japanese bank shares have fallen from their high of the past year. It shows whether bank trouble is spreading beyond the US.",
       "sources": [
         10
       ]
     },
     {
-      "id": "treasury10yYield",
-      "label": "10-year Treasury yield",
+      "id": "yieldCurve10y3m",
+      "label": "Treasury yield curve, 10-year minus 3-month",
       "group": "trigger",
-      "value": 4.84,
-      "unit": "%",
-      "asOf": "2026-12-15",
-      "score": 56.0,
-      "previousScore": 57.3,
-      "weight": 1.25,
-      "direction": "higher",
-      "trend": "down",
-      "detail": "10-year constant-maturity yield, 15 Dec, FRED",
-      "eli5": "The interest rate the US government pays to borrow for ten years. When it rises, safe bonds compete with shares, and expensive stocks are the first to look less attractive.",
+      "value": 0.51,
+      "unit": "pp",
+      "asOf": "2026-12-16",
+      "score": 49.5,
+      "weight": 1.0,
+      "direction": "lower",
+      "trend": "flat",
+      "detail": "10-year 4.90% minus 3-month 4.39%, Treasury, 16 Dec 2026",
+      "eli5": "Long-term US interest rates minus short-term ones. When short rates rise above long rates, the curve has \"inverted\", which has come before most US recessions of the past 50 years.",
       "sources": [
         11
       ]
     },
     {
-      "id": "unemploymentRate",
-      "label": "US unemployment rate (U-3)",
-      "group": "confirmation",
-      "value": 4,
-      "unit": "%",
-      "asOf": "2026-11-01",
-      "score": 100,
-      "previousScore": 100,
-      "weight": 0.5,
-      "direction": "lower",
+      "id": "fedRateRise3y",
+      "label": "Fed rate rise from its 3-year low",
+      "group": "trigger",
+      "value": 50,
+      "unit": "bp above 3-yr low",
+      "asOf": "2026-12-16",
+      "score": 16.7,
+      "weight": 1.0,
+      "direction": "higher",
       "trend": "flat",
-      "detail": "U-3 unemployment, November 2026, FRED UNRATE",
-      "eli5": "The share of people looking for work who cannot find it. Very low unemployment is where booms peak; once it starts rising, the economy is usually already turning.",
+      "detail": "Fed funds range 4.00-4.25%, upper bound vs 3-yr low of 3.75%",
+      "eli5": "How far the Federal Reserve has raised its key rate from its lowest point of the past three years. Rate rises after a long spell of cheap money are what most often expose weak borrowers and banks.",
       "sources": [
         12
       ]
     },
     {
-      "id": "autoLoanDelinquency",
-      "label": "Subprime auto loan delinquency",
-      "group": "confirmation",
-      "value": 6.23,
-      "unit": "% 60+ days",
-      "asOf": "2026-09-01",
-      "score": 100,
-      "previousScore": 100,
-      "weight": 0.5,
+      "id": "loanStandardsTightening",
+      "label": "Banks tightening business-loan standards (Fed survey)",
+      "group": "trigger",
+      "value": 1.7,
+      "unit": "net % of banks",
+      "asOf": "2026-10-01",
+      "score": 3.4,
+      "weight": 0.75,
       "direction": "higher",
       "trend": "flat",
-      "detail": "Fitch subprime auto 60+ day index, Sep 2026",
-      "eli5": "The share of riskier car loans more than two months behind on payments. Car loans go bad early when households are squeezed, so this is an early warning for the economy.",
+      "detail": "Net % of banks tightening, Fed loan officer survey, Q4 2026",
+      "eli5": "The share of US banks making it harder for businesses to borrow, from a Fed survey of loan officers. When many tighten at once, a credit crunch is on its way.",
       "sources": [
         13
       ]
     },
     {
-      "id": "nfci",
-      "label": "Chicago Fed financial conditions (NFCI)",
-      "group": "confirmation",
-      "value": -0.433,
-      "unit": "index",
-      "asOf": "2026-12-11",
-      "score": 66.6,
-      "previousScore": 64.9,
-      "weight": 0.5,
-      "direction": "lower",
-      "trend": "up",
-      "detail": "NFCI weekly, week to 11 Dec 2026, Chicago Fed via FRED",
-      "eli5": "The Chicago Fed's one-number summary of how easy money is: credit, borrowing and market stress. Below zero means easier than usual, the conditions bubbles grow in.",
+      "id": "excessBondPremium",
+      "label": "Excess bond premium (Fed)",
+      "group": "trigger",
+      "value": -0.0723,
+      "unit": "pp",
+      "asOf": "2026-11-01",
+      "score": 17.5,
+      "weight": 0.75,
+      "direction": "higher",
+      "trend": "flat",
+      "detail": "Gilchrist-Zakrajsek excess bond premium, Nov 2026, Fed Board",
+      "eli5": "The part of company borrowing costs not explained by default risk: a gauge of lenders' nerves. When it jumps, banks and investors are pulling back from lending.",
       "sources": [
         14
+      ]
+    },
+    {
+      "id": "ofrFsi",
+      "label": "OFR Financial Stress Index (global markets)",
+      "group": "trigger",
+      "value": -1.411,
+      "unit": "index",
+      "asOf": "2026-12-14",
+      "score": 8.4,
+      "weight": 0.75,
+      "direction": "higher",
+      "trend": "flat",
+      "detail": "OFR composite of global market stress, 14 Dec 2026",
+      "eli5": "One number summing up stress across world markets: credit, shares, funding, safe-haven demand and volatility. Above zero means more stress than usual.",
+      "sources": [
+        15
+      ]
+    },
+    {
+      "id": "termPremium10y",
+      "label": "US 10-year term premium (NY Fed)",
+      "group": "trigger",
+      "value": 0.545,
+      "unit": "pp",
+      "asOf": "2026-12-15",
+      "score": 27.3,
+      "weight": 0.5,
+      "direction": "higher",
+      "trend": "flat",
+      "detail": "ACM 10-year term premium, NY Fed, 15 Dec 2026",
+      "eli5": "The extra interest investors want for lending to the US government for ten years. When it climbs, worries about debt and inflation are rising, and borrowing gets dearer for everyone.",
+      "sources": [
+        16
+      ]
+    },
+    {
+      "id": "jgb10yChange",
+      "label": "Japan 10-year government bond yield, 12-month change",
+      "group": "trigger",
+      "value": 65.7,
+      "unit": "bp, 12 months",
+      "asOf": "2026-12-16",
+      "score": 43.8,
+      "weight": 0.5,
+      "direction": "higher",
+      "trend": "flat",
+      "detail": "JGB 10-year 2.614% vs 1.957% a year earlier, Ministry of Finance",
+      "eli5": "How much Japan's 10-year government bond yield has risen in a year. Japanese investors hold a lot abroad; when yields at home jump, they can sell foreign assets fast.",
+      "sources": [
+        17
+      ]
+    },
+    {
+      "id": "dollarChange",
+      "label": "Broad US dollar index, change on a year earlier",
+      "group": "trigger",
+      "value": 4.3176,
+      "unit": "% y/y",
+      "asOf": "2026-12-11",
+      "score": 43.2,
+      "weight": 0.5,
+      "direction": "higher",
+      "trend": "flat",
+      "detail": "Fed nominal broad dollar index, 11 Dec 2026 vs a year earlier",
+      "eli5": "How much the US dollar has risen against other currencies over a year. Much of the world borrows in dollars, so a fast-rising dollar squeezes borrowers everywhere.",
+      "sources": [
+        18
+      ]
+    },
+    {
+      "id": "fundingSpread",
+      "label": "Financial commercial paper minus 3-month T-bill",
+      "group": "trigger",
+      "value": 0.07,
+      "unit": "pp",
+      "asOf": "2026-12-15",
+      "score": 0,
+      "weight": 0.5,
+      "direction": "higher",
+      "trend": "flat",
+      "detail": "90-day AA financial CP 4.35% minus 3-month bill 4.28%, 15 Dec",
+      "eli5": "How much more banks and finance firms pay than the US government to borrow for three months. A jump means lenders fear for each other, as in 2008.",
+      "sources": [
+        19
       ]
     }
   ],
   "composite": {
     "method": "weighted-mean",
-    "indicatorScore": 66.6,
-    "fragilityScore": 76.5,
-    "triggerScore": 34.6,
-    "confirmationScore": 88.9,
-    "newsAdjustment": 1,
-    "reason": "Chip-led rebound on Wednesday 16 December eases pressure, but wider high-yield spreads and a recent Fed hike keep it elevated.",
-    "indicatorCount": 15,
+    "indicatorScore": 20.5,
+    "fragilityScore": 11.3,
+    "triggerScore": 32.9,
+    "newsAdjustment": 2,
+    "reason": "Hawkish Fed, a 21-month-high dollar and falling bank shares outweigh a chip-led rebound on Wednesday 16 December.",
+    "indicatorCount": 19,
     "missingCount": 0
   },
+  "watch": [
+    {
+      "label": "Sahm rule (real-time)",
+      "value": "−0.03 pp",
+      "note": "unemployment is not rising; 0.5 pp marks recession start",
+      "trend": "flat",
+      "eli5": "Tracks whether US unemployment has jumped from its recent low. A rise of half a point has marked the start of almost every US recession since 1970.",
+      "sources": [
+        20
+      ]
+    },
+    {
+      "label": "Bank loans past due",
+      "value": "1.39%",
+      "note": "Q3 2026, vs 1.46% a year earlier",
+      "trend": "down",
+      "eli5": "The share of all US bank loans that borrowers are behind on. It rises once a downturn is hurting households and firms, confirming trouble rather than predicting it.",
+      "sources": [
+        21
+      ]
+    },
+    {
+      "label": "Commercial property loans past due",
+      "value": "1.48%",
+      "note": "Q3 2026, vs 1.58% a year earlier",
+      "trend": "down",
+      "eli5": "The share of US office, shop and apartment-block loans that borrowers are behind on. It was the first loan type to turn before 2008.",
+      "sources": [
+        22
+      ]
+    },
+    {
+      "label": "Hedge-fund leverage",
+      "value": "19.2x",
+      "note": "top ten funds, Q2 2026; was 23.7x in Q1",
+      "trend": "down",
+      "eli5": "How many dollars of positions the biggest hedge funds hold for each dollar of their own money. High leverage means forced selling if markets turn.",
+      "sources": [
+        23
+      ]
+    },
+    {
+      "label": "Italy–Germany 10-year spread",
+      "value": "120 bp",
+      "note": "Nov 2026, ECB data; calm ~150 bp, stressed ~300 bp",
+      "trend": "flat",
+      "eli5": "How much more Italy pays than Germany to borrow for ten years. When it widens fast, investors fear for Europe's weaker governments and the banks that hold their bonds.",
+      "sources": [
+        24
+      ]
+    }
+  ],
   "fundamentals": [
     {
-      "label": "S&P 500 forward 12-month P/E",
-      "value": "17.7",
-      "note": "below the 10-year average of 19.1 and 5-year 19.8 (FactSet)",
-      "trend": "down",
-      "eli5": "Share prices divided by the profits analysts expect over the next year. Below its ten-year average, prices are not running ahead of expected earnings.",
+      "label": "Federal interest bill vs receipts",
+      "value": "21.8%",
+      "note": "interest payments ÷ federal receipts, Q3 2026 (FRED)",
+      "trend": "flat",
+      "eli5": "How much of what the US government collects in taxes goes to paying interest on its debt. A rising share leaves less room to spend if a crisis hits.",
       "sources": [
-        20
-      ]
-    },
-    {
-      "label": "S&P 500 Q3 earnings growth",
-      "value": "+31.4%",
-      "note": "blended, 88% reported; third straight quarter above 25%",
-      "trend": "up",
-      "eli5": "How much more profit the 500 biggest US companies made this quarter than a year ago. Fast growth means real earnings, not just hope, back prices.",
-      "sources": [
-        20
-      ]
-    },
-    {
-      "label": "TSMC November revenue growth",
-      "value": "+63.5% y/y",
-      "note": "NT$561.9bn; 2026 revenue to date up 45.3% on 2025",
-      "trend": "up",
-      "eli5": "How fast sales are growing at TSMC, the company that makes nearly every advanced AI chip. Its order book is an early read on whether AI demand is still speeding up.",
-      "sources": [
-        19
+        25
       ]
     }
   ]
