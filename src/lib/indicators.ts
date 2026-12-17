@@ -16,7 +16,7 @@ export const GROUP_LABEL: Record<IndicatorGroup, string> = {
 };
 
 export const GROUP_MEANING: Record<IndicatorGroup, string> = {
-  fragility: 'How much debt and debt cost has built up, at home and in dollars abroad. Says how far there is to fall, not when.',
+  fragility: 'How much debt and debt cost has built up, at home, in dollars abroad and in housing booms elsewhere. Says how far there is to fall, not when.',
   trigger: 'Bank shares, rates after a long easing, the yield curve, lending standards and market stress: what has set crises off.',
   confirmation: 'Lagging series that only confirm a crisis under way. Kept at low weight.',
 };

@@ -1,6 +1,6 @@
 # Update routine
 
-Give this to the scheduled Claude routine as its prompt. It assumes the routine runs in a checkout of this repository with network access, `npm` and `python3` with `pip` available. Section 2a carries the indicator basket; change the basket here, in `README.md` and in the page together. The research behind the basket, with the evidence for each indicator and its reference levels, is in `docs/research/financial-crisis-indicators.md`; the audit that reshaped it on 2026-12-16 is `reports/Crisis basket relevance audit.md`.
+Give this to the scheduled Claude routine as its prompt. It assumes the routine runs in a checkout of this repository with network access, `npm` and `python3` with `pip` available. Section 2a carries the indicator basket; change the basket here, in `README.md` and in the page together. The research behind the basket, with the evidence for each indicator and its reference levels, is in `docs/research/financial-crisis-indicators.md`; the audit that reshaped it on 2026-12-16 is `reports/Crisis basket relevance audit.md`, and the one that added its two non-US readings on 2026-12-17 is `reports/Non-US coverage audit.md`.
 
 ---
 
@@ -26,19 +26,21 @@ Reading the feeds: in a FRED CSV (`fredgraph.csv?id=…`) a missing value is an 
 
 Basket — `id` · label · group · figure · primary → fallback · how to read it · calm→crisis · direction · weight:
 
-Fragility: how much debt and debt cost has built up, at home and in dollars abroad, plus how richly shares are priced (slow; says how far there is to fall, not when). Fragility weights add up to 9.5 and trigger weights to 7.5, so fragility is about 56% of `indicatorScore`: slow debt build-up is the best-documented warning 1–3 years ahead.
+Fragility: how much debt and debt cost has built up, at home, in dollars abroad and in housing booms across other economies, plus how richly shares are priced (slow; says how far there is to fall, not when). Fragility weights add up to 10.5 and trigger weights to 7.75, so fragility is about 57.5% of `indicatorScore`: slow debt build-up is the best-documented warning 1–3 years ahead.
 
 - `usCreditGrowth3y` · US private credit-to-GDP, 3-year change (BIS) · fragility · US private non-financial credit as % of GDP now, minus the same ratio 12 quarters earlier, percentage points · https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CREDIT_GAP/1.0/Q.US.P.A.A?format=csv&lastNObservations=13 → https://data.bis.org/static/bulk/WS_CREDIT_GAP_csv_flat.zip · the CSV has 13 rows: `OBS_VALUE` on the last row minus `OBS_VALUE` on the first; `asOf` is the last `TIME_PERIOD`; in the zip, the US, private sector `P`, all lenders `A`, credit-to-GDP ratio `A` rows, latest minus 12 quarters earlier · 4→15 · higher · 2.5 · quarterly, 5–6 months behind
 - `usDebtServiceRatio` · US private-sector debt service ratio (BIS) · fragility · interest and principal paid by US households and non-financial companies, % of income · https://stats.bis.org/api/v2/data/dataflow/BIS/WS_DSR/1.0/Q.US.P?format=csv&lastNObservations=1 → https://data.bis.org/static/bulk/WS_DSR_csv_flat.zip · CSV line 2, `OBS_VALUE` and `TIME_PERIOD`; in the zip, the latest `TIME_PERIOD` on the rows containing `US: United States,P:` · 15.6→18.5 · higher · 2.0 · quarterly, 5–6 months behind
 - `realHousePriceGrowth` · US real house prices, change on a year earlier · fragility · BIS real residential property prices for the US, % change on four quarters earlier · https://fred.stlouisfed.org/graph/fredgraph.csv?id=QUSR628BIS → https://fred.stlouisfed.org/data/QUSR628BIS · `(latest / value four rows earlier − 1) × 100` · 2→10 · higher · 1.25 · quarterly, about 7 months behind
 - `globalUsdCredit` · Dollar credit to borrowers outside the US (BIS) · fragility · US-dollar bank loans and bonds to non-bank borrowers outside the US, % change on a year earlier · https://stats.bis.org/api/v2/data/dataflow/BIS/WS_GLI/1.0/Q.USD.3P.N.A.I.B.771?format=csv&lastNObservations=1 → https://data.bis.org/static/bulk/WS_GLI_csv_flat.zip · CSV line 2, `OBS_VALUE` and `TIME_PERIOD`; in the zip, the latest `TIME_PERIOD` on the row with currency `USD`, borrowers `3P`, sector `N`, lenders `A`, position `I`, instrument `B`, unit `771` · 5→20 · higher · 1.25 · quarterly, about 5 months behind
+- `globalHouseholdBoom` · Economies in a household credit and house-price boom · fragility · share of about 40 non-US economies where household credit-to-GDP rose at least 7.60 pp and real house prices at least 12.67% (log change) over the same 12 quarters, % · https://stats.bis.org/api/v2/data/dataflow/BIS/WS_TC/2.0/Q..H.A.M.770.A?format=csv&lastNObservations=13 and https://stats.bis.org/api/v2/data/dataflow/BIS/WS_SPP/1.0/Q..R.628?format=csv&lastNObservations=13 → https://data.bis.org/static/bulk/WS_TC_csv_flat.zip and https://data.bis.org/static/bulk/WS_SPP_csv_flat.zip · run the commands in the household-boom note below; `value` is the share, `asOf` the quarter it prints; with the zips, apply the same rule to household (`H`), all lenders `A`, market value `M`, unit `770`, adjusted `A` rows and real (`R`), index (`628`) rows · 5→30 · higher · 1.0 · quarterly, 5–6 months behind; fewer than 30 economies counted is a failed fetch. The cutoffs are Greenwood, Hanson, Shleifer and Sørensen's (2022); today it is usually 0, which is the evidence: no economy is in a borrowed housing boom
 - `nonfinLeverage` · Chicago Fed nonfinancial leverage subindex · fragility · the leverage part of the Chicago Fed's National Financial Conditions Index, for households and non-financial firms; 0 is average, positive is above average · https://fred.stlouisfed.org/graph/fredgraph.csv?id=NFCINONFINLEVERAGE → https://fred.stlouisfed.org/data/NFCINONFINLEVERAGE · latest row · −0.5→2.0 · higher · 1.0 · weekly
 - `chinaDebtServiceRatio` · China private-sector debt service ratio (BIS) · fragility · the same ratio for China · https://stats.bis.org/api/v2/data/dataflow/BIS/WS_DSR/1.0/Q.CN.P?format=csv&lastNObservations=1 → https://data.bis.org/static/bulk/WS_DSR_csv_flat.zip · as `usDebtServiceRatio`, rows containing `CN: China,P:` · 17.8→20.8 · higher · 0.75 · quarterly, 5–6 months behind; the ratio has trended up since 1999, so the levels are measured from its 2016–2025 average, not its full history
 - `shillerCape` · S&P 500 Shiller CAPE ratio · fragility · S&P 500 CAPE (Robert Shiller's own data) · Shiller's `ie_data.xls` from https://shillerdata.com/ → https://www.multpl.com/shiller-pe · the spreadsheet: run the commands in the CAPE note below; multpl: the "Current" value (its timestamp has no year; assume this year) · 17→44.2 · higher · 0.75 · monthly; the newest row is the current month on partial prices; low weight because high valuations alone have not been shown to predict banking crises
 
-Trigger: what has set crises off once debt was stretched: falling bank shares, rate rises after a long easing, an inverted yield curve, banks tightening lending, and market stress.
+Trigger: what has set crises off once debt was stretched: falling bank shares at home and abroad, rate rises after a long easing, an inverted yield curve, banks tightening lending, and market stress.
 
-- `bankEquityDrawdown` · US bank stocks, drop from 12-month high · trigger · how far the Nasdaq US Benchmark Banks index sits below its highest close of the last 365 days, % · https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQNQUSB3010 → https://fred.stlouisfed.org/data/NASDAQNQUSB3010 · `(1 − latest / highest value in the last 365 days) × 100` · 5→30 · higher · 1.25 · publish only the computed drop; never write the index level itself anywhere on the page, because the index data is licensed
+- `bankEquityDrawdown` · US bank stocks, drop from 12-month high · trigger · how far the Nasdaq US Benchmark Banks index sits below its highest close of the last 365 days, % · https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQNQUSB3010 → https://fred.stlouisfed.org/data/NASDAQNQUSB3010 · `(1 − latest / highest value in the last 365 days) × 100` · 5→30 · higher · 1.0 · publish only the computed drop; never write the index level itself anywhere on the page, because the index data is licensed
+- `nonUsBankDrawdown` · Europe and Japan bank stocks, drop from 12-month high · trigger · the average of two drops: the Nasdaq Developed Europe Banks index and the Nasdaq Japan Banks index, each below its own highest close of the last 365 days, % · https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQNQDMEU3010 and https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQNQJP3010 → https://fred.stlouisfed.org/data/NASDAQNQDMEU3010 and https://fred.stlouisfed.org/data/NASDAQNQJP3010 · for each, `(1 − latest / highest value in the last 365 days) × 100`; `value` is the mean of the two, `asOf` the earlier of the two latest dates; if only one index can be read, the reading is a failed fetch · 5→30 · higher · 0.5 · daily, 1–2 days behind; publish only the computed drop, never either index level, because the index data is licensed; put both drops in `detail`, for example "Europe 23.2%, Japan 24.5%"
 - `yieldCurve10y3m` · Treasury yield curve, 10-year minus 3-month · trigger · `10 Yr` minus `3 Mo`, percentage points · https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/all/YYYYMM?type=daily_treasury_yield_curve&field_tdr_date_value_month=YYYYMM&page&_format=csv (replace YYYYMM with the current month) → https://fred.stlouisfed.org/data/T10Y3M · Treasury CSV newest row first, `10 Yr` − `3 Mo`; FRED latest row · 1.5→−0.5 · lower · 1.0 · recessions usually start after the curve has re-steepened, so also check the last 365 days of https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y3M and, if any day was below zero, write "inverted within the last 12 months" in `detail`
 - `fedRateRise3y` · Fed rate rise from its 3-year low · trigger · upper bound of the Fed funds target now minus its lowest value over the last 3 years, in bp · https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU → https://fred.stlouisfed.org/data/DFEDTARU · latest row minus the lowest value on or after the date 1,095 days earlier · 0→300 · higher · 1.0 · `value` is the bp rise; put the current range in `detail`. Rate rises after a long run of cuts are what raise crisis risk; the reading stays high for up to three years after the last hike, even once the Fed is cutting
 - `loanStandardsTightening` · Banks tightening business-loan standards (Fed survey) · trigger · net share of US banks tightening standards on loans to large and mid-sized firms, Fed senior loan officer survey, % · https://fred.stlouisfed.org/data/DRTSCILM → https://fred.stlouisfed.org/graph/fredgraph.csv?id=DRTSCILM · latest row · 0→50 · higher · 0.75 · quarterly; it rises before a credit crunch and peaks once it is under way
@@ -55,10 +57,12 @@ Trigger: what has set crises off once debt was stretched: falling bank shares, r
 - `usDebtServiceRatio`: The share of their income that US households and companies spend just on interest and repayments. When it climbs high, a small shock can make many borrowers miss payments.
 - `realHousePriceGrowth`: How fast US home prices are rising after inflation. Fast house-price booms built on borrowed money have come before the worst banking crises in history.
 - `globalUsdCredit`: How fast borrowers outside the US are taking on US-dollar debt. When the dollar later rises or dries up, that debt gets harder to repay everywhere at once.
+- `globalHouseholdBoom`: The share of other countries where home loans and house prices have both shot up over three years. When many boom at once, banking crises have tended to follow in several of them.
 - `nonfinLeverage`: A Chicago Fed gauge of how much US households and firms are borrowing compared with normal. Above zero means more borrowing than usual, which leaves less room for a shock.
 - `chinaDebtServiceRatio`: The share of their income that Chinese households and companies spend on debt payments. China has the world's second-biggest credit system, so strain there spreads worldwide.
 - `shillerCape`: Share prices divided by ten years of average company profits, so one good or bad year cannot fool it. The higher it is, the more people are paying for each dollar of profit.
 - `bankEquityDrawdown`: How far US bank shares have fallen from their high of the past year. Big falls in bank stocks have come before credit crunches, even when there was no bank run.
+- `nonUsBankDrawdown`: How far European and Japanese bank shares have fallen from their high of the past year. It shows whether bank trouble is spreading beyond the US.
 - `yieldCurve10y3m`: Long-term US interest rates minus short-term ones. When short rates rise above long rates, the curve has "inverted", which has come before most US recessions of the past 50 years.
 - `fedRateRise3y`: How far the Federal Reserve has raised its key rate from its lowest point of the past three years. Rate rises after a long spell of cheap money are what most often expose weak borrowers and banks.
 - `loanStandardsTightening`: The share of US banks making it harder for businesses to borrow, from a Fed survey of loan officers. When many tighten at once, a credit crunch is on its way.
@@ -69,7 +73,7 @@ Trigger: what has set crises off once debt was stretched: falling bank shares, r
 - `dollarChange`: How much the US dollar has risen against other currencies over a year. Much of the world borrows in dollars, so a fast-rising dollar squeezes borrowers everywhere.
 - `fundingSpread`: How much more banks and finance firms pay than the US government to borrow for three months. A jump means lenders fear for each other, as in 2008.
 
-`unit` per indicator, written exactly so it never drifts between runs: `usCreditGrowth3y` pp of GDP, 3 yrs · `usDebtServiceRatio` % of income · `realHousePriceGrowth` % y/y · `globalUsdCredit` % y/y · `nonfinLeverage` index (0 = average) · `chinaDebtServiceRatio` % of income · `shillerCape` ratio (10-yr real earnings) · `bankEquityDrawdown` % below 12-month high · `yieldCurve10y3m` pp · `fedRateRise3y` bp above 3-yr low · `loanStandardsTightening` net % of banks · `excessBondPremium` pp · `ofrFsi` index · `termPremium10y` pp · `jgb10yChange` bp, 12 months · `dollarChange` % y/y · `fundingSpread` pp.
+`unit` per indicator, written exactly so it never drifts between runs: `usCreditGrowth3y` pp of GDP, 3 yrs · `usDebtServiceRatio` % of income · `realHousePriceGrowth` % y/y · `globalUsdCredit` % y/y · `globalHouseholdBoom` % of non-US economies · `nonfinLeverage` index (0 = average) · `chinaDebtServiceRatio` % of income · `shillerCape` ratio (10-yr real earnings) · `bankEquityDrawdown` % below 12-month high · `nonUsBankDrawdown` % below 12-month high · `yieldCurve10y3m` pp · `fedRateRise3y` bp above 3-yr low · `loanStandardsTightening` net % of banks · `excessBondPremium` pp · `ofrFsi` index · `termPremium10y` pp · `jgb10yChange` bp, 12 months · `dollarChange` % y/y · `fundingSpread` pp.
 
 **Watch tiles (not scored).** Fill `watch` with these four tiles, shaped like signals (`label`, `value` with its unit, `note` ≤ 72, `trend`, `eli5` verbatim from below, `sources`). They lag: they confirm a downturn once it has started, so they are shown, not scored. Fetch each like an indicator (primary, then fallback, never guess); leave out a tile you cannot source.
 
@@ -91,6 +95,36 @@ print(r[0], round(r[c], 3))
 ```
 
 It prints the date (for example `15-Dec-2026`) and the 10-year term premium. Cite https://www.newyorkfed.org/research/data_indicators/term-premia-tabs as the source page.
+
+Household-boom note: the two BIS files publish on different days, so the rule fixes one common quarter T (the latest quarter at least 30 economies have in both) and compares it with the quarter 12 earlier, matched by `TIME_PERIOD`. Run:
+
+```bash
+curl -s -o /tmp/tch.csv 'https://stats.bis.org/api/v2/data/dataflow/BIS/WS_TC/2.0/Q..H.A.M.770.A?format=csv&lastNObservations=13'
+curl -s -o /tmp/spp.csv 'https://stats.bis.org/api/v2/data/dataflow/BIS/WS_SPP/1.0/Q..R.628?format=csv&lastNObservations=13'
+python3 -c "
+import csv, math
+def load(f, key):
+    d = {}
+    for r in csv.DictReader(open(f)):
+        try: d.setdefault(r[key], {})[r['TIME_PERIOD']] = float(r['OBS_VALUE'])
+        except ValueError: pass
+    return d
+h = load('/tmp/tch.csv', 'BORROWERS_CTY'); p = load('/tmp/spp.csv', 'REF_AREA')
+cs = [c for c in h if c in p and c not in {'US', 'XM', '4T', '5A', '5R', 'G2', 'XW'}]
+qs = sorted({q for c in cs for q in h[c] if q in p[c]})
+T = max((q for q in qs if sum(q in h[c] and q in p[c] for c in cs) >= 30), default=None)
+if T is None: raise SystemExit('failed: no quarter with 30 economies in both files')
+y, k = T.split('-Q'); T0 = f'{int(y) - 3}-Q{k}'
+n = b = 0
+for c in cs:
+    if all(q in h[c] and q in p[c] for q in (T, T0)):
+        n += 1; dh = h[c][T] - h[c][T0]; dp = 100 * math.log(p[c][T] / p[c][T0])
+        if dh >= 7.60 and dp >= 12.67: b += 1; print('boom', c, round(dh, 1), round(dp, 1))
+print('asOf', T, 'economies', n, 'booms', b, 'value', round(100 * b / n, 1))
+"
+```
+
+It prints any economy in a boom, then the quarter, the number of economies counted (about 40), the number in a boom and the share. Put the count in `detail`, for example "0 of 39 economies, BIS". Cite the BIS data portal page https://data.bis.org/topics/TOTAL_CREDIT as the source. A line starting `failed`, a traceback or an empty file is a failed fetch: use the zips.
 
 CAPE note: Shiller's spreadsheet is a binary `.xls` whose link changes with every upload, so read the link off the page each run and parse the file with `xlrd`. Install it with `python3 -m pip install --quiet --user xlrd` (add `--break-system-packages` if pip refuses), then run:
 
@@ -118,7 +152,7 @@ It prints the month and the CAPE (column M, "CAPE"). `asOf` is the first day of 
 - `summary`: ≤ 260 characters, what happened and what it means.
 - `signals`: 3–4 tiles. `label` ≤ 36, `value` ≤ 18 (a number with a unit, e.g. `$50B`, `3.75–4%`), `note` ≤ 72, `trend` up/down/flat, `sources` listing the source numbers that back the value. At least two tiles show basket readings from 2a — the ones that moved most since the previous run or sit furthest into crisis territory — with the indicator's score in the note. Every tile also carries `eli5` (≤ 200 characters): what the figure is and why it matters, in one or two plain sentences a newcomer can follow, no jargon and no numbers. For a tile that shows a basket reading, reuse that indicator's `eli5` text; write a fresh one for anything else. The page shows it when the reader hovers the tile's label.
 - `analysis`: 2–3 paragraphs, each ≤ 520 characters. The first gives `indicatorScore` and the fragility and trigger means, and names which indicators are furthest into crisis territory and which are calm. Each paragraph ends with the citations that support it, written as `[1]`, `[2][4]` and so on. Every number in the text must be traceable to a cited source. Close with one sentence on why the score is where it is.
-- `sources`: the list the citations point into, 1-based, at most 30 entries. Every source must be cited somewhere (by a paragraph, a signal, a watch tile, a fundamentals tile, the summary or an indicator). Every citation must point at an existing source.
+- `sources`: the list the citations point into, 1-based, at most 30 entries. Cite one page per indicator, even where it reads two series, and reuse one entry for indicators from the same page; if the list would still pass 30, drop the weakest news sources first. Every source must be cited somewhere (by a paragraph, a signal, a watch tile, a fundamentals tile, the summary or an indicator). Every citation must point at an existing source.
 - `updatedAt`: the current UTC time in ISO 8601, e.g. `2026-10-13T08:45:00Z`. It must not be in the future. `generatedBy`: your model id.
 - When you refer to an event by weekday, give the date too ("on Thursday 8 October"), because the page is read on later days.
 
