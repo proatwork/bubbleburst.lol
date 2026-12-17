@@ -1,6 +1,6 @@
 # Bubble Burst — manual
 
-One static page that answers "is a financial crisis coming?" several times a day: a pressure score from 0 to 100, how that number is made, four signals, a basket of scored indicators, unscored "Is it happening?" and fundamentals strips, the score's history, a short analysis and the sources behind every claim. Built with Astro, deployed as plain HTML to Cloudflare Pages. All copy lives in one JSON file; the history chart is built from the archived copies of it.
+One static page that answers "is a financial crisis coming?" several times a day: a pressure score from 0 to 100, how that number is made, four signals, a basket of scored indicators, unscored "Is it happening?" and fundamentals strips, a two-column "What's reassuring / What's not fine" read, the score's history, a short analysis and the sources behind every claim. Built with Astro, deployed as plain HTML to Cloudflare Pages. All copy lives in one JSON file; the history chart is built from the archived copies of it.
 
 ## Requirements
 
@@ -52,7 +52,8 @@ Field by field:
 | `summary` | ≤ 260 characters. Two or three sentences under the headline. May contain `[n]` citations, which are validated like the others |
 | `signals` | 3–4 items. Each has `label` (≤ 36), `value` (≤ 18), `note` (≤ 72), optional `trend` (`up`, `down`, `flat`), optional `eli5` (≤ 200, see below) and `sources` (list of source numbers, at least one) |
 | `analysis` | 2–3 paragraphs, each ≤ 520 characters. **Every paragraph must contain at least one `[n]` citation** |
-| `sources` | 3–30 items with `title`, `publisher`, `url` (https only, unique) and `date`. **Every source must be cited at least once** — by a paragraph, a signal, a fundamentals tile, the summary or an indicator |
+| `balance` | Optional, `{ reassuring, notFine }`, 3–4 points each, ≤ 200 characters. **Every point must contain at least one `[n]` citation**. Shown in two columns, "What's reassuring" and "What's not fine", beside the gauge |
+| `sources` | 3–30 items with `title`, `publisher`, `url` (https only, unique) and `date`. **Every source must be cited at least once** — by a paragraph, a balance point, a signal, a fundamentals tile, the summary or an indicator |
 | `generatedBy` | Model or author identifier shown in the footer |
 | `indicators` | Optional, 1–20 items: the scored basket (see below). When present, `composite` is required and the page shows the basket table and the "how the number is made" strip |
 | `composite` | How the basket was combined: `method` (`"weighted-mean"`), `indicatorScore`, optional `fragilityScore`, `triggerScore`, `confirmationScore` (legacy: older readings only), `newsAdjustment` (integer −5…5), optional `reason` (≤ 160), `indicatorCount` (must equal the number of indicators listed), `missingCount` |
@@ -81,7 +82,7 @@ Every run copies the previous `content/status.json` to `content/history/<updated
 
 | Pressure | Label | Meaning shown on the page |
 | --- | --- | --- |
-| 0–24 | Calm | Debt, funding and markets look normal. Nothing to pop. |
+| 0–24 | Calm | Debt, funding and markets look normal. |
 | 25–49 | Inflating | Debt or asset prices are building up faster than incomes. |
 | 50–74 | Stretched | Most classic crisis warnings are flashing. Timing is the open question. |
 | 75–99 | Critical | Stress is visible in markets or banks. One trigger could do it. |

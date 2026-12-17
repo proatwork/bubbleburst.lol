@@ -115,6 +115,14 @@ export const CompositeSchema = z.strictObject({
   missingCount: z.number().int().min(0),
 });
 
+const balancePoints = z.array(text(LIMITS.balancePointMax)).min(LIMITS.balancePointsMin).max(LIMITS.balancePointsMax);
+
+/** The two-column read beside the gauge: what argues against a crisis and what argues for one. Every point cites a source. */
+export const BalanceSchema = z.strictObject({
+  reassuring: balancePoints,
+  notFine: balancePoints,
+});
+
 const MAX_FUTURE_MS = 60 * 60 * 1000;
 
 const updatedAt = isoDateTime.refine(
@@ -140,6 +148,8 @@ export const StatusSchema = z
     fundamentals: z.array(SignalSchema).min(LIMITS.fundamentalsMin).max(LIMITS.fundamentalsMax).optional(),
     /** Unscored "Is it happening?" tiles: readings that confirm trouble once it has started, shaped like signals. */
     watch: z.array(SignalSchema).min(LIMITS.watchMin).max(LIMITS.watchMax).optional(),
+    /** "What's reassuring / What's not fine" points. Optional so older content still builds; the routine always writes it. */
+    balance: BalanceSchema.optional(),
   })
   .superRefine((status, ctx) => {
     const sourceCount = status.sources.length;
@@ -164,6 +174,18 @@ export const StatusSchema = z
       }
       check(indices, ['analysis', i]);
     });
+
+    if (status.balance) {
+      for (const side of ['reassuring', 'notFine'] as const) {
+        status.balance[side].forEach((point, i) => {
+          const indices = extractCitations(point);
+          if (indices.length === 0) {
+            ctx.addIssue({ code: 'custom', path: ['balance', side, i], message: 'Every balance point must cite at least one source, e.g. "… fell 3% [1]."' });
+          }
+          check(indices, ['balance', side, i]);
+        });
+      }
+    }
 
     status.signals.forEach((signal, i) => check(signal.sources, ['signals', i, 'sources']));
     status.fundamentals?.forEach((tile, i) => check(tile.sources, ['fundamentals', i, 'sources']));

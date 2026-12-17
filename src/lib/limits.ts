@@ -40,4 +40,9 @@ export const LIMITS = {
   /** Unscored "Is it happening?" tiles: readings that confirm trouble once it has started rather than warn of it. */
   watchMin: 1,
   watchMax: 5,
+
+  /** The two-column "What's reassuring / What's not fine" balance beside the gauge: short cited points per side. */
+  balancePointsMin: 3,
+  balancePointsMax: 4,
+  balancePointMax: 200,
 } as const;

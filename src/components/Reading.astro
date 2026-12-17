@@ -1,5 +1,5 @@
 ---
-/** The body of one reading: meter and headline, composite strip, signals, basket, watch tiles, fundamentals, analysis and sources. */
+/** The body of one reading: meter and headline, composite strip, reassuring / not-fine balance, analysis, signals, basket, watch tiles, fundamentals and sources. */
 import type { Status } from '../lib/schema.ts';
 import type { IndicatorPoint } from '../lib/history.ts';
 import { bandFor, deltaFor } from '../lib/bands.ts';
@@ -11,6 +11,7 @@ import Composite from './Composite.astro';
 import Signals from './Signals.astro';
 import Indicators from './Indicators.astro';
 import Analysis from './Analysis.astro';
+import Balance from './Balance.astro';
 import Sources from './Sources.astro';
 
 interface Props {
@@ -39,9 +40,14 @@ const headline = smarten(reading.headline);
     <div class="gauge-row">
       <Meter pressure={reading.pressure} band={band} delta={delta} />
     </div>
-    <div class="analysis-col">
-      <Analysis paragraphs={reading.analysis} sourceCount={sourceCount} />
-    </div>
+    {reading.balance && (
+      <div class="balance-col">
+        <Balance balance={reading.balance} sourceCount={sourceCount} />
+      </div>
+    )}
+  </div>
+  <div class="analysis-row">
+    <Analysis paragraphs={reading.analysis} sourceCount={sourceCount} />
   </div>
 </section>
 <div class="block">
@@ -208,8 +214,8 @@ const headline = smarten(reading.headline);
       align-items: end;
     }
 
-    /* Analysis (65%) beside the gauge, which is centred on it vertically.
-       The gauge comes first in the markup so it leads on narrow screens. */
+    /* The reassuring / not-fine balance (65%) beside the gauge, which is centred on it vertically.
+       The gauge comes first in the markup so it leads on narrow screens. Analysis runs full width below. */
     .pair {
       grid-column: 1 / -1;
       grid-template-columns: minmax(0, 65%) minmax(0, 1fr);
@@ -217,7 +223,11 @@ const headline = smarten(reading.headline);
       align-items: start;
     }
 
-    .analysis-col {
+    .analysis-row {
+      grid-column: 1 / -1;
+    }
+
+    .balance-col {
       grid-column: 1;
       grid-row: 1;
     }
@@ -227,6 +237,11 @@ const headline = smarten(reading.headline);
       grid-row: 1;
       margin-top: 0;
       align-self: center;
+    }
+
+    /* Older readings have no balance: let the gauge take the row. */
+    .pair:not(:has(.balance-col)) .gauge-row {
+      grid-column: 1 / -1;
     }
 
     .sources-block {

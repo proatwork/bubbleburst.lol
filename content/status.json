@@ -627,5 +627,19 @@
         25
       ]
     }
-  ]
+  ],
+  "balance": {
+    "reassuring": [
+      "US private debt has shrunk against the economy: credit-to-GDP is 9.1 points below its level three years ago. [1]",
+      "US households and companies spend 14.2% of income on debt payments, below the calm reference of 15.6%. [2]",
+      "No borrowed housing boom: US real house prices are down 2.6% on a year, and none of 39 other economies is in one. [4][6]",
+      "Market plumbing is quiet: the OFR stress index is −1.41 and the bank funding spread is 0.07 pp. [15][19]"
+    ],
+    "notFine": [
+      "Bank shares are down together: 23.1% below their 12-month high in the US and 23.8% on average in Europe and Japan. [9][10]",
+      "The Fed is raising rates: 50 bp above its 3-year low after a 25 bp hike on Wednesday 9 December, with more signalled for 2027. [12][29]",
+      "The dollar is up 4.3% on a year, which squeezes everyone who borrowed in dollars. [18]",
+      "Shares are expensive: a Shiller CAPE of 38.3 means a sharp market fall is possible even without a banking crisis. [8]"
+    ]
+  }
 }

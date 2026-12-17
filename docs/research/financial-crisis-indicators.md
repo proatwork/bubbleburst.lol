@@ -373,3 +373,16 @@ Data feeds fetched on 2026-12-15:
 - https://fred.stlouisfed.org/series/NASDAQNQUSB3010 (found via search; data fetched via CSV)
 - https://shillerdata.com/ (ie_data.xls link)
 - Failed: https://www.multpl.com/shiller-pe and https://www.multpl.com/s-p-500-price-to-sales (ECONNREFUSED); https://stooq.com/q/d/l/?s=kbe.us&i=d (JS challenge); https://query1.finance.yahoo.com/v8/finance/chart/%5EBKX and %5EMOVE (HTTP 429); https://www.stoxx.com/document/Indices/Current/HistoricalData/h_sx7e.txt (302); https://www.cnbc.com/quotes/.BKX (no value); https://www.gurufocus.com/shiller-PE.php (403); https://sdw-wsrest.ecb.europa.eu (no connection)
+
+## 8. Faster sources for US credit and house prices (2026-12-17)
+
+The BIS series behind `usCreditGrowth3y` and `realHousePriceGrowth` run 5–7 months behind. Both now read faster US sources first, with the BIS series as fallback. The calm → crisis levels are unchanged, because the faster series track the BIS ones closely. The checks were run on FRED CSVs fetched on 2026-12-17.
+
+| id | new primary | lag | latest then | BIS latest then | 3-yr / 1-yr change, latest | correlation with BIS | mean, new vs BIS |
+|---|---|---|---|---|---|---|---|
+| `usCreditGrowth3y` | Fed Z.1: `(CMDEBT + TBSDODNS) / GDP` | ~2½ months | 2026-Q3 | 2026-Q2 | −7.1 pp (BIS −9.1 for Q2) | 0.959 over 291 quarters | +3.62 vs +3.71 pp |
+| `realHousePriceGrowth` | Case-Shiller national (`CSUSHPINSA`) ÷ CPI (`CPIAUCSL`) | ~3 months | September 2026 | 2026-Q2 | −1.57% (BIS −2.60% for Q2) | 0.962 over 154 quarters | +1.58% vs +1.74% |
+
+- **Credit:** the Fed ratio sits about 5 points below the BIS level (137.6% vs 142.5% of GDP), for reasons not checked here (both cover households and non-profits). The 3-year change is what is scored, and that matches: 2007-Q4 was +18.9 pp (Fed) vs +17.4 pp (BIS). In 2008 the Fed change ran 2–6 points higher (2008-Q4: +19.0 vs +13.4 pp) as the BIS series turned down sooner, so at the turn the Fed reading scored up to about 15 points higher (100 vs 85). Both cross the 15 pp crisis level in 2007.
+- **House prices:** Case-Shiller (the month in the middle of each quarter) vs BIS: 2005-Q1 +10.6% vs +12.7%, 2006-Q3 +0.9% vs −0.1%, 2026-Q2 −2.8% vs −2.6%. Base months are matched by date: CPI has no October 2025 value, so counting back 12 rows lands on the wrong month. The boom-peak gap of about 2 points leaves the 10% crisis level in reach of both.
+- **Licence:** the Case-Shiller index is S&P data, so the page publishes only the computed change, as it does for the Nasdaq bank indices.

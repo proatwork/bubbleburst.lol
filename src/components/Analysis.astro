@@ -25,9 +25,16 @@ const { paragraphs, sourceCount } = Astro.props;
   .prose {
     display: grid;
     gap: var(--space-md);
-    max-width: 62ch;
     font-size: 0.95rem;
     line-height: 1.5;
     text-wrap: pretty;
+  }
+
+  /* Full width: paragraphs sit side by side so lines stay readable. */
+  @media (min-width: 60rem) {
+    .prose {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 30ch), 1fr));
+      column-gap: clamp(1.5rem, 3vw, 2.5rem);
+    }
   }
 </style>

@@ -94,7 +94,7 @@ function scoreChange(indicator: Indicator): number | null {
             </span>
             <span class="meta">
               as of {formatShortDate(indicator.asOf)}
-              {indicator.direction === 'lower' && <span class="tag" title="A lower reading means more bubble pressure">lower = more</span>}
+              {indicator.direction === 'lower' && <span class="tag" title="A lower reading means more crisis pressure">lower = more</span>}
               {indicator.stale && <span class="tag warn">carried forward</span>}
               {indicator.verified === false && <span class="tag warn">feed unverified</span>}
             </span>

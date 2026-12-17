@@ -249,3 +249,43 @@ test('watch tiles are optional, unscored, 1–5 long, and their citations are ch
   many.watch = Array.from({ length: 6 }, () => ({ label: 'Tile', value: '1', note: 'note', sources: [1] }));
   expectInvalid(many, 'watch');
 });
+
+test('balance is optional, 3–4 cited points per side, each ≤ 200 characters', () => {
+  const points = (n: number) => Array.from({ length: n }, (_, i) => `Point ${i + 1} holds [1].`);
+  const ok = loadBasketFixture();
+  ok.balance = { reassuring: points(3), notFine: points(4) };
+  assert.equal(parseStatus(ok).balance!.notFine.length, 4);
+
+  const none = loadBasketFixture();
+  delete none.balance;
+  assert.doesNotThrow(() => parseStatus(none));
+
+  const few = loadBasketFixture();
+  few.balance = { reassuring: points(2), notFine: points(3) };
+  expectInvalid(few, 'balance.reassuring');
+
+  const many = loadBasketFixture();
+  many.balance = { reassuring: points(3), notFine: points(5) };
+  expectInvalid(many, 'balance.notFine');
+
+  const long = loadBasketFixture();
+  long.balance = { reassuring: [...points(2), `${'x'.repeat(197)} [1]`], notFine: points(3) };
+  expectInvalid(long, 'balance.reassuring.2');
+
+  const uncited = loadBasketFixture();
+  uncited.balance = { reassuring: [...points(2), 'No citation here.'], notFine: points(3) };
+  expectInvalid(uncited, 'at least one source');
+
+  const beyond = loadBasketFixture();
+  beyond.balance = { reassuring: points(3), notFine: [...points(2), 'Cites a missing page [99].'] };
+  expectInvalid(beyond, 'balance.notFine.2');
+});
+
+test('a source cited only by a balance point counts as cited', () => {
+  const s = loadBasketFixture();
+  const n = s.sources.length + 1;
+  s.sources.push({ title: `Extra ${n}`, publisher: 'Test', url: `https://example.com/${n}`, date: '2026-10-01' });
+  expectInvalid(structuredClone(s), 'sources');
+  s.balance = { reassuring: [`Only here [${n}].`, 'Two [1].', 'Three [1].'], notFine: ['A [1].', 'B [1].', 'C [1].'] };
+  assert.doesNotThrow(() => parseStatus(s));
+});

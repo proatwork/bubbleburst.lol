@@ -1,0 +1,85 @@
+---
+/** The two-column read beside the gauge: what argues against a crisis and what argues for one. */
+import type { Status } from '../lib/schema.ts';
+import { renderWithCitations } from '../lib/cite.ts';
+
+interface Props {
+  balance: NonNullable<Status['balance']>;
+  sourceCount: number;
+}
+
+const { balance, sourceCount } = Astro.props;
+const sides = [
+  { id: 'not-fine', heading: 'What’s not fine', points: balance.notFine },
+  { id: 'reassuring', heading: 'What’s reassuring', points: balance.reassuring },
+];
+---
+<section class="balance" aria-label="What’s not fine and what’s reassuring">
+  {sides.map((side) => (
+    <div class="side" data-side={side.id}>
+      <h2>{side.heading}</h2>
+      <ul>
+        {side.points.map((point) => <li set:html={renderWithCitations(point, sourceCount)} />)}
+      </ul>
+    </div>
+  ))}
+</section>
+
+<style>
+  .balance {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  .side {
+    --mark: var(--color-status-calm);
+    display: grid;
+    gap: var(--space-sm);
+    align-content: start;
+    min-width: 0;
+    padding-block-start: var(--space-sm);
+    border-block-start: 2px solid var(--mark);
+  }
+
+  .side[data-side='not-fine'] {
+    --mark: var(--color-status-critical);
+  }
+
+  h2 {
+    font-size: var(--text-md);
+  }
+
+  ul {
+    display: grid;
+    gap: var(--space-sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    padding-inline-start: 1.1rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.6em;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--mark);
+  }
+
+  @media (min-width: 40rem) {
+    .balance {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(1.5rem, 3vw, 2.5rem);
+    }
+  }
+</style>
