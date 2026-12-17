@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gauge variants · bubbleburst.lol</title>
+<meta name="claude:search" content="Five design variants of a 0 to 100 pressure gauge for a bubble tracker, shown side by side: a soap bubble with a band ring, a bubble that inflates toward a burst line, a semicircular pressure dial, a fizzing tube, and a strip of bubble wrap. One slider and band presets drive all five. Also: dial, meter, gauge comparison, design exploration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: light-dark(oklch(97.5% 0.008 268), oklch(14.5% 0.025 268));
+    --bg-2: light-dark(oklch(99.6% 0.003 268), oklch(18.5% 0.03 268));
+    --bg-3: light-dark(oklch(94.5% 0.012 268), oklch(23% 0.035 268));
+    --rule: light-dark(oklch(88% 0.014 268), oklch(30% 0.03 268));
+    --muted: light-dark(oklch(48% 0.03 268), oklch(68% 0.03 268));
+    --ink-2: light-dark(oklch(32% 0.03 268), oklch(84% 0.02 268));
+    --ink: light-dark(oklch(18% 0.03 268), oklch(97% 0.01 268));
+    --link: light-dark(oklch(50% 0.14 245), oklch(80% 0.12 200));
+    --f1: light-dark(oklch(68% 0.13 210), oklch(85% 0.13 200));
+    --f2: light-dark(oklch(58% 0.18 290), oklch(75% 0.16 290));
+    --f3: light-dark(oklch(62% 0.19 345), oklch(78% 0.17 340));
+    --f4: light-dark(oklch(75% 0.15 75), oklch(88% 0.13 80));
+    --bubble-core: light-dark(oklch(99% 0.005 268), oklch(20% 0.04 268));
+    --bubble-rim: light-dark(oklch(72% 0.1 285), oklch(95% 0.05 280));
+    --calm: light-dark(oklch(58% 0.12 175), oklch(78% 0.12 175));
+    --inflating: light-dark(oklch(68% 0.15 80), oklch(84% 0.14 90));
+    --stretched: light-dark(oklch(62% 0.17 45), oklch(73% 0.16 50));
+    --critical: light-dark(oklch(54% 0.21 25), oklch(66% 0.21 25));
+    --burst: var(--ink);
+    --band: var(--stretched);
+    --display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+    --body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  }
+  :root[data-theme=light] { color-scheme: light; }
+  :root[data-theme=dark] { color-scheme: dark; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+  main { max-width: 76rem; margin-inline: auto; padding: 0 clamp(1rem, 4vw, 2.5rem) 4rem; }
+  h1 { font: 800 clamp(2rem, 3vw + 1rem, 3rem)/1.05 var(--display); letter-spacing: -0.03em; margin: 2.5rem 0 0.5rem; }
+  .intro { color: var(--muted); max-width: 44rem; margin: 0 0 1.5rem; }
+
+  .ctl { position: sticky; top: 0; z-index: 5; background: color-mix(in oklch, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); padding: 0.75rem 0; margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
+  .ctl label { display: flex; align-items: center; gap: 0.75rem; flex: 1 1 16rem; font-size: 0.9rem; color: var(--muted); }
+  .ctl input { flex: 1; accent-color: var(--band); height: 44px; }
+  .ctl output { font: 800 1.6rem/1 var(--display); color: var(--ink); width: 3.2ch; text-align: right; font-variant-numeric: tabular-nums; }
+  .ctl .band { font-weight: 600; color: var(--band); width: 5.5rem; }
+  .presets { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  button { font: 500 0.8rem var(--body); color: var(--ink-2); background: var(--bg-2); border: 1px solid var(--rule); border-radius: 99px; padding: 0 0.85rem; min-height: 36px; cursor: pointer; }
+  button:hover { border-color: var(--muted); }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  button[aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
+  article { background: var(--bg-2); border: 1px solid var(--rule); border-radius: 22px; padding: 1.25rem 1.25rem 1.1rem; display: flex; flex-direction: column; }
+  article h2 { font: 600 1.35rem/1.1 var(--display); letter-spacing: -0.02em; margin: 0 0 0.25rem; display: flex; align-items: baseline; gap: 0.5rem; }
+  article h2 span { font: 500 0.8rem var(--body); color: var(--muted); letter-spacing: 0; }
+  article > p { margin: 0 0 0.75rem; color: var(--muted); font-size: 0.9rem; }
+  .stage { flex: 1; display: grid; place-items: center; padding-block: 0.5rem; min-height: 18rem; }
+  .stage svg { width: 100%; max-width: 26rem; height: auto; overflow: visible; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 0.75rem; margin: 0.75rem 0 0; padding-top: 0.75rem; border-top: 1px solid var(--rule); font-size: 0.85rem; }
+  dt { color: var(--muted); }
+  dd { margin: 0; color: var(--ink-2); }
+
+  svg text { font-family: var(--mono); fill: var(--muted); }
+  svg text:not([font-size]) { font-size: 12px; }
+  svg .big { font-family: var(--display); font-weight: 800; fill: var(--ink); letter-spacing: -0.05em; }
+  svg .lbl { font-family: var(--body); font-weight: 600; }
+  svg .lbl:not([font-size]) { font-size: 13px; }
+  .breathe { animation: breathe 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes breathe { 50% { transform: scale(1.015, 0.99); } }
+  .fizz { animation: rise var(--d, 3s) linear infinite; animation-delay: var(--delay, 0s); opacity: 0; }
+  @keyframes rise { 0% { transform: translateY(0); opacity: 0; } 12% { opacity: 0.85; } 90% { opacity: 0.85; } 100% { transform: translateY(var(--rise)); opacity: 0; } }
+  .needle { transition: transform 600ms cubic-bezier(0.34, 1.4, 0.64, 1); transform-origin: 200px 200px; }
+  @media (prefers-reduced-motion: reduce) { .breathe, .fizz { animation: none; } .fizz { opacity: 0.6; } .needle { transition: none; } }
+  .foot { margin-top: 2rem; color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Five ways to show the pressure</h1>
+  <p class="intro">The same score drawn five ways, in the Membrane palette. Move the slider or pick a band to compare them; every gauge redraws at once, including the burst state at 100.</p>
+
+  <div class="ctl">
+    <label for="p">Score <input type="range" id="p" min="0" max="100" value="69"><output id="po">69</output><span class="band" id="pb">Stretched</span></label>
+    <div class="presets" id="presets"></div>
+  </div>
+
+  <div class="grid">
+    <article>
+      <h2>A · Membrane <span>current mockup</span></h2>
+      <p>A soap bubble whose wall thins as pressure rises, inside a ring of the five bands.</p>
+      <div class="stage"><svg id="g-a" viewBox="-30 -20 560 530" role="img"></svg></div>
+      <dl><dt>Good for</dt><dd>Hero size; it is the brand.</dd><dt>Watch out</dt><dd>Wall thickness is a weak cue on its own; the ring does the reading.</dd></dl>
+    </article>
+    <article>
+      <h2>B · Inflate <span>size = pressure</span></h2>
+      <p>The bubble grows toward a dashed burst line through rings for each band. At 100 it touches the line.</p>
+      <div class="stage"><svg id="g-b" viewBox="0 0 400 400" role="img"></svg></div>
+      <dl><dt>Good for</dt><dd>Instant read with no labels: bigger is worse, the line is the pop.</dd><dt>Watch out</dt><dd>Low scores give a small bubble and a lot of empty space.</dd></dl>
+    </article>
+    <article>
+      <h2>C · Manometer <span>dial and needle</span></h2>
+      <p>A boiler-style pressure dial with a needle, ticks every 5 points and coloured band arcs.</p>
+      <div class="stage"><svg id="g-c" viewBox="0 0 400 290" role="img"></svg></div>
+      <dl><dt>Good for</dt><dd>Precise reading; "pressure" literally on a gauge. Fits a wide hero.</dd><dt>Watch out</dt><dd>The most familiar shape, so the least ownable.</dd></dl>
+    </article>
+    <article>
+      <h2>D · Fizz <span>rising tube</span></h2>
+      <p>A glass tube filling with fizz. The number rides the surface; bubbles rise and vanish at the top of the liquid.</p>
+      <div class="stage"><svg id="g-d" viewBox="0 0 400 400" role="img"></svg></div>
+      <dl><dt>Good for</dt><dd>Motion and personality; tall, so it sits well beside text on desktop.</dd><dt>Watch out</dt><dd>Reads like a thermometer; the animation needs a reduced-motion state (included).</dd></dl>
+    </article>
+    <article>
+      <h2>E · Bubble wrap <span>20 cells of 5</span></h2>
+      <p>Twenty bubbles, each worth five points, inflated in order and coloured by band. At 100 every cell pops.</p>
+      <div class="stage"><svg id="g-e" viewBox="0 0 400 210" role="img"></svg></div>
+      <dl><dt>Good for</dt><dd>Small sizes: social cards, the header, a favicon row. Countable.</dd><dt>Watch out</dt><dd>Steps of 5, so 66 and 69 look almost the same.</dd></dl>
+    </article>
+  </div>
+
+  <p class="foot">Mockup. Score and bands as on the live site: Calm 0–24, Inflating 25–49, Stretched 50–74, Critical 75–99, Burst 100. Today's reading is 69.</p>
+</main>
+
+<script>
+{
+  const BANDS = [
+    { id: 'calm', label: 'Calm', min: 0, max: 24 },
+    { id: 'inflating', label: 'Inflating', min: 25, max: 49 },
+    { id: 'stretched', label: 'Stretched', min: 50, max: 74 },
+    { id: 'critical', label: 'Critical', min: 75, max: 99 },
+    { id: 'burst', label: 'Burst', min: 100, max: 100 },
+  ];
+  const PRESETS = [['Calm', 12], ['Inflating', 38], ['Today', 69], ['Critical', 86], ['Burst', 100]];
+  const bandFor = p => BANDS.find(b => p >= b.min && p <= b.max);
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, a, parent) => { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); parent && parent.appendChild(n); return n; };
+  const txt = (parent, x, y, s, a = {}) => { const t = el('text', { x, y, ...a }, parent); t.textContent = s; return t; };
+  const polar = (cx, cy, r, deg) => [cx + r * Math.cos(deg * Math.PI / 180), cy + r * Math.sin(deg * Math.PI / 180)];
+  const arcPath = (cx, cy, r, a1, a2) => { const [x1, y1] = polar(cx, cy, r, a1), [x2, y2] = polar(cx, cy, r, a2); return `M${x1} ${y1}A${r} ${r} 0 ${a2 - a1 > 180 ? 1 : 0} 1 ${x2} ${y2}`; };
+
+  // Shared bubble look: film gradient, body gradient, shine. Ids are prefixed per gauge.
+  function defs(svg, k) {
+    el('defs', {}, svg).innerHTML = `
+      <radialGradient id="${k}body" cx="50%" cy="50%" r="50%"><stop offset="68%" style="stop-color:var(--bubble-core)" stop-opacity=".12"/><stop offset="93%" style="stop-color:var(--bubble-rim)" stop-opacity=".22"/><stop offset="100%" style="stop-color:var(--bubble-rim)" stop-opacity=".5"/></radialGradient>
+      <linearGradient id="${k}film" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--f1)"/><stop offset=".35" style="stop-color:var(--f2)"/><stop offset=".65" style="stop-color:var(--f3)"/><stop offset="1" style="stop-color:var(--f4)"/></linearGradient>
+      <linearGradient id="${k}vfilm" x1="0" y1="1" x2="0" y2="0"><stop offset="0" style="stop-color:var(--f1)"/><stop offset=".5" style="stop-color:var(--f2)"/><stop offset="1" style="stop-color:var(--f3)"/></linearGradient>
+      <radialGradient id="${k}shine" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="white" stop-opacity=".75"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>`;
+  }
+  function bubble(svg, k, cx, cy, r, wall, popped) {
+    const g = el('g', { class: 'breathe' }, svg);
+    el('circle', { cx, cy, r, fill: `url(#${k}body)`, opacity: popped ? 0.5 : 1 }, g);
+    el('circle', { cx, cy, r, fill: 'none', stroke: `url(#${k}film)`, 'stroke-width': wall, 'stroke-dasharray': popped ? '10 24' : 'none', opacity: 0.9 }, g);
+    el('ellipse', { cx: cx - r * 0.36, cy: cy - r * 0.5, rx: r * 0.32, ry: r * 0.2, fill: `url(#${k}shine)`, transform: `rotate(-32 ${cx - r * 0.36} ${cy - r * 0.5})` }, g);
+    return g;
+  }
+
+  // A · Membrane
+  function drawA(svg, p) {
+    svg.replaceChildren(); defs(svg, 'a');
+    const b = bandFor(p), R = 222, start = 120, sweep = 300, ang = v => start + sweep * v / 100;
+    for (const bb of BANDS.slice(0, 4)) el('path', { d: arcPath(250, 250, R, ang(bb.min + 0.8), ang(bb.max + 0.2)), fill: 'none', stroke: `var(--${bb.id})`, 'stroke-width': 7, 'stroke-linecap': 'round', opacity: bb.id === b.id ? 1 : 0.28 }, svg);
+    for (const v of [0, 25, 50, 75, 100]) { const [x, y] = polar(250, 250, R + 24, ang(v)); txt(svg, x, y + 4, v, { 'text-anchor': 'middle' }); }
+    bubble(svg, 'a', 250, 250, 180, p === 100 ? 3 : 1 + (100 - p) / 7, p === 100);
+    const [px, py] = polar(250, 250, R, ang(p)), [ix, iy] = polar(250, 250, R - 22, ang(p));
+    el('line', { x1: ix, y1: iy, x2: px, y2: py, stroke: 'var(--ink)', 'stroke-width': 3, 'stroke-linecap': 'round' }, svg);
+    el('circle', { cx: px, cy: py, r: 8, fill: 'var(--ink)', stroke: 'var(--bg-2)', 'stroke-width': 4 }, svg);
+    txt(svg, 250, 290, p, { class: 'big', 'font-size': 140, 'text-anchor': 'middle' });
+    txt(svg, 250, 330, b.label, { class: 'lbl', 'text-anchor': 'middle', style: `fill:var(--${b.id})`, 'font-size': 18 });
+  }
+
+  // B · Inflate
+  function drawB(svg, p) {
+    svg.replaceChildren(); defs(svg, 'b');
+    const r0 = 34, rMax = 172, rad = v => r0 + (rMax - r0) * v / 100, b = bandFor(p);
+    for (const bb of [...BANDS.slice(0, 4)].reverse()) el('circle', { cx: 200, cy: 200, r: rad(bb.max + 1), fill: `var(--${bb.id})`, 'fill-opacity': bb.id === b.id ? 0.13 : 0.05, stroke: `var(--${bb.id})`, 'stroke-opacity': 0.45 }, svg);
+    el('circle', { cx: 200, cy: 200, r: rMax + 1, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.5, 'stroke-dasharray': '4 6' }, svg);
+    for (const bb of BANDS.slice(0, 4)) txt(svg, 200, 200 - rad(bb.max + 1) + 15, bb.label.toLowerCase(), { 'text-anchor': 'middle', style: `fill:var(--${bb.id})`, opacity: 0.9 });
+    txt(svg, 200, 200 - rMax - 8, 'burst line', { 'text-anchor': 'middle' });
+    bubble(svg, 'b', 200, 200, rad(p), p === 100 ? 3 : 3.5, p === 100);
+    txt(svg, 200, 222, p, { class: 'big', 'font-size': 64, 'text-anchor': 'middle' });
+  }
+
+  // C · Manometer
+  function drawC(svg, p) {
+    svg.replaceChildren(); defs(svg, 'c');
+    const cx = 200, cy = 200, R = 172, ang = v => 180 + 180 * v / 100, b = bandFor(p);
+    el('path', { d: `M${cx - R + 8} ${cy}A${R - 8} ${R - 8} 0 0 1 ${cx + R - 8} ${cy}Z`, fill: 'url(#cbody)', stroke: 'var(--rule)' }, svg);
+    for (const bb of BANDS.slice(0, 4)) el('path', { d: arcPath(cx, cy, R, ang(bb.min + 0.6), ang(bb.max + 0.4)), fill: 'none', stroke: `var(--${bb.id})`, 'stroke-width': 10, opacity: bb.id === b.id ? 1 : 0.35 }, svg);
+    for (let v = 0; v <= 100; v += 5) {
+      const major = v % 25 === 0, [x1, y1] = polar(cx, cy, R - 12, ang(v)), [x2, y2] = polar(cx, cy, R - (major ? 26 : 19), ang(v));
+      el('line', { x1, y1, x2, y2, stroke: major ? 'var(--ink-2)' : 'var(--muted)', 'stroke-width': major ? 2 : 1 }, svg);
+      if (major) { const [lx, ly] = polar(cx, cy, R - 42, ang(v)); txt(svg, lx, ly + 4, v, { 'text-anchor': 'middle' }); }
+    }
+    const n = el('g', { class: 'needle', style: `transform:rotate(${180 * p / 100}deg)` }, svg);
+    el('path', { d: `M${cx} ${cy - 5}L${cx - R + 34} ${cy}L${cx} ${cy + 5}Z`, fill: p >= 75 ? 'var(--critical)' : 'var(--ink)' }, n);
+    el('circle', { cx, cy, r: 16, fill: 'url(#cbody)', stroke: 'url(#cfilm)', 'stroke-width': 4 }, svg);
+    txt(svg, cx, cy + 64, p, { class: 'big', 'font-size': 56, 'text-anchor': 'middle' });
+    txt(svg, cx, cy + 86, b.label, { class: 'lbl', 'text-anchor': 'middle', style: `fill:var(--${b.id})` });
+  }
+
+  // D · Fizz
+  function drawD(svg, p) {
+    svg.replaceChildren(); defs(svg, 'd');
+    const x = 170, w = 76, top = 30, bot = 370, Y = v => bot - (bot - top) * v / 100, level = Y(p);
+    el('clipPath', { id: 'dclip' }, el('defs', {}, svg)).appendChild(el('rect', { x, y: top, width: w, height: bot - top, rx: w / 2 }));
+    el('rect', { x, y: top, width: w, height: bot - top, rx: w / 2, fill: 'url(#dbody)', stroke: 'var(--rule)', 'stroke-width': 1.5, 'stroke-dasharray': p === 100 ? '6 6' : 'none' }, svg);
+    const liquid = el('g', { 'clip-path': 'url(#dclip)' }, svg);
+    el('rect', { x, y: level, width: w, height: bot - level, fill: 'url(#dvfilm)', opacity: 0.55 }, liquid);
+    el('line', { x1: x, y1: level, x2: x + w, y2: level, stroke: 'url(#dfilm)', 'stroke-width': 3 }, liquid);
+    for (let i = 0; i < 14; i++) {
+      const bx = x + 12 + ((i * 37) % (w - 24)), r = 2 + (i * 7) % 6, start = bot - 8 - ((i * 53) % 30);
+      el('circle', { class: 'fizz', cx: bx, cy: start, r, fill: 'none', stroke: 'white', 'stroke-width': 1.2, style: `--rise:${Math.min(0, level - start + r)}px;--d:${2.2 + (i % 5) * 0.5}s;--delay:${-(i * 0.37)}s` }, liquid);
+    }
+    el('ellipse', { cx: x + 20, cy: top + 70, rx: 6, ry: 34, fill: 'white', opacity: 0.18 }, svg);
+    // scale on the right
+    for (const bb of BANDS.slice(0, 4)) el('rect', { x: x + w + 12, y: Y(bb.max + 1) + 1, width: 5, height: Y(bb.min) - Y(bb.max + 1) - 2, rx: 2.5, fill: `var(--${bb.id})`, opacity: bandFor(p).id === bb.id ? 1 : 0.35 }, svg);
+    for (const bb of BANDS.slice(0, 4)) txt(svg, x + w + 26, (Y(bb.min) + Y(bb.max + 1)) / 2 + 4, bb.label.toLowerCase(), { style: `fill:var(--${bb.id})` });
+    for (const v of [0, 25, 50, 75, 100]) txt(svg, x + w + 26 + 78, Y(v) + 4, v, { 'text-anchor': 'end', opacity: 0.7 });
+    // number rides the surface
+    const ny = Math.max(top + 46, Math.min(bot - 4, level + 20));
+    el('line', { x1: x - 30, y1: level, x2: x - 4, y2: level, stroke: 'var(--ink)', 'stroke-width': 1.5 }, svg);
+    txt(svg, x - 36, ny, p, { class: 'big', 'font-size': 60, 'text-anchor': 'end' });
+    if (p === 100) for (let i = 0; i < 6; i++) el('circle', { cx: x + 10 + i * 12, cy: top - 8 - (i % 3) * 9, r: 2 + (i % 3), fill: 'none', stroke: 'url(#dfilm)', 'stroke-width': 1.5 }, svg);
+  }
+
+  // E · Bubble wrap
+  function drawE(svg, p) {
+    svg.replaceChildren(); defs(svg, 'e');
+    const b = bandFor(p);
+    txt(svg, 24, 62, p, { class: 'big', 'font-size': 60 });
+    txt(svg, 24 + (String(p).length * 34) + 12, 60, b.label, { class: 'lbl', 'font-size': 18, style: `fill:var(--${b.id})` });
+    txt(svg, 376, 60, p === 100 ? 'all 20 popped' : `${Math.floor(p / 5)} of 20 inflated`, { 'text-anchor': 'end' });
+    for (let i = 0; i < 20; i++) {
+      const col = i % 10, row = Math.floor(i / 10), cx = 42 + col * 35, cy = 112 + row * 46;
+      const f = Math.max(0, Math.min(1, (p - i * 5) / 5)), cb = bandFor(i * 5 + 2.5);
+      if (p === 100) {
+        el('circle', { cx, cy, r: 15, fill: 'none', stroke: 'var(--muted)', 'stroke-dasharray': '3 4' }, svg);
+        for (let k = 0; k < 4; k++) { const a = 45 + k * 90, [x1, y1] = polar(cx, cy, 6, a), [x2, y2] = polar(cx, cy, 11, a); el('line', { x1, y1, x2, y2, stroke: `var(--${cb.id})`, 'stroke-width': 1.5, 'stroke-linecap': 'round' }, svg); }
+        continue;
+      }
+      el('circle', { cx, cy, r: 15, fill: 'var(--bg-3)', stroke: 'var(--rule)' }, svg);
+      if (f > 0) {
+        const r = 6 + 9.5 * f;
+        el('circle', { cx, cy, r, fill: `var(--${cb.id})`, 'fill-opacity': 0.3, stroke: `var(--${cb.id})`, 'stroke-width': 1.5 }, svg);
+        el('circle', { cx: cx - r * 0.35, cy: cy - r * 0.4, r: r * 0.25, fill: 'white', opacity: 0.5 }, svg);
+      }
+    }
+    txt(svg, 42 - 15, 160 + 34, '0', {}); txt(svg, 42 + 9 * 35 + 15, 160 + 34, '100', { 'text-anchor': 'end' });
+    txt(svg, 200, 160 + 34, 'each bubble = 5 points', { 'text-anchor': 'middle', opacity: 0.7 });
+  }
+
+  const G = [['g-a', drawA], ['g-b', drawB], ['g-c', drawC], ['g-d', drawD], ['g-e', drawE]];
+  const input = document.getElementById('p'), out = document.getElementById('po'), bandOut = document.getElementById('pb'), presets = document.getElementById('presets');
+  presets.innerHTML = PRESETS.map(([n, v]) => `<button type="button" data-v="${v}">${n} ${v}</button>`).join('');
+  function render(p) {
+    const b = bandFor(p);
+    document.documentElement.style.setProperty('--band', `var(--${b.id})`);
+    input.value = p; out.textContent = p; bandOut.textContent = b.label;
+    presets.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.v === p));
+    for (const [id, draw] of G) { const s = document.getElementById(id); draw(s, p); s.setAttribute('aria-label', `Pressure ${p} out of 100, ${b.label}`); }
+  }
+  input.addEventListener('input', () => render(+input.value));
+  presets.addEventListener('click', e => { const v = e.target.closest('button')?.dataset.v; if (v) render(+v); });
+  render(69);
+}
+</script>
+</body>
+</html>

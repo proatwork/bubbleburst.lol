@@ -6,6 +6,7 @@ import type { IndicatorPoint } from '../lib/history.ts';
 import { GROUP_LABEL, bandForScore, formatReading, formatScore, isSaturated } from '../lib/indicators.ts';
 import { TREND_ARROWS } from '../lib/trend.ts';
 import Explain from './Explain.astro';
+import Swarm from './Swarm.astro';
 
 interface Props {
   indicators: Indicator[];
@@ -13,11 +14,14 @@ interface Props {
   sourceCount: number;
   /** Per-indicator score history from the archive, for the sparklines. */
   history: Map<string, IndicatorPoint[]>;
+  /** Published pressure and basket mean, marked on the bubble chart. */
+  pressure?: number;
+  basket?: number;
 }
 
-const { indicators, sources, sourceCount, history } = Astro.props;
+const { indicators, sources, sourceCount, history, pressure, basket } = Astro.props;
 
-/** Furthest into crisis territory first, so the first row answers "what is most stretched". */
+/** Furthest into bubble territory first, so the first row answers "what is most stretched". */
 const rows = [...indicators].sort((a, b) => b.score - a.score || b.weight - a.weight);
 
 const publishers = Array.from(
@@ -47,18 +51,20 @@ function scoreChange(indicator: Indicator): number | null {
 ---
 <section class="basket" aria-labelledby="basket-heading">
   <div class="head">
-    <h2 id="basket-heading">The basket</h2>
+    <h2 id="basket-heading">The basket, as bubbles</h2>
     <p class="caption">
-      {indicators.length} indicators behind the score. Each is scored 0–100 between a calm level and the level reached before a past crisis;
-      100 means the reading is at or beyond that level. Sorted from most to least stretched.
+      {indicators.length} indicators behind the score. Each is scored 0–100 between a calm level and the level reached before a past burst;
+      100 means the reading is at or beyond that level. Bigger bubbles count for more. The table below is sorted from most to least stretched.
     </p>
   </div>
+
+  <Swarm indicators={indicators} pressure={pressure} basket={basket} />
 
   <ol class="rows">
     <li class="row header" aria-hidden="true">
       <span>Indicator</span>
       <span>Latest reading</span>
-      <span>Crisis score</span>
+      <span>Bubble score</span>
     </li>
     {rows.map((indicator) => {
       const band = bandForScore(indicator.score);
@@ -74,7 +80,7 @@ function scoreChange(indicator: Indicator): number | null {
               ) : (
                 indicator.label
               )}
-              <span class="group">{GROUP_LABEL[indicator.group]}</span>
+              <span class="group" data-group={indicator.group}>{GROUP_LABEL[indicator.group]}</span>
             </span>
             <span class="detail" set:html={`${renderText(indicator.detail)}${renderCitationLinks(indicator.sources, sourceCount)}`} />
           </div>
@@ -94,14 +100,14 @@ function scoreChange(indicator: Indicator): number | null {
             </span>
             <span class="meta">
               as of {formatShortDate(indicator.asOf)}
-              {indicator.direction === 'lower' && <span class="tag" title="A lower reading means more crisis pressure">lower = more</span>}
+              {indicator.direction === 'lower' && <span class="tag" title="A lower reading means more bubble pressure">lower = more</span>}
               {indicator.stale && <span class="tag warn">carried forward</span>}
               {indicator.verified === false && <span class="tag warn">feed unverified</span>}
             </span>
           </div>
 
           <div class="score">
-            <span class="bar" role="img" aria-label={`Crisis score ${formatScore(indicator.score)} of 100, ${band.label}`}>
+            <span class="bar" role="img" aria-label={`Bubble score ${formatScore(indicator.score)} of 100, ${band.label}`}>
               <span class="fill"></span>
             </span>
             <span class="score-line">
@@ -121,7 +127,7 @@ function scoreChange(indicator: Indicator): number | null {
                 </svg>
               )}
             </span>
-            {saturated && <span class="saturated">at or beyond a pre-crisis level</span>}
+            {saturated && <span class="saturated">at or beyond a pre-burst level</span>}
           </div>
         </li>
       );
@@ -202,6 +208,15 @@ function scoreChange(indicator: Indicator): number | null {
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--color-muted);
+  }
+
+  .group[data-group='fragility'] { color: var(--color-group-fragility); }
+  .group[data-group='trigger'] { color: var(--color-group-trigger); }
+  .group[data-group='confirmation'] { color: var(--color-group-confirmation); }
+
+  .row:target {
+    background: var(--color-hover);
+    box-shadow: inset 2px 0 0 var(--color-accent);
   }
 
   .detail,

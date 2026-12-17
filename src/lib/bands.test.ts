@@ -31,3 +31,10 @@ test('delta direction and absence', () => {
   assert.deepEqual(deltaFor(60, 68), { value: -8, direction: 'down' });
   assert.deepEqual(deltaFor(68, 68), { value: 0, direction: 'flat' });
 });
+
+test('every band has hero answer copy', () => {
+  for (const band of BANDS) {
+    assert.ok(band.answer.lead.length > 0 && band.answer.verb.length > 0 && band.answer.word.length > 0, `band ${band.id}`);
+  }
+  assert.deepEqual(bandFor(69).answer, { lead: 'Not yet.', verb: "It's", word: 'stretched.' });
+});

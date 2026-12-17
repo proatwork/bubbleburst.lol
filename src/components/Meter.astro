@@ -1,6 +1,9 @@
 ---
+/**
+ * The hero gauge: a sideways glass tube that fills with fizz from left to right as pressure rises.
+ * Plain HTML and CSS, so it renders without JavaScript; the bubbles drift only when motion is allowed.
+ */
 import { BANDS, type Band, type Delta } from '../lib/bands.ts';
-import { formatSigned } from '../lib/format.ts';
 
 interface Props {
   pressure: number;
@@ -10,272 +13,266 @@ interface Props {
 
 const { pressure, band, delta } = Astro.props;
 
-/** The four ranged bands make up the track; Burst (100) is the dot at its end. */
+/** The four ranged bands sit under the tube; Burst (100) is the full tube. */
 const rangedBands = BANDS.filter((b) => b.id !== 'burst');
-const dividers = rangedBands.slice(1).map((b) => b.min);
+const burst = band.id === 'burst';
 const DELTA_WORD: Record<Delta['direction'], string> = { up: 'up', down: 'down', flat: 'unchanged' };
+
+/** Deterministic bubbles: start near the left end and drift to the surface. */
+const bubbles = Array.from({ length: 22 }, (_, i) => ({
+  x0: 8 + ((i * 29) % 60),
+  size: 3 + ((i * 7) % 7) * 2,
+  top: 16 + ((i * 17) % 58),
+  duration: (2.4 + (pressure / 100) * 3.2 + (i % 5) * 0.35).toFixed(2),
+  delay: (-(i * 0.43)).toFixed(2),
+}));
+const escaping = burst ? Array.from({ length: 12 }, (_, i) => ({ right: 90 + ((i * 47) % 130), bottom: 5 + ((i * 11) % 26), size: 4 + (i % 3) * 2 })) : [];
+
+const deltaText = delta
+  ? delta.direction === 'flat'
+    ? '● unchanged'
+    : `${delta.direction === 'up' ? '▲' : '▼'} ${Math.abs(delta.value)} since last reading`
+  : null;
+const caption = `Pressure ${pressure} out of 100, in the ${band.label} band${delta ? `, ${DELTA_WORD[delta.direction]}${delta.direction === 'flat' ? '' : ` ${Math.abs(delta.value)}`} since the previous reading` : ''}. A sideways tube fills with fizz from left to right as pressure rises.`;
 ---
-<figure class="meter" data-band={band.id} style={`--pressure: ${pressure}`} aria-labelledby="meter-caption">
-  <p class="readout">
-    <span class="figure" data-count-to={pressure}>{pressure}</span>
-    <span class="of">/100</span>
-  </p>
-  <div class="scale" aria-hidden="true">
-    <div class="rail">
-      <div class="track">
-        <div class="fill"></div>
-        {dividers.map((at) => <i class="gap" style={`--at: ${at}`}></i>)}
-      </div>
-      <i class="tick"></i>
-      <span class="burst"></span>
+<figure class="gauge" data-band={band.id} style={`--p: ${pressure}`} aria-labelledby="gauge-caption">
+  <div class="ride" aria-hidden="true">
+    <div class="readout">
+      <span class="figure">{pressure}</span>
+      <span class="sub">of 100{deltaText && <span class="delta" data-direction={delta!.direction}>{deltaText}</span>}</span>
     </div>
-    <ol class="bands">
-      {rangedBands.map((b) => (
-        <li style={`--span: ${b.max - b.min + 1}`} data-active={b.id === band.id ? '' : undefined}>{b.label}</li>
-      ))}
-    </ol>
+    <i class="leader"></i>
   </div>
-  <figcaption id="meter-caption">
-    <span class="band"><span class="dot" aria-hidden="true"></span>{band.label}</span>
-    <span class="meaning">{band.meaning}</span>
-    <span class="delta label">
-      {delta
-        ? `${formatSigned(delta.value)} · ${DELTA_WORD[delta.direction]} since the previous reading`
-        : 'First reading · crisis pressure, 0 to 100'}
-    </span>
-  </figcaption>
+  <div class="tube" aria-hidden="true">
+    <div class="liquid">
+      {bubbles.map((b) => (
+        <i class="bubble" style={`--x0: ${b.x0}px; --s: ${b.size}px; --y: ${b.top}%; --d: ${b.duration}s; --delay: ${b.delay}s`}></i>
+      ))}
+    </div>
+    <i class="surface"></i>
+    <i class="shine"></i>
+    {escaping.map((b) => <i class="escape" style={`--r: ${b.right}px; --b: ${b.bottom}px; --s: ${b.size}px`}></i>)}
+  </div>
+  <ol class="bands" aria-hidden="true">
+    {rangedBands.map((b) => (
+      <li data-band={b.id} data-active={b.id === band.id ? '' : undefined}>{b.label.toLowerCase()}</li>
+    ))}
+  </ol>
+  <figcaption id="gauge-caption" class="visually-hidden">{caption}</figcaption>
 </figure>
 
 <style>
-  .meter {
-    --status: var(--color-status-calm);
-    --track-height: 12px;
-    --burst-size: 10px;
+  .gauge {
+    --tube: 58px;
+    --figure-size: 112px;
     margin: 0;
     display: grid;
-    gap: var(--space-md);
     min-width: 0;
   }
 
-  .meter[data-band='inflating'] { --status: var(--color-status-inflating); }
-  .meter[data-band='stretched'] { --status: var(--color-status-stretched); }
-  .meter[data-band='critical'] { --status: var(--color-status-critical); }
-  .meter[data-band='burst'] { --status: var(--color-status-burst); }
+  /* The number rides the surface: anchored at the fill level, shifted so it never runs off either end. */
+  .ride {
+    position: relative;
+    height: calc(var(--figure-size) * 0.86 + 2.6rem);
+  }
 
   .readout {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-xs);
-    margin: 0;
-    line-height: 1;
+    position: absolute;
+    bottom: 1.1rem;
+    left: calc(var(--p) * 1%);
+    translate: calc(var(--p) * -1%) 0;
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    white-space: nowrap;
   }
+
+  .gauge[data-band='calm'] .readout { justify-items: start; text-align: start; }
+  .gauge[data-band='critical'] .readout,
+  .gauge[data-band='burst'] .readout { justify-items: end; text-align: end; }
 
   .figure {
-    font-family: var(--font-body);
-    font-size: var(--text-figure);
-    font-weight: 600;
-    letter-spacing: -0.04em;
-    font-variant-numeric: lining-nums;
+    font-family: var(--font-display);
+    font-size: var(--figure-size);
+    font-weight: 800;
+    line-height: 0.86;
+    letter-spacing: -0.05em;
+    font-variant-numeric: tabular-nums;
     color: var(--color-ink);
-    min-inline-size: 2ch;
   }
 
-  /* Hidden only while JS is about to count it up; a timed fallback reveals it regardless. */
-  :global(:root[data-js]) .figure:not([data-ready]) {
-    visibility: hidden;
-    animation: show-anyway 1ms 1.5s forwards;
-  }
-
-  @keyframes show-anyway {
-    to {
-      visibility: visible;
-    }
-  }
-
-  .of {
+  .sub {
+    margin-top: 0.35rem;
     font-family: var(--font-mono);
-    font-size: var(--text-sm);
+    font-size: 13px;
     color: var(--color-muted);
   }
 
-  .scale {
-    display: grid;
-    gap: var(--space-xs);
+  .delta {
+    margin-inline-start: 1.2ch;
   }
 
-  .rail {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: var(--space-xs);
-    padding-block: 4px;
+  .delta[data-direction='up'] { color: var(--color-hot); }
+  .delta[data-direction='down'] { color: var(--color-status-calm); }
+
+  .leader {
+    position: absolute;
+    bottom: 3px;
+    left: calc(var(--p) * 1%);
+    width: 1.5px;
+    height: 0.75rem;
+    translate: -50% 0;
+    background: var(--color-ink);
   }
 
-  .track {
+  .tube {
     position: relative;
-    flex: 1 1 auto;
-    height: var(--track-height);
+    height: var(--tube);
+    border: 1.5px solid var(--color-rule);
     border-radius: var(--radius-pill);
-    background: var(--color-paper-2);
-    overflow: clip;
+    background: linear-gradient(
+      to bottom,
+      color-mix(in oklch, var(--glass-rim) 35%, transparent),
+      color-mix(in oklch, var(--glass-core) 8%, transparent) 50%,
+      color-mix(in oklch, var(--glass-rim) 35%, transparent)
+    );
   }
 
-  /* One gradient across all four bands, revealed up to the score. */
-  .fill {
+  .gauge[data-band='burst'] .tube {
+    border-style: dashed;
+  }
+
+  /* The gradient spans the whole tube and is cut at the fill level, so the colour at the surface shifts as it fills. */
+  .liquid {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      to right,
-      var(--color-status-calm) 0 25%,
-      var(--color-status-inflating) 25% 50%,
-      var(--color-status-stretched) 50% 75%,
-      var(--color-status-critical) 75% 100%
-    );
-    clip-path: inset(0 calc(100% - var(--pressure) * 1%) 0 0);
-    animation: reveal var(--dur-draw) var(--ease-out) both;
+    border-radius: inherit;
+    overflow: hidden;
+    clip-path: inset(0 calc(100% - var(--p) * 1%) 0 0);
   }
 
-  @keyframes reveal {
-    from {
-      clip-path: inset(0 100% 0 0);
-    }
+  .liquid::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, var(--film-1), var(--film-2) 50%, var(--film-3));
+    opacity: 0.6;
   }
 
-  .gap {
+  .surface {
     position: absolute;
     top: 0;
     bottom: 0;
-    width: 2px;
-    inset-inline-start: calc(var(--at) * 1%);
-    transform: translateX(-1px);
-    background: var(--color-paper);
+    left: calc(var(--p) * 1%);
+    width: 3px;
+    translate: -100% 0;
+    background: linear-gradient(to bottom, var(--film-1), var(--film-2) 35%, var(--film-3) 65%, var(--film-4));
   }
 
-  .tick {
+  .gauge[data-band='burst'] .surface {
+    display: none;
+  }
+
+  .shine {
     position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    /* The track is the rail minus the burst dot and its gap. */
-    inset-inline-start: calc(var(--pressure) * 1% - var(--pressure) * (var(--burst-size) + var(--space-xs)) / 100);
-    transform: translateX(-1px);
-    background: var(--color-ink);
-    border-radius: 1px;
+    top: 7px;
+    left: calc(var(--tube) / 2);
+    right: calc(var(--tube) / 2);
+    height: 5px;
+    border-radius: 2.5px;
+    background: white;
+    opacity: 0.16;
   }
 
-  .burst {
-    flex: none;
-    width: var(--burst-size);
-    height: var(--burst-size);
+  .bubble {
+    position: absolute;
+    top: var(--y);
+    left: var(--x0);
+    width: var(--s);
+    height: var(--s);
+    translate: 0 -50%;
+    border: 1.2px solid white;
     border-radius: 50%;
-    border: 2px solid var(--color-ink);
-    background: transparent;
+    opacity: 0.6;
+    animation: drift var(--d) linear var(--delay) infinite;
   }
 
-  .meter[data-band='burst'] .burst {
-    background: var(--color-ink);
+  @keyframes drift {
+    0% { left: var(--x0); opacity: 0; }
+    10% { opacity: 0.85; }
+    92% { opacity: 0.85; }
+    100% { left: calc(var(--p) * 1% - var(--s)); opacity: 0; }
+  }
+
+  /* At 100 the tube has burst: bubbles escape over the top. */
+  .escape {
+    position: absolute;
+    right: var(--r);
+    bottom: calc(100% + var(--b));
+    width: var(--s);
+    height: var(--s);
+    border: 1.5px solid var(--film-2);
+    border-radius: 50%;
   }
 
   .bands {
     list-style: none;
-    margin: 0;
-    padding: 0 calc(var(--burst-size) + var(--space-xs)) 0 0;
-    display: flex;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
   }
 
   .bands li {
-    flex: var(--span) 1 0;
-    min-width: 0;
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--color-muted);
-    white-space: nowrap;
-    overflow: clip;
-    text-overflow: ellipsis;
-  }
-
-  .bands li[data-active] {
-    color: var(--color-ink);
-  }
-
-  figcaption {
+    --c: var(--color-status-calm);
     display: grid;
-    gap: var(--space-2xs);
+    justify-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--c);
+    white-space: nowrap;
   }
 
-  .band {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-xs);
-    font-family: var(--font-body);
-    font-size: var(--text-lg);
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    line-height: 1.1;
-    color: var(--color-ink);
+  .bands li::before {
+    content: '';
+    justify-self: stretch;
+    height: 5px;
+    border-radius: 2.5px;
+    background: var(--c);
+    opacity: 0.32;
   }
 
-  .dot {
-    width: 0.55em;
-    height: 0.55em;
-    border-radius: 50%;
-    background: var(--status);
-    box-shadow: 0 0 0 3px color-mix(in oklch, var(--status) 22%, var(--color-paper));
-  }
+  .bands li[data-active] { font-weight: 600; }
+  .bands li[data-active]::before { opacity: 1; }
+  .bands li[data-band='inflating'] { --c: var(--color-status-inflating); }
+  .bands li[data-band='stretched'] { --c: var(--color-status-stretched); }
+  .bands li[data-band='critical'] { --c: var(--color-status-critical); }
 
-  .meaning {
-    max-width: 34ch;
-    font-size: var(--text-sm);
-    color: var(--color-muted);
-    text-wrap: pretty;
-  }
+  @media (max-width: 40rem) {
+    .gauge {
+      --tube: 44px;
+      --figure-size: 72px;
+    }
 
-  .delta {
-    margin-top: var(--space-2xs);
-  }
+    .bubble {
+      scale: 0.75;
+    }
 
-  @media (max-width: 20rem) {
-    .bands li:not([data-active]) {
-      visibility: hidden;
+    .delta {
+      display: block;
+      margin-inline-start: 0;
+    }
+
+    .ride {
+      height: calc(var(--figure-size) * 0.86 + 3.6rem);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .fill {
-      animation: none;
-    }
-
-    :global(:root[data-js]) .figure:not([data-ready]) {
-      visibility: visible;
+    .bubble {
       animation: none;
     }
   }
 </style>
-
-<script>
-  const figure = document.querySelector<HTMLElement>('[data-count-to]');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (figure) {
-    const target = Number(figure.dataset.countTo);
-    const DURATION = 800;
-    const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
-
-    if (reduceMotion || !Number.isFinite(target)) {
-      figure.dataset.ready = '';
-    } else {
-      figure.textContent = '0';
-      figure.dataset.ready = '';
-      const start = performance.now();
-      const step = (now: number) => {
-        const t = Math.min(1, (now - start) / DURATION);
-        figure.textContent = String(Math.round(easeOut(t) * target));
-        if (t < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    }
-  }
-</script>

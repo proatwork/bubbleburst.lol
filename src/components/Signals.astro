@@ -62,7 +62,7 @@ const headingId = heading ? `${slug}-heading` : undefined;
   }
 
   .caption {
-    max-width: 60ch;
+    max-width: 64ch;
     font-size: var(--text-sm);
     color: var(--color-muted);
     text-wrap: pretty;
@@ -71,44 +71,38 @@ const headingId = heading ? `${slug}-heading` : undefined;
   .strip {
     list-style: none;
     margin: 0;
-    padding: var(--space-xs) var(--space-lg);
+    padding: 0;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    background: var(--color-paper-2);
-    border-radius: var(--radius-lg);
-  }
-
-  .signals[data-tone='unscored'] .strip {
-    background: transparent;
-    border: var(--rule) dashed var(--color-rule-2);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
   }
 
   .tile {
-    display: grid;
-    align-content: start;
-    gap: var(--space-2xs);
-    padding: var(--space-md) var(--space-md) var(--space-md) 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
     min-width: 0;
+    padding: 1.1rem 1.15rem 1rem;
+    background: var(--color-paper-2);
+    border: var(--rule) solid var(--color-rule);
+    border-radius: var(--radius-lg);
   }
 
-  .tile:nth-child(even) {
-    border-inline-start: var(--rule) solid var(--color-rule);
-    padding-inline-start: var(--space-md);
-  }
-
-  .tile:nth-child(n + 3) {
-    border-top: var(--rule) solid var(--color-rule);
+  .signals[data-tone='unscored'] .tile {
+    background: transparent;
+    border-style: dashed;
   }
 
   .value {
     display: inline-flex;
     align-items: baseline;
-    gap: var(--space-xs);
-    font-family: var(--font-body);
-    font-size: var(--text-lg);
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    line-height: 1.1;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
     font-variant-numeric: lining-nums;
     color: var(--color-ink);
   }
@@ -120,9 +114,16 @@ const headingId = heading ? `${slug}-heading` : undefined;
   }
 
   .note {
-    font-size: var(--text-sm);
+    font-size: 0.82rem;
+    line-height: 1.45;
     color: var(--color-muted);
     text-wrap: pretty;
+  }
+
+  @media (min-width: 34rem) {
+    .strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   @media (min-width: 60rem) {
@@ -130,28 +131,9 @@ const headingId = heading ? `${slug}-heading` : undefined;
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
-    /* Fewer tiles than columns: let each take a column, left-aligned, without stretching the last. */
-    .strip[data-count='1'] {
-      grid-template-columns: minmax(0, 1fr) repeat(3, minmax(0, 1fr));
-    }
-
-    /* Five tiles (the watch strip): one row of five rather than four plus an orphan. */
-    .strip[data-count='5'] {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-    }
-
-    .tile:nth-child(n + 3) {
-      border-top: 0;
-    }
-
-    .tile:nth-child(even) {
-      border-inline-start: 0;
-      padding-inline-start: 0;
-    }
-
-    .tile + .tile {
-      border-inline-start: var(--rule) solid var(--color-rule);
-      padding-inline-start: var(--space-lg);
+    .signals[data-tone='unscored'] .strip,
+    .strip[data-count='3'] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 </style>
