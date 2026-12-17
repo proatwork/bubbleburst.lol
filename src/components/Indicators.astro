@@ -6,7 +6,6 @@ import type { IndicatorPoint } from '../lib/history.ts';
 import { GROUP_LABEL, bandForScore, formatReading, formatScore, isSaturated } from '../lib/indicators.ts';
 import { TREND_ARROWS } from '../lib/trend.ts';
 import Explain from './Explain.astro';
-import Swarm from './Swarm.astro';
 
 interface Props {
   indicators: Indicator[];
@@ -14,12 +13,9 @@ interface Props {
   sourceCount: number;
   /** Per-indicator score history from the archive, for the sparklines. */
   history: Map<string, IndicatorPoint[]>;
-  /** Published pressure and basket mean, marked on the bubble chart. */
-  pressure?: number;
-  basket?: number;
 }
 
-const { indicators, sources, sourceCount, history, pressure, basket } = Astro.props;
+const { indicators, sources, sourceCount, history } = Astro.props;
 
 /** Furthest into bubble territory first, so the first row answers "what is most stretched". */
 const rows = [...indicators].sort((a, b) => b.score - a.score || b.weight - a.weight);
@@ -51,14 +47,12 @@ function scoreChange(indicator: Indicator): number | null {
 ---
 <section class="basket" aria-labelledby="basket-heading">
   <div class="head">
-    <h2 id="basket-heading">The basket, as bubbles</h2>
+    <h2 id="basket-heading">The basket</h2>
     <p class="caption">
       {indicators.length} indicators behind the score. Each is scored 0–100 between a calm level and the level reached before a past burst;
-      100 means the reading is at or beyond that level. Bigger bubbles count for more. The table below is sorted from most to least stretched.
+      100 means the reading is at or beyond that level. The × figure is how much each one counts. Sorted from most to least stretched.
     </p>
   </div>
-
-  <Swarm indicators={indicators} pressure={pressure} basket={basket} />
 
   <ol class="rows">
     <li class="row header" aria-hidden="true">
@@ -171,6 +165,7 @@ function scoreChange(indicator: Indicator): number | null {
     display: grid;
     gap: var(--space-xs) var(--space-lg);
     padding-block: var(--space-sm);
+    padding-inline: var(--space-sm);
     border-bottom: var(--rule) solid var(--color-rule);
     scroll-margin-top: var(--space-xl);
   }

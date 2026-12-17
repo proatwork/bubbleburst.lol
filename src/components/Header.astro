@@ -12,12 +12,12 @@ const { updatedAt } = Astro.props;
 <header class="nav-edge page">
   <div class="brand">
     <a class="wordmark" href="/"><i class="mark" aria-hidden="true"></i>{SITE.name}</a>
-    <span class="label stamp">AI bubble status · <time datetime={updatedAt} data-local="short">{formatTimestamp(updatedAt)}</time></span>
+    <span class="label stamp">Crisis risk · <time datetime={updatedAt} data-local="short">{formatTimestamp(updatedAt)}</time></span>
   </div>
   <nav class="sections" aria-label="Sections">
-    <a href="#how">How it's scored</a>
     <a href="#basket">Basket</a>
     <a href="#history">History</a>
+    <a href="#how">How it's scored</a>
     <a href="#sources">Sources</a>
   </nav>
   <ThemeToggle />
@@ -36,7 +36,7 @@ const { updatedAt } = Astro.props;
   .brand {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     gap: var(--space-2xs) var(--space-md);
     min-width: 0;
   }

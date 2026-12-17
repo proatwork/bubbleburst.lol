@@ -35,13 +35,15 @@ const headline = smarten(reading.headline);
     <h1 id="headline">{headline}</h1>
     <p class="summary" set:html={renderWithCitations(reading.summary, sourceCount)} />
   </div>
-  <div class="gauge-row">
-    <Meter pressure={reading.pressure} band={band} delta={delta} />
+  <div class="pair">
+    <div class="gauge-row">
+      <Meter pressure={reading.pressure} band={band} delta={delta} />
+    </div>
+    <div class="analysis-col">
+      <Analysis paragraphs={reading.analysis} sourceCount={sourceCount} />
+    </div>
   </div>
 </section>
-{reading.indicators && reading.composite && (
-  <Composite composite={reading.composite} indicators={reading.indicators} pressure={reading.pressure} />
-)}
 <div class="block">
   <Signals
     signals={reading.signals}
@@ -57,8 +59,6 @@ const headline = smarten(reading.headline);
       sources={reading.sources}
       sourceCount={sourceCount}
       history={scoreHistory}
-      pressure={reading.pressure}
-      basket={reading.composite?.indicatorScore}
     />
   </div>
 )}
@@ -85,8 +85,10 @@ const headline = smarten(reading.headline);
   </div>
 )}
 <slot />
-<div class="columns" id="sources">
-  <Analysis paragraphs={reading.analysis} sourceCount={sourceCount} />
+{reading.indicators && reading.composite && (
+  <Composite composite={reading.composite} indicators={reading.indicators} pressure={reading.pressure} />
+)}
+<div class="sources-block" id="sources">
   <Sources sources={reading.sources} />
 </div>
 
@@ -149,8 +151,18 @@ const headline = smarten(reading.headline);
     border-inline-start: 2px solid var(--color-rule);
   }
 
+  .pair {
+    display: grid;
+    gap: var(--space-lg);
+    min-width: 0;
+  }
+
   .dateline {
     color: var(--color-muted);
+  }
+
+  .dateline time {
+    font-weight: 700;
   }
 
   .lede h1 {
@@ -180,9 +192,7 @@ const headline = smarten(reading.headline);
     padding-block: clamp(2.5rem, 5vw, 4.5rem) 0;
   }
 
-  .columns {
-    display: grid;
-    gap: var(--space-xl);
+  .sources-block {
     padding-block: clamp(2.5rem, 5vw, 4.5rem) var(--space-xl);
     scroll-margin-top: var(--space-lg);
   }
@@ -198,13 +208,28 @@ const headline = smarten(reading.headline);
       align-items: end;
     }
 
-    .gauge-row {
+    /* Analysis (65%) beside the gauge, which is centred on it vertically.
+       The gauge comes first in the markup so it leads on narrow screens. */
+    .pair {
       grid-column: 1 / -1;
+      grid-template-columns: minmax(0, 65%) minmax(0, 1fr);
+      column-gap: clamp(1.5rem, 4vw, 4rem);
+      align-items: start;
     }
 
-    .columns {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      gap: var(--space-2xl);
+    .analysis-col {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .gauge-row {
+      grid-column: 2;
+      grid-row: 1;
+      margin-top: 0;
+      align-self: center;
+    }
+
+    .sources-block {
       padding-block-end: var(--space-2xl);
     }
   }

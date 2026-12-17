@@ -20,8 +20,8 @@ const saturated = indicators.filter((i) => i.score >= 100).length;
 
 /** Plain-language "what is this?" for each term, shown on hover. Fixed wording, so it lives here and not in the JSON. */
 const EXPLAIN: Record<string, string> = {
-  fragility: 'How stretched prices, borrowing and AI spending already are. High fragility means a lot is riding on things going right, not that a fall is near.',
-  trigger: 'Whether money is getting tighter: interest rates, borrowing costs and credit. This is what has set off past bursts once prices were stretched.',
+  fragility: 'How much debt has piled up: in households, in dollar loans abroad and in housing booms. High fragility means a lot is riding on things going right, not that a fall is near.',
+  trigger: 'Whether money and credit are getting tighter: bank shares, interest rates, the yield curve, lending standards and market stress. These have set off past crises once debt was stretched.',
   confirmation: 'Slow-moving signs of strain, like jobs and loan repayments. They tend to turn only once a burst is under way, so they count for less.',
   indicators: 'The average of every indicator in the basket, each scored 0 to 100 between a calm level and a pre-burst level. Heavier indicators count for more.',
   news: 'A small manual nudge, at most 3 points either way, for what the last two days of news add that the data has not caught up with yet.',
@@ -45,7 +45,7 @@ const oneDecimal = (n: number) => (Math.round(n * 10) / 10).toFixed(1);
 ---
 <section class="composite section" id="how" aria-labelledby="composite-heading">
   <div class="head">
-    <h2 id="composite-heading">How the {pressure} is made</h2>
+    <h2 id="composite-heading">How the score of {pressure} is made</h2>
     <p class="lede-line">
       {composite.indicatorCount} readings, each scored 0 to 100 against the level reached before past bursts{groups.length > 0 && ', grouped by what they tell us'}.
       The news can nudge the result by a few points.
