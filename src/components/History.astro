@@ -57,17 +57,25 @@ const variants = [
 const readings = points.length;
 const serialised = JSON.stringify(points.map((p) => ({ at: p.at, pressure: p.pressure, mean: p.indicatorScore ?? null })));
 ---
-<section class="history" aria-labelledby="history-heading">
+<section class="history" id="history" aria-labelledby="history-heading">
   <div class="head">
     <h2 id="history-heading">Pressure over time</h2>
     <p class="caption">
-      {readings === 1 ? 'One reading so far' : `${readings} readings since ${formatShortDate(first.at)}`}. Every run adds a point; the washes behind the line are the bands on the meter above.
+      {readings === 1 ? 'One reading so far' : `${readings} readings since ${formatShortDate(first.at)}`}. Every run adds a point; the washes behind the line are the bands on the gauge above.
     </p>
   </div>
 
   <figure class="chart" data-points={serialised}>
     {variants.map((v) => (
       <svg class={v.name} viewBox={`0 0 ${v.W} ${v.H}`} role="img" aria-labelledby="history-heading">
+        <defs>
+          {/* User-space units: an object-bounding-box gradient draws nothing on a perfectly flat line. */}
+          <linearGradient id={`history-film-${v.name}`} gradientUnits="userSpaceOnUse" x1={v.plot.x} y1="0" x2={v.plot.x + v.plot.w} y2="0">
+            <stop offset="0" class="film-1" />
+            <stop offset="0.5" class="film-2" />
+            <stop offset="1" class="film-3" />
+          </linearGradient>
+        </defs>
         {rangedBands.map((band) => (
           <rect class="zone" data-band={band.id} x={v.plot.x} y={v.y(band.max + 1)} width={v.plot.w} height={v.y(band.min) - v.y(band.max + 1)} />
         ))}
@@ -92,7 +100,7 @@ const serialised = JSON.stringify(points.map((p) => ({ at: p.at, pressure: p.pre
         {v.meanPath && <path class="line mean" d={v.meanPath} />}
         {v.meanPath && withMean.map((p) => <circle class="dot mean" cx={v.x(p.time)} cy={v.y(p.indicatorScore as number)} r="4" />)}
 
-        <path class="line pressure" d={v.pressurePath} />
+        <path class="line pressure" d={v.pressurePath} stroke={`url(#history-film-${v.name})`} />
         {points.map((p) => (
           <circle class="dot pressure" cx={v.x(p.time)} cy={v.y(p.pressure)} r="4">
             <title>{formatTimestamp(p.at)} · {p.pressure}/100 {bandFor(p.pressure).label}{p.indicatorScore !== undefined ? ` · indicators ${Math.round(p.indicatorScore)}` : ''}</title>
@@ -155,7 +163,15 @@ const serialised = JSON.stringify(points.map((p) => ({ at: p.at, pressure: p.pre
     margin: 0;
     display: grid;
     gap: var(--space-xs);
+    padding: clamp(0.9rem, 2.5vw, 1.75rem);
+    background: var(--color-paper-2);
+    border: var(--rule) solid var(--color-rule);
+    border-radius: calc(var(--radius-lg) + 6px);
   }
+
+  .film-1 { stop-color: var(--film-1); }
+  .film-2 { stop-color: var(--film-2); }
+  .film-3 { stop-color: var(--film-3); }
 
   svg {
     display: block;
@@ -216,11 +232,12 @@ const serialised = JSON.stringify(points.map((p) => ({ at: p.at, pressure: p.pre
   }
 
   .line.pressure {
-    stroke: var(--color-ink);
+    stroke-width: 3;
   }
 
   .line.mean {
-    stroke: var(--color-accent);
+    stroke: var(--color-muted);
+    stroke-dasharray: 5 5;
   }
 
   /* Markers carry a 2px ring in the surface colour so they stay legible where lines cross. */
@@ -231,11 +248,11 @@ const serialised = JSON.stringify(points.map((p) => ({ at: p.at, pressure: p.pre
   }
 
   .dot.pressure {
-    fill: var(--color-ink);
+    fill: var(--film-2);
   }
 
   .dot.mean {
-    fill: var(--color-accent);
+    fill: var(--color-muted);
   }
 
   .end-label {
@@ -295,13 +312,15 @@ const serialised = JSON.stringify(points.map((p) => ({ at: p.at, pressure: p.pre
 
   .swatch {
     width: 14px;
-    height: 2px;
-    border-radius: 1px;
-    background: var(--color-ink);
+    height: 3px;
+    border-radius: 1.5px;
+    background: linear-gradient(to right, var(--film-1), var(--film-2), var(--film-3));
   }
 
   .swatch.mean {
-    background: var(--color-accent);
+    height: 0;
+    border-top: 2px dashed var(--color-muted);
+    background: none;
   }
 
   .table {

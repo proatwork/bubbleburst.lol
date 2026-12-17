@@ -1,0 +1,218 @@
+---
+/**
+ * The basket as bubbles: each indicator is a circle on the 0–100 score axis, sized by its weight and coloured by group.
+ * Laid out at build time at a few widths; CSS shows the one closest to the space available, so text stays near 12px.
+ * Each bubble links to its row in the table below.
+ */
+import type { Indicator } from '../lib/schema.ts';
+import { BANDS } from '../lib/bands.ts';
+import { GROUP_LABEL, INDICATOR_GROUPS, formatScore } from '../lib/indicators.ts';
+import { layoutSwarm } from '../lib/swarm.ts';
+
+interface Props {
+  indicators: Indicator[];
+  pressure?: number;
+  basket?: number;
+}
+
+const { indicators, pressure, basket } = Astro.props;
+
+const VARIANTS = [
+  { key: 'xs', width: 400, scale: 0.62 },
+  { key: 'sm', width: 600, scale: 0.62 },
+  { key: 'md', width: 840, scale: 0.84 },
+  { key: 'lg', width: 1060, scale: 1 },
+] as const;
+
+const groupsPresent = INDICATOR_GROUPS.filter((g) => indicators.some((i) => i.group === g));
+const fmt1 = (n: number) => (Math.round(n * 10) / 10).toString();
+
+const charts = VARIANTS.map((v) => {
+  const layout = layoutSwarm(indicators, v.width, v.scale);
+  const top = Math.floor(layout.top) - 34;
+  const narrow = v.width < 640;
+  const bands = BANDS.map((b) => {
+    const x1 = layout.x(b.min);
+    const x2 = b.id === 'burst' ? layout.x(100) + 3 : layout.x(b.max + 1);
+    return { id: b.id, x: x1, width: Math.max(2, x2 - x1) };
+  });
+  return { ...v, layout, top, height: -top + 34, narrow, bands };
+});
+---
+<div class="swarm">
+  <div class="legend label" aria-hidden="true">
+    {groupsPresent.map((g) => <span data-group={g}><i></i>{GROUP_LABEL[g]}</span>)}
+    <span class="count">{indicators.length} indicators · size = weight</span>
+  </div>
+  {charts.map((c) => (
+    <svg
+      class="chart"
+      data-size={c.key}
+      viewBox={`0 ${c.top} ${c.width} ${c.height}`}
+      role="group"
+      aria-label={`Bubble chart of ${indicators.length} indicators by score, 0 to 100. Each bubble links to its row in the table.`}
+    >
+      {c.bands.map((b) => (
+        <rect class="zone" data-band={b.id} x={b.x} y={c.top + 4} width={b.width} height={-c.top - 4} />
+      ))}
+      <line class="axis" x1={c.layout.left} y1="0" x2={c.layout.right} y2="0" />
+      {[0, 25, 50, 75, 100].map((v) => (
+        <g aria-hidden="true">
+          <line class="axis" x1={c.layout.x(v)} y1="0" x2={c.layout.x(v)} y2="6" />
+          <text x={c.layout.x(v)} y="24" text-anchor="middle">{v}</text>
+        </g>
+      ))}
+      {pressure !== undefined && (
+        <g aria-hidden="true">
+          <line class="marker pressure" x1={c.layout.x(pressure)} y1={c.top + 10} x2={c.layout.x(pressure)} y2="0" />
+          <text class="ink" x={c.layout.x(pressure) + 6} y={c.top + 20}>{c.narrow ? pressure : `pressure ${pressure}`}</text>
+        </g>
+      )}
+      {basket !== undefined && (
+        <g aria-hidden="true">
+          <line class="marker basket" x1={c.layout.x(basket)} y1={c.top + 26} x2={c.layout.x(basket)} y2="0" />
+          <text x={c.layout.x(basket) - 6} y={c.top + 20} text-anchor="end">{c.narrow ? fmt1(basket) : `basket ${fmt1(basket)}`}</text>
+        </g>
+      )}
+      {c.layout.dots.map((d) => (
+        <a href={`#indicator-${d.item.id}`} class="dot" data-group={d.item.group}>
+          <title>{`${d.item.label}: score ${formatScore(d.item.score)} of 100, weight ${d.item.weight}`}</title>
+          <circle cx={d.x.toFixed(1)} cy={d.y.toFixed(1)} r={d.r.toFixed(1)} />
+          <circle class="glint" cx={(d.x - d.r * 0.35).toFixed(1)} cy={(d.y - d.r * 0.4).toFixed(1)} r={(d.r * 0.22).toFixed(1)} />
+        </a>
+      ))}
+    </svg>
+  ))}
+</div>
+
+<style>
+  .swarm {
+    padding: clamp(0.9rem, 2.5vw, 1.75rem);
+    background: var(--color-paper-2);
+    border: var(--rule) solid var(--color-rule);
+    border-radius: calc(var(--radius-lg) + 6px);
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .legend i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--g);
+  }
+
+  .legend .count {
+    margin-inline-start: auto;
+  }
+
+  [data-group='fragility'] { --g: var(--color-group-fragility); }
+  [data-group='trigger'] { --g: var(--color-group-trigger); }
+  [data-group='confirmation'] { --g: var(--color-group-confirmation); }
+
+  .chart {
+    display: none;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .chart[data-size='xs'] { display: block; }
+
+  @media (min-width: 36rem) {
+    .chart[data-size='xs'] { display: none; }
+    .chart[data-size='sm'] { display: block; }
+  }
+
+  @media (min-width: 52rem) {
+    .chart[data-size='sm'] { display: none; }
+    .chart[data-size='md'] { display: block; }
+  }
+
+  @media (min-width: 68rem) {
+    .chart[data-size='md'] { display: none; }
+    .chart[data-size='lg'] { display: block; }
+  }
+
+  text {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    fill: var(--color-muted);
+  }
+
+  text.ink {
+    fill: var(--color-ink);
+  }
+
+  .axis {
+    stroke: var(--color-rule);
+  }
+
+  .zone { fill: var(--color-status-calm); opacity: 0.05; }
+  .zone[data-band='inflating'] { fill: var(--color-status-inflating); }
+  .zone[data-band='stretched'] { fill: var(--color-status-stretched); }
+  .zone[data-band='critical'] { fill: var(--color-status-critical); }
+  .zone[data-band='burst'] { fill: var(--color-status-burst); }
+
+  .marker {
+    stroke-width: 1;
+  }
+
+  .marker.pressure {
+    stroke: var(--color-ink);
+    stroke-dasharray: 3 4;
+    opacity: 0.6;
+  }
+
+  .marker.basket {
+    stroke: var(--color-muted);
+    stroke-dasharray: 1 4;
+    opacity: 0.7;
+  }
+
+  .dot circle {
+    fill: var(--g);
+    fill-opacity: 0.28;
+    stroke: var(--g);
+    stroke-width: 1.5;
+    transition: fill-opacity var(--dur-short) var(--ease-out);
+  }
+
+  .dot .glint {
+    fill: white;
+    fill-opacity: 0.4;
+    stroke: none;
+    pointer-events: none;
+  }
+
+  .dot:hover circle:not(.glint),
+  .dot:focus-visible circle:not(.glint) {
+    fill-opacity: 0.55;
+  }
+
+  .dot:focus-visible {
+    outline: none;
+  }
+
+  .dot:focus-visible circle:not(.glint) {
+    stroke-width: 3;
+  }
+
+  @media (max-width: 30rem) {
+    .legend .count {
+      margin-inline-start: 0;
+      flex-basis: 100%;
+    }
+  }
+</style>

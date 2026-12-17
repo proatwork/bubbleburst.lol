@@ -11,9 +11,15 @@ const { updatedAt } = Astro.props;
 ---
 <header class="nav-edge page">
   <div class="brand">
-    <a class="wordmark" href="/">{SITE.name}</a>
+    <a class="wordmark" href="/"><i class="mark" aria-hidden="true"></i>{SITE.name}</a>
     <span class="label stamp">AI bubble status · <time datetime={updatedAt} data-local="short">{formatTimestamp(updatedAt)}</time></span>
   </div>
+  <nav class="sections" aria-label="Sections">
+    <a href="#how">How it's scored</a>
+    <a href="#basket">Basket</a>
+    <a href="#history">History</a>
+    <a href="#sources">Sources</a>
+  </nav>
   <ThemeToggle />
 </header>
 
@@ -36,9 +42,12 @@ const { updatedAt } = Astro.props;
   }
 
   .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
     font-family: var(--font-display);
-    font-size: var(--text-lg);
-    font-weight: 600;
+    font-size: 1.2rem;
+    font-weight: 800;
     letter-spacing: -0.01em;
     line-height: 1;
     color: var(--color-ink);
@@ -46,8 +55,45 @@ const { updatedAt } = Astro.props;
     white-space: nowrap;
   }
 
+  .mark {
+    width: 1.15rem;
+    height: 1.15rem;
+    border-radius: 50%;
+    background: conic-gradient(from 210deg, var(--film-1), var(--film-2), var(--film-3), var(--film-4), var(--film-1));
+    box-shadow: inset 0 0 0 2px oklch(100% 0 0 / 0.3);
+  }
+
   .stamp {
     white-space: nowrap;
+  }
+
+  .sections {
+    display: none;
+    gap: 1.25rem;
+    margin-inline-start: auto;
+  }
+
+  .sections a {
+    font-size: 0.875rem;
+    color: var(--color-muted);
+    text-decoration: none;
+  }
+
+  .sections a:hover {
+    color: var(--color-ink);
+  }
+
+  /* Older readings have no basket or sum strip: hide links to sections the page does not have. */
+  :global(body:not(:has(#how))) .sections a[href='#how'],
+  :global(body:not(:has(#basket))) .sections a[href='#basket'],
+  :global(body:not(:has(#history))) .sections a[href='#history'] {
+    display: none;
+  }
+
+  @media (min-width: 64rem) {
+    .sections {
+      display: flex;
+    }
   }
 
   @media (max-width: 26rem) {
