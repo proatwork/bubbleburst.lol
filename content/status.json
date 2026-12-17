@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-17T01:34:56Z",
+  "updatedAt": "2026-12-17T12:58:00Z",
   "pressure": 22,
   "headline": "Not soon: debt is low, but bank shares and the Fed raise pressure",
-  "summary": "Pressure is 22/100 (Calm) on the new crisis basket. Debt and housing readings show no build-up, but bank shares are down 23% from their highs, the Fed is hiking and the dollar is at a 21-month high.",
+  "summary": "Pressure is 22/100 (Calm) on the new crisis basket. Debt and housing readings show no build-up, but bank shares are down 22% from their highs, the Fed is hiking and the dollar is at a 21-month high.",
   "signals": [
     {
       "label": "US bank stocks, off 12-month high",
-      "value": "23.1%",
-      "note": "down from 12-month high; score 72.3",
+      "value": "22.5%",
+      "note": "down from 12-month high; score 69.8",
       "trend": "flat",
       "eli5": "How far US bank shares have fallen from their high of the past year. Big falls in bank stocks have come before credit crunches, even when there was no bank run.",
       "sources": [
@@ -17,8 +17,8 @@
     },
     {
       "label": "Europe and Japan bank stocks",
-      "value": "23.8%",
-      "note": "avg drop from 12-month high; score 75.4",
+      "value": "25.0%",
+      "note": "avg drop from 12-month high; score 80.1",
       "trend": "flat",
       "eli5": "How far European and Japanese bank shares have fallen from their high of the past year. It shows whether bank trouble is spreading beyond the US.",
       "sources": [
@@ -48,16 +48,16 @@
     }
   ],
   "analysis": [
-    "The indicator score is 20.5 out of 100: fragility averages 11.3 and triggers 32.9. Furthest into crisis territory are the Shiller CAPE at 38.3, European and Japanese bank shares 23.8% below their 12-month highs and US bank shares 23.1% below. Debt readings are calm: US credit-to-GDP is 9.1 points below its level three years ago, the debt service ratio is 14.2% of income, and none of 39 economies is in a borrowed housing boom. [8][9][10][1][2][6]",
+    "The indicator score is 20.5 out of 100: fragility averages 11.3 and triggers 32.9. Furthest into crisis territory are the Shiller CAPE at 38.3, European and Japanese bank shares 25.0% below their 12-month highs and US bank shares 22.5% below. Debt readings are calm: US credit-to-GDP is 7.1 points below its level three years ago, the debt service ratio is 14.2% of income, and none of 39 economies is in a borrowed housing boom. [8][9][10][1][2][6]",
     "Trigger pressure comes from banks and rates. The Fed raised its target by 25 bp on Wednesday 9 December, 50 bp above its 3-year low, and projects two more hikes in 2027. On Monday 14 December JPMorgan fell almost 3% and Bank of America and Wells Fargo about 2%. Reuters said on Wednesday 16 December that the dollar index reached a 21-month high of 106.57. The yield curve is still upward sloping at 0.51 pp. [12][29][26][27][11]",
     "News added 2 points: a hawkish Fed, a stronger dollar and weak bank shares outweighed Wednesday 16 December's chip-led stock rebound. This is the first reading on the financial-crisis basket, so 22 is the indicator score plus news, not a move from the earlier 68 on the old basket. The score is low because the slow debt and housing readings, the best-documented warnings, show no build-up. [27][28][4][3]"
   ],
   "sources": [
     {
-      "title": "Credit-to-GDP ratio, United States, private non-financial sector (WS_CREDIT_GAP)",
-      "publisher": "Bank for International Settlements",
-      "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CREDIT_GAP/1.0/Q.US.P.A.A?format=csv&lastNObservations=13",
-      "date": "2026-12-17"
+      "title": "Financial Accounts of the United States (Z.1), household and business debt, via FRED (CMDEBT, TBSDODNS, GDP)",
+      "publisher": "Federal Reserve Board",
+      "url": "https://www.federalreserve.gov/releases/z1/",
+      "date": "2026-09-30"
     },
     {
       "title": "Debt service ratios, United States, private non-financial sector (WS_DSR)",
@@ -72,10 +72,10 @@
       "date": "2026-12-17"
     },
     {
-      "title": "Real Residential Property Prices for United States (QUSR628BIS)",
+      "title": "S&P Cotality Case-Shiller U.S. National Home Price Index (CSUSHPINSA), deflated by CPI (CPIAUCSL)",
       "publisher": "FRED, Federal Reserve Bank of St. Louis",
-      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=QUSR628BIS",
-      "date": "2026-04-01"
+      "url": "https://fred.stlouisfed.org/series/CSUSHPINSA",
+      "date": "2026-09-01"
     },
     {
       "title": "Global liquidity indicators: US-dollar credit to non-banks outside the US (WS_GLI)",
@@ -105,13 +105,13 @@
       "title": "Nasdaq US Benchmark Banks Index, drop from 12-month high computed (NASDAQNQUSB3010)",
       "publisher": "FRED, Federal Reserve Bank of St. Louis",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQNQUSB3010",
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     {
       "title": "Nasdaq Developed Europe and Japan bank indexes, drops from 12-month high computed (NASDAQNQDMEU3010)",
       "publisher": "FRED, Federal Reserve Bank of St. Louis",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQNQDMEU3010",
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     {
       "title": "Daily Treasury Par Yield Curve Rates, December 2026",
@@ -232,20 +232,21 @@
   "indicators": [
     {
       "id": "usCreditGrowth3y",
-      "label": "US private credit-to-GDP, 3-year change (BIS)",
+      "label": "US private credit-to-GDP, 3-year change (Fed)",
       "group": "fragility",
-      "value": -9.1063,
+      "value": -7.0844,
       "unit": "pp of GDP, 3 yrs",
-      "asOf": "2026-06-30",
+      "asOf": "2026-09-30",
       "score": 0,
       "weight": 2.0,
       "direction": "higher",
       "trend": "flat",
-      "detail": "BIS credit-to-GDP, 2026 Q2 vs 2023 Q2",
+      "detail": "Fed Z.1 household+business debt/GDP, 2026 Q3 vs 2023 Q3",
       "eli5": "How much faster US borrowing has grown than the economy over three years. Fast credit booms have come before most banking crises of the past 150 years.",
       "sources": [
         1
-      ]
+      ],
+      "previousScore": 0
     },
     {
       "id": "usDebtServiceRatio",
@@ -268,18 +269,19 @@
       "id": "realHousePriceGrowth",
       "label": "US real house prices, change on a year earlier",
       "group": "fragility",
-      "value": -2.6025,
+      "value": -1.5679,
       "unit": "% y/y",
-      "asOf": "2026-04-01",
+      "asOf": "2026-09-01",
       "score": 0,
       "weight": 1.25,
       "direction": "higher",
       "trend": "flat",
-      "detail": "BIS real residential prices, 2026 Q2 vs 2025 Q2, via FRED",
+      "detail": "Case-Shiller deflated by CPI, Sep 2026 vs Sep 2025",
       "eli5": "How fast US home prices are rising after inflation. Fast house-price booms built on borrowed money have come before the worst banking crises in history.",
       "sources": [
         4
-      ]
+      ],
+      "previousScore": 0
     },
     {
       "id": "globalUsdCredit",
@@ -370,35 +372,37 @@
       "id": "bankEquityDrawdown",
       "label": "US bank stocks, drop from 12-month high",
       "group": "trigger",
-      "value": 23.07,
+      "value": 22.45,
       "unit": "% below 12-month high",
-      "asOf": "2026-12-15",
-      "score": 72.3,
+      "asOf": "2026-12-16",
+      "score": 69.8,
       "weight": 1.0,
       "direction": "higher",
-      "trend": "flat",
-      "detail": "Nasdaq US Benchmark Banks, close of 15 Dec 2026, via FRED",
+      "trend": "down",
+      "detail": "Nasdaq US Benchmark Banks, close of 16 Dec 2026, via FRED",
       "eli5": "How far US bank shares have fallen from their high of the past year. Big falls in bank stocks have come before credit crunches, even when there was no bank run.",
       "sources": [
         9
-      ]
+      ],
+      "previousScore": 72.3
     },
     {
       "id": "nonUsBankDrawdown",
       "label": "Europe and Japan bank stocks, drop from 12-month high",
       "group": "trigger",
-      "value": 23.84,
+      "value": 25.02,
       "unit": "% below 12-month high",
-      "asOf": "2026-12-15",
-      "score": 75.4,
+      "asOf": "2026-12-16",
+      "score": 80.1,
       "weight": 0.5,
       "direction": "higher",
-      "trend": "flat",
-      "detail": "Europe 23.2%, Japan 24.5%; Nasdaq bank indexes via FRED",
+      "trend": "up",
+      "detail": "Europe 24.7%, Japan 25.3%; Nasdaq bank indexes via FRED",
       "eli5": "How far European and Japanese bank shares have fallen from their high of the past year. It shows whether bank trouble is spreading beyond the US.",
       "sources": [
         10
-      ]
+      ],
+      "previousScore": 75.4
     },
     {
       "id": "yieldCurve10y3m",
@@ -630,16 +634,17 @@
   ],
   "balance": {
     "reassuring": [
-      "US private debt has shrunk against the economy: credit-to-GDP is 9.1 points below its level three years ago. [1]",
+      "US private debt has shrunk against the economy: credit-to-GDP is 7.1 points below its level three years ago. [1]",
       "US households and companies spend 14.2% of income on debt payments, below the calm reference of 15.6%. [2]",
-      "No borrowed housing boom: US real house prices are down 2.6% on a year, and none of 39 other economies is in one. [4][6]",
+      "No borrowed housing boom: US real house prices are down 1.6% on a year, and none of 39 other economies is in one. [4][6]",
       "Market plumbing is quiet: the OFR stress index is −1.41 and the bank funding spread is 0.07 pp. [15][19]"
     ],
     "notFine": [
-      "Bank shares are down together: 23.1% below their 12-month high in the US and 23.8% on average in Europe and Japan. [9][10]",
+      "Bank shares are down together: 22.5% below their 12-month high in the US and 25.0% on average in Europe and Japan. [9][10]",
       "The Fed is raising rates: 50 bp above its 3-year low after a 25 bp hike on Wednesday 9 December, with more signalled for 2027. [12][29]",
       "The dollar is up 4.3% on a year, which squeezes everyone who borrowed in dollars. [18]",
       "Shares are expensive: a Shiller CAPE of 38.3 means a sharp market fall is possible even without a banking crisis. [8]"
     ]
-  }
+  },
+  "previousPressure": 22
 }
