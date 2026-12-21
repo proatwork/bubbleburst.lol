@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T00:56:43Z",
+  "updatedAt": "2026-12-21T12:56:45Z",
   "pressure": 22,
   "headline": "Not soon: debt is low, but bank shares and the Fed raise pressure",
   "summary": "Pressure is 22/100 (Calm). Debt and housing show no build-up, but bank shares sit about 20% below their highs, the Fed is hiking and Japan raised rates to a 31-year high, though US stocks rallied for three days.",
@@ -153,7 +153,7 @@
       "title": "Interest rate: JGB 10-year yield, Japan",
       "publisher": "Ministry of Finance Japan",
       "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
-      "date": "2026-12-16"
+      "date": "2026-12-21"
     },
     {
       "title": "Nominal Broad U.S. Dollar Index (DTWEXBGS)",
@@ -522,14 +522,14 @@
       "id": "jgb10yChange",
       "label": "Japan 10-year government bond yield, 12-month change",
       "group": "trigger",
-      "value": 72.1,
+      "value": 76.1,
       "unit": "bp, 12 months",
-      "asOf": "2026-12-17",
-      "score": 48.1,
+      "asOf": "2026-12-18",
+      "score": 50.7,
       "weight": 0.5,
       "direction": "higher",
       "trend": "up",
-      "detail": "JGB 10-year 2.701% vs 1.980% a year earlier, Ministry of Finance",
+      "detail": "JGB 10-year 2.733% vs 1.972% a year earlier, Ministry of Finance",
       "eli5": "How much Japan's 10-year government bond yield has risen in a year. Japanese investors hold a lot abroad; when yields at home jump, they can sell foreign assets fast.",
       "sources": [
         17
@@ -577,7 +577,7 @@
     "method": "weighted-mean",
     "indicatorScore": 19.8,
     "fragilityScore": 11.3,
-    "triggerScore": 31.3,
+    "triggerScore": 31.4,
     "newsAdjustment": 2,
     "reason": "A hawkish Fed, a Japanese rate rise to a 31-year high and bank shares in a bear market outweigh a three-day US stock rally to Friday 18 December.",
     "indicatorCount": 19,
