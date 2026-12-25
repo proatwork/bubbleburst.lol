@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T12:58:00Z",
+  "updatedAt": "2026-12-25T00:59:24Z",
   "pressure": 21,
   "headline": "Not soon: debt is low, but bank shares and the Fed raise pressure",
   "summary": "Pressure is 21/100 (Calm). Debt and housing show no build-up, but bank shares sit about 19% below their highs, the Fed is hiking and Japan's 10-year yield is 73 bp above a year ago.",
@@ -117,13 +117,13 @@
       "title": "Daily Treasury Par Yield Curve Rates, December 2026",
       "publisher": "U.S. Department of the Treasury",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/all/202612?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612&page&_format=csv",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
     },
     {
       "title": "Federal Funds Target Range - Upper Limit (DFEDTARU)",
       "publisher": "FRED, Federal Reserve Bank of St. Louis",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
     },
     {
       "title": "Net percentage of banks tightening standards for commercial and industrial loans, large and mid-sized firms (DRTSCILM)",
@@ -141,19 +141,19 @@
       "title": "OFR Financial Stress Index data",
       "publisher": "Office of Financial Research",
       "url": "https://www.financialresearch.gov/financial-stress-index/data/fsi.csv",
-      "date": "2026-12-21"
+      "date": "2026-12-22"
     },
     {
       "title": "Treasury term premia (ACM model)",
       "publisher": "Federal Reserve Bank of New York",
       "url": "https://www.newyorkfed.org/research/data_indicators/term-premia-tabs",
-      "date": "2026-12-22"
+      "date": "2026-12-23"
     },
     {
       "title": "Interest rate: JGB 10-year yield, Japan",
       "publisher": "Ministry of Finance Japan",
       "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
     },
     {
       "title": "Nominal Broad U.S. Dollar Index (DTWEXBGS)",
@@ -360,8 +360,7 @@
       "sources": [
         8
       ],
-      "previousScore": 78.4,
-      "stale": true
+      "previousScore": 78.4
     },
     {
       "id": "bankEquityDrawdown",
@@ -403,14 +402,14 @@
       "id": "yieldCurve10y3m",
       "label": "Treasury yield curve, 10-year minus 3-month",
       "group": "trigger",
-      "value": 0.57,
+      "value": 0.58,
       "unit": "pp",
-      "asOf": "2026-12-23",
-      "score": 46.5,
+      "asOf": "2026-12-24",
+      "score": 46.0,
       "weight": 1.0,
       "direction": "lower",
-      "trend": "flat",
-      "detail": "10-year 5.03% minus 3-month 4.46%, Treasury, 23 Dec 2026",
+      "trend": "down",
+      "detail": "10-year 5.04% minus 3-month 4.46%, Treasury, 24 Dec 2026",
       "eli5": "Long-term US interest rates minus short-term ones. When short rates rise above long rates, the curve has \"inverted\", which has come before most US recessions of the past 50 years.",
       "sources": [
         11
@@ -423,7 +422,7 @@
       "group": "trigger",
       "value": 50,
       "unit": "bp above 3-yr low",
-      "asOf": "2026-12-23",
+      "asOf": "2026-12-24",
       "score": 16.7,
       "weight": 1.0,
       "direction": "higher",
@@ -475,14 +474,14 @@
       "id": "ofrFsi",
       "label": "OFR Financial Stress Index (global markets)",
       "group": "trigger",
-      "value": -2.236,
+      "value": -2.145,
       "unit": "index",
-      "asOf": "2026-12-21",
+      "asOf": "2026-12-22",
       "score": 0,
       "weight": 0.75,
       "direction": "higher",
       "trend": "flat",
-      "detail": "OFR composite of global market stress, 21 Dec 2026",
+      "detail": "OFR composite of global market stress, 22 Dec 2026",
       "eli5": "One number summing up stress across world markets: credit, shares, funding, safe-haven demand and volatility. Above zero means more stress than usual.",
       "sources": [
         15
@@ -493,14 +492,14 @@
       "id": "termPremium10y",
       "label": "US 10-year term premium (NY Fed)",
       "group": "trigger",
-      "value": 0.661,
+      "value": 0.662,
       "unit": "pp",
-      "asOf": "2026-12-22",
+      "asOf": "2026-12-23",
       "score": 33.1,
       "weight": 0.5,
       "direction": "higher",
       "trend": "up",
-      "detail": "ACM 10-year term premium, NY Fed, 22 Dec 2026",
+      "detail": "ACM 10-year term premium, NY Fed, 23 Dec 2026",
       "eli5": "The extra interest investors want for lending to the US government for ten years. When it climbs, worries about debt and inflation are rising, and borrowing gets dearer for everyone.",
       "sources": [
         16
@@ -511,19 +510,19 @@
       "id": "jgb10yChange",
       "label": "Japan 10-year government bond yield, 12-month change",
       "group": "trigger",
-      "value": 73.5,
+      "value": 73.0,
       "unit": "bp, 12 months",
-      "asOf": "2026-12-23",
-      "score": 49.0,
+      "asOf": "2026-12-24",
+      "score": 48.7,
       "weight": 0.5,
       "direction": "higher",
-      "trend": "up",
-      "detail": "JGB 10-year 2.774% vs 2.039% a year earlier, Ministry of Finance",
+      "trend": "down",
+      "detail": "JGB 10-year 2.774% vs 2.044% a year earlier, Ministry of Finance",
       "eli5": "How much Japan's 10-year government bond yield has risen in a year. Japanese investors hold a lot abroad; when yields at home jump, they can sell foreign assets fast.",
       "sources": [
         17
       ],
-      "previousScore": 45.4
+      "previousScore": 49.0
     },
     {
       "id": "dollarChange",
@@ -564,9 +563,9 @@
   ],
   "composite": {
     "method": "weighted-mean",
-    "indicatorScore": 19.2,
+    "indicatorScore": 19.1,
     "fragilityScore": 11.3,
-    "triggerScore": 29.9,
+    "triggerScore": 29.8,
     "newsAdjustment": 2,
     "reason": "Fed hikes with more signalled, a bank-share bear market and Japan's rising yields outweigh a mid-December bounce in bank stocks.",
     "indicatorCount": 19,
