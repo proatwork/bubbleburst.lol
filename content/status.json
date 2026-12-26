@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T12:58:00Z",
+  "updatedAt": "2026-12-26T00:56:53Z",
   "pressure": 21,
   "headline": "Not soon: debt is low, but bank shares and the Fed raise pressure",
   "summary": "Pressure is 21/100 (Calm). Debt and housing show no build-up, but bank shares sit about 19% below their highs, the Fed is hiking and Japan's 10-year yield is 73 bp above a year ago.",
@@ -474,14 +474,14 @@
       "id": "ofrFsi",
       "label": "OFR Financial Stress Index (global markets)",
       "group": "trigger",
-      "value": -2.145,
+      "value": -2.255,
       "unit": "index",
-      "asOf": "2026-12-22",
+      "asOf": "2026-12-23",
       "score": 0,
       "weight": 0.75,
       "direction": "higher",
       "trend": "flat",
-      "detail": "OFR composite of global market stress, 22 Dec 2026",
+      "detail": "OFR composite of global market stress, 23 Dec 2026",
       "eli5": "One number summing up stress across world markets: credit, shares, funding, safe-haven demand and volatility. Above zero means more stress than usual.",
       "sources": [
         15
