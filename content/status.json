@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T00:57:00Z",
+  "updatedAt": "2026-12-27T13:05:00Z",
   "pressure": 21,
   "headline": "Not soon: debt is low, but bank shares and the Fed raise pressure",
   "summary": "Pressure is 21/100 (Calm). Debt and housing show no build-up, but bank shares sit about 19% below their highs, the Fed is hiking and Japan's 10-year yield is 73 bp above a year ago.",
@@ -360,7 +360,8 @@
       "sources": [
         8
       ],
-      "previousScore": 78.4
+      "previousScore": 78.4,
+      "stale": true
     },
     {
       "id": "bankEquityDrawdown",
@@ -422,7 +423,7 @@
       "group": "trigger",
       "value": 50,
       "unit": "bp above 3-yr low",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-26",
       "score": 16.7,
       "weight": 1.0,
       "direction": "higher",
@@ -492,19 +493,19 @@
       "id": "termPremium10y",
       "label": "US 10-year term premium (NY Fed)",
       "group": "trigger",
-      "value": 0.662,
+      "value": 0.664,
       "unit": "pp",
-      "asOf": "2026-12-23",
-      "score": 33.1,
+      "asOf": "2026-12-24",
+      "score": 33.2,
       "weight": 0.5,
       "direction": "higher",
-      "trend": "up",
+      "trend": "flat",
       "detail": "ACM 10-year term premium, NY Fed, 23 Dec 2026",
       "eli5": "The extra interest investors want for lending to the US government for ten years. When it climbs, worries about debt and inflation are rising, and borrowing gets dearer for everyone.",
       "sources": [
         16
       ],
-      "previousScore": 32.7
+      "previousScore": 33.1
     },
     {
       "id": "jgb10yChange",
