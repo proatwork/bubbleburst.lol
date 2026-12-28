@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T00:57:57Z",
+  "updatedAt": "2026-12-28T12:56:45Z",
   "pressure": 21,
   "headline": "Not soon: debt is low, but bank shares and the Fed raise pressure",
   "summary": "Pressure is 21/100 (Calm). Debt and housing show no build-up, but bank shares sit about 19% below their highs, the Fed is hiking and Japan's 10-year yield is 73 bp above a year ago.",
@@ -511,19 +511,19 @@
       "id": "jgb10yChange",
       "label": "Japan 10-year government bond yield, 12-month change",
       "group": "trigger",
-      "value": 73.0,
+      "value": 72.3,
       "unit": "bp, 12 months",
-      "asOf": "2026-12-24",
-      "score": 48.7,
+      "asOf": "2026-12-25",
+      "score": 48.2,
       "weight": 0.5,
       "direction": "higher",
-      "trend": "down",
-      "detail": "JGB 10-year 2.774% vs 2.044% a year earlier, Ministry of Finance",
+      "trend": "flat",
+      "detail": "JGB 10-year 2.765% vs 2.042% a year earlier, Ministry of Finance",
       "eli5": "How much Japan's 10-year government bond yield has risen in a year. Japanese investors hold a lot abroad; when yields at home jump, they can sell foreign assets fast.",
       "sources": [
         17
       ],
-      "previousScore": 49.0
+      "previousScore": 48.7
     },
     {
       "id": "dollarChange",
