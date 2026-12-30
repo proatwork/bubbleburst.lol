@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T12:57:56Z",
+  "updatedAt": "2026-12-30T00:56:41Z",
   "pressure": 21,
   "headline": "Not soon: debt is low, but bank shares and the Fed raise pressure",
   "summary": "Pressure is 21/100 (Calm). Debt and housing show no build-up, but bank shares sit about 18–20% below their highs, the Fed is hiking and the dollar is up 5% on a year.",
@@ -47,8 +47,8 @@
     }
   ],
   "analysis": [
-    "The indicator score is 19.0 out of 100: fragility averages 11.3 and triggers 29.5. Furthest into crisis territory are the Shiller CAPE at 38.3 (last read in December), Europe and Japan bank shares 20.4% below their 12-month highs and US bank shares 18.0% below. Debt readings are calm: US credit-to-GDP is 7.1 points below its level three years ago, the debt service ratio is 14.2% of income, and none of 39 economies is in a borrowed housing boom. [8][10][9][1][2][6]",
-    "Trigger pressure comes from banks, rates and the dollar. The Fed raised its target range by 25 bp on Wednesday 9 December to 4%–4.25%, with US inflation at 3.7% in November, and the broad dollar is up 5.0% on a year. The yield curve is upward sloping at 0.54 pp and Japan's 10-year yield is 72.3 bp above a year ago. [26][12][18][11][17]",
+    "The indicator score is 18.9 out of 100: fragility averages 11.3 and triggers 29.2. Furthest into crisis territory are the Shiller CAPE at 38.3 (last read in December), Europe and Japan bank shares 20.4% below their 12-month highs and US bank shares 18.0% below. Debt readings are calm: US credit-to-GDP is 7.1 points below its level three years ago, the debt service ratio is 14.2% of income, and none of 39 economies is in a borrowed housing boom. [8][10][9][1][2][6]",
+    "Trigger pressure comes from banks, rates and the dollar. The Fed raised its target range by 25 bp on Wednesday 9 December to 4%–4.25%, with US inflation at 3.7% in November, and the broad dollar is up 5.0% on a year. The yield curve is upward sloping at 0.60 pp and Japan's 10-year yield is 72.3 bp above a year ago. [26][12][18][11][17]",
     "News added 2 points: PCE inflation was 3.8% in November, President Trump called the Fed the 'most dangerous enemy' of the US on Sunday 27 December, US stocks fell on Monday 28 December, and the Fed voted 4-3 on Monday 21 December to hold big-bank capital surcharges at current levels. The score stays low because debt and housing, the best-documented warnings, show no build-up. [28][26][27][29][4][3]"
   ],
   "sources": [
@@ -116,7 +116,7 @@
       "title": "Daily Treasury Par Yield Curve Rates, December 2026",
       "publisher": "U.S. Department of the Treasury",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/all/202612?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612&page&_format=csv",
-      "date": "2026-12-28"
+      "date": "2026-12-29"
     },
     {
       "title": "Federal Funds Target Range - Upper Limit (DFEDTARU)",
@@ -140,13 +140,13 @@
       "title": "OFR Financial Stress Index data",
       "publisher": "Office of Financial Research",
       "url": "https://www.financialresearch.gov/financial-stress-index/data/fsi.csv",
-      "date": "2026-12-24"
+      "date": "2026-12-25"
     },
     {
       "title": "Treasury term premia (ACM model)",
       "publisher": "Federal Reserve Bank of New York",
       "url": "https://www.newyorkfed.org/research/data_indicators/term-premia-tabs",
-      "date": "2026-12-23"
+      "date": "2026-12-28"
     },
     {
       "title": "Interest rate: JGB 10-year yield, Japan",
@@ -414,19 +414,19 @@
       "id": "yieldCurve10y3m",
       "label": "Treasury yield curve, 10-year minus 3-month",
       "group": "trigger",
-      "value": 0.54,
+      "value": 0.6,
       "unit": "pp",
-      "asOf": "2026-12-28",
-      "score": 48.0,
+      "asOf": "2026-12-29",
+      "score": 45.0,
       "weight": 1.0,
       "direction": "lower",
-      "trend": "up",
-      "detail": "10-year 5.04% minus 3-month 4.50%, Treasury, 28 Dec 2026",
+      "trend": "down",
+      "detail": "10-year 5.07% minus 3-month 4.47%, Treasury, 29 Dec 2026",
       "eli5": "Long-term US interest rates minus short-term ones. When short rates rise above long rates, the curve has \"inverted\", which has come before most US recessions of the past 50 years.",
       "sources": [
         11
       ],
-      "previousScore": 46.0
+      "previousScore": 48.0
     },
     {
       "id": "fedRateRise3y",
@@ -434,7 +434,7 @@
       "group": "trigger",
       "value": 50,
       "unit": "bp above 3-yr low",
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "score": 16.7,
       "weight": 1.0,
       "direction": "higher",
@@ -486,9 +486,9 @@
       "id": "ofrFsi",
       "label": "OFR Financial Stress Index (global markets)",
       "group": "trigger",
-      "value": -2.32,
+      "value": -2.39,
       "unit": "index",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "score": 0,
       "weight": 0.75,
       "direction": "higher",
@@ -504,14 +504,14 @@
       "id": "termPremium10y",
       "label": "US 10-year term premium (NY Fed)",
       "group": "trigger",
-      "value": 0.664,
+      "value": 0.673,
       "unit": "pp",
-      "asOf": "2026-12-24",
-      "score": 33.2,
+      "asOf": "2026-12-28",
+      "score": 33.7,
       "weight": 0.5,
       "direction": "higher",
-      "trend": "flat",
-      "detail": "ACM 10-year term premium, NY Fed, 23 Dec 2026",
+      "trend": "up",
+      "detail": "ACM 10-year term premium, NY Fed, 28 Dec 2026",
       "eli5": "The extra interest investors want for lending to the US government for ten years. When it climbs, worries about debt and inflation are rising, and borrowing gets dearer for everyone.",
       "sources": [
         16
@@ -575,9 +575,9 @@
   ],
   "composite": {
     "method": "weighted-mean",
-    "indicatorScore": 19.1,
+    "indicatorScore": 18.9,
     "fragilityScore": 11.3,
-    "triggerScore": 29.6,
+    "triggerScore": 29.2,
     "newsAdjustment": 2,
     "reason": "Fed hike on 9 December with inflation at 3.7% and a bank-share bear market outweigh calm credit and stress readings; US stocks slipped on 28 December.",
     "indicatorCount": 19,
@@ -652,7 +652,7 @@
       "US private debt has shrunk against the economy: credit-to-GDP is 7.1 points below its level three years ago, in the third quarter. [1]",
       "US households and companies spend 14.2% of income on debt payments in the second quarter, below the calm reference of 15.6%. [2]",
       "No borrowed housing boom: US real house prices are down 1.6% on a year in September, and none of 39 other economies is in one. [4][6]",
-      "Market plumbing is quiet: the OFR stress index is -2.32 and the bank funding spread is below zero, at -0.05 pp. [15][19]"
+      "Market plumbing is quiet: the OFR stress index is -2.39 and the bank funding spread is below zero, at -0.05 pp. [15][19]"
     ],
     "notFine": [
       "Bank shares are down together: 18.0% below their 12-month high in the US and 20.4% on average in Europe and Japan. [9][10]",
