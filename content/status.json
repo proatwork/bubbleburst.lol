@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T12:56:45Z",
+  "updatedAt": "2027-01-01T00:56:54Z",
   "pressure": 21,
   "headline": "Not soon: debt is low, but bank shares and rising rates raise pressure",
   "summary": "Pressure is 21/100 (Calm). Debt and housing show no build-up, but bank shares sit about 19–20% below their highs, the Fed is hiking and 10-year yields are near 5%.",
@@ -47,8 +47,8 @@
     }
   ],
   "analysis": [
-    "The indicator score is 19.2 out of 100: fragility averages 11.3 and triggers 29.8. Furthest into crisis territory are the Shiller CAPE at 38.3 (last read in December), Europe and Japan bank shares 20.0% below their 12-month highs and US bank shares 19.2% below. Debt readings are calm: US credit-to-GDP is 7.1 points below its level three years ago, the debt service ratio is 14.2% of income, and none of 40 economies is in a borrowed housing boom. [8][10][9][1][2][6]",
-    "Trigger pressure comes from banks, rates and the dollar. The Fed raised its target range to 4%–4.25% in December and signaled more hikes in 2027, with futures implying a January quarter-point rise [28][27]. The broad dollar is up 5.0% on a year, the yield curve is upward sloping at 0.60 pp and Japan's 10-year yield is 72.3 bp above a year ago. [12][18][11][17]",
+    "The indicator score is 18.8 out of 100: fragility averages 11.3 and triggers 28.9. Furthest into crisis territory are the Shiller CAPE at 38.3 (last read in December), Europe and Japan bank shares 20.0% below their 12-month highs and US bank shares 19.2% below. Debt readings are calm: US credit-to-GDP is 7.1 points below its level three years ago, the debt service ratio is 14.2% of income, and none of 40 economies is in a borrowed housing boom. [8][10][9][1][2][6]",
+    "Trigger pressure comes from banks, rates and the dollar. The Fed raised its target range to 4%–4.25% in December and signaled more hikes in 2027, with futures implying a January quarter-point rise [28][27]. The broad dollar is up 5.0% on a year, the yield curve is upward sloping at 0.75 pp and Japan's 10-year yield is 72.3 bp above a year ago. [12][18][11][17]",
     "News added 2 points: big US bank shares fell into a bear market on 10 December [29], five large banks are down 8%–19% over three months with deposit costs rising [27], and the 10-year Treasury yield held at 5.02% on 23 December with the Fed's preferred inflation measure at 3.8% [26]. The score stays low because debt and housing, the best-documented warnings, show no build-up."
   ],
   "sources": [
@@ -414,10 +414,10 @@
       "id": "yieldCurve10y3m",
       "label": "Treasury yield curve, 10-year minus 3-month",
       "group": "trigger",
-      "value": 0.6,
+      "value": 0.75,
       "unit": "pp",
-      "asOf": "2026-12-30",
-      "score": 45.0,
+      "asOf": "2026-12-31",
+      "score": 37.5,
       "weight": 1.0,
       "direction": "lower",
       "trend": "down",
@@ -434,7 +434,7 @@
       "group": "trigger",
       "value": 50,
       "unit": "bp above 3-yr low",
-      "asOf": "2026-12-30",
+      "asOf": "2026-12-31",
       "score": 16.7,
       "weight": 1.0,
       "direction": "higher",
@@ -486,9 +486,9 @@
       "id": "ofrFsi",
       "label": "OFR Financial Stress Index (global markets)",
       "group": "trigger",
-      "value": -2.321,
+      "value": -2.377,
       "unit": "index",
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "score": 0,
       "weight": 0.75,
       "direction": "higher",
@@ -504,10 +504,10 @@
       "id": "termPremium10y",
       "label": "US 10-year term premium (NY Fed)",
       "group": "trigger",
-      "value": 0.703,
+      "value": 0.712,
       "unit": "pp",
-      "asOf": "2026-12-29",
-      "score": 35.1,
+      "asOf": "2026-12-30",
+      "score": 35.6,
       "weight": 0.5,
       "direction": "higher",
       "trend": "up",
@@ -516,7 +516,7 @@
       "sources": [
         16
       ],
-      "previousScore": 33.7
+      "previousScore": 35.1
     },
     {
       "id": "jgb10yChange",
@@ -575,9 +575,9 @@
   ],
   "composite": {
     "method": "weighted-mean",
-    "indicatorScore": 19.2,
+    "indicatorScore": 18.8,
     "fragilityScore": 11.3,
-    "triggerScore": 29.8,
+    "triggerScore": 28.9,
     "newsAdjustment": 2,
     "reason": "Fed hikes, a bank-share bear market and 5% yields outweigh calm credit; the 5.0% 10-year yield and 3.8% PCE inflation keep more hikes in view.",
     "indicatorCount": 19,
