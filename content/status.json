@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2027-01-01T00:56:54Z",
+  "updatedAt": "2027-01-01T12:56:52Z",
   "pressure": 21,
   "headline": "Not soon: debt is low, but bank shares and rising rates raise pressure",
   "summary": "Pressure is 21/100 (Calm). Debt and housing show no build-up, but bank shares sit about 19–20% below their highs, the Fed is hiking and 10-year yields are near 5%.",
   "signals": [
     {
       "label": "US bank stocks, off 12-month high",
-      "value": "19.2%",
-      "note": "down from 12-month high; score 57.0",
+      "value": "19.8%",
+      "note": "down from 12-month high; score 59.2",
       "trend": "up",
       "eli5": "How far US bank shares have fallen from their high of the past year. Big falls in bank stocks have come before credit crunches, even when there was no bank run.",
       "sources": [
@@ -16,8 +16,8 @@
     },
     {
       "label": "Europe and Japan bank stocks",
-      "value": "20.0%",
-      "note": "avg drop from 12-month high; score 60.0",
+      "value": "20.3%",
+      "note": "avg drop from 12-month high; score 61.2",
       "trend": "flat",
       "eli5": "How far European and Japanese bank shares have fallen from their high of the past year. It shows whether bank trouble is spreading beyond the US.",
       "sources": [
@@ -47,7 +47,7 @@
     }
   ],
   "analysis": [
-    "The indicator score is 18.8 out of 100: fragility averages 11.3 and triggers 28.9. Furthest into crisis territory are the Shiller CAPE at 38.3 (last read in December), Europe and Japan bank shares 20.0% below their 12-month highs and US bank shares 19.2% below. Debt readings are calm: US credit-to-GDP is 7.1 points below its level three years ago, the debt service ratio is 14.2% of income, and none of 40 economies is in a borrowed housing boom. [8][10][9][1][2][6]",
+    "The indicator score is 18.9 out of 100: fragility averages 11.3 and triggers 29.2. Furthest into crisis territory are the Shiller CAPE at 38.3 (last read in December), Europe and Japan bank shares 20.3% below their 12-month highs and US bank shares 19.8% below. Debt readings are calm: US credit-to-GDP is 7.1 points below its level three years ago, the debt service ratio is 14.2% of income, and none of 40 economies is in a borrowed housing boom. [8][10][9][1][2][6]",
     "Trigger pressure comes from banks, rates and the dollar. The Fed raised its target range to 4%–4.25% in December and signaled more hikes in 2027, with futures implying a January quarter-point rise [28][27]. The broad dollar is up 5.0% on a year, the yield curve is upward sloping at 0.75 pp and Japan's 10-year yield is 72.3 bp above a year ago. [12][18][11][17]",
     "News added 2 points: big US bank shares fell into a bear market on 10 December [29], five large banks are down 8%–19% over three months with deposit costs rising [27], and the 10-year Treasury yield held at 5.02% on 23 December with the Fed's preferred inflation measure at 3.8% [26]. The score stays low because debt and housing, the best-documented warnings, show no build-up."
   ],
@@ -378,37 +378,37 @@
       "id": "bankEquityDrawdown",
       "label": "US bank stocks, drop from 12-month high",
       "group": "trigger",
-      "value": 19.2,
+      "value": 19.8,
       "unit": "% below 12-month high",
-      "asOf": "2026-12-30",
-      "score": 57.0,
+      "asOf": "2026-12-31",
+      "score": 59.2,
       "weight": 1.0,
       "direction": "higher",
       "trend": "up",
-      "detail": "Nasdaq US Benchmark Banks, close of 30 Dec 2026, via FRED",
+      "detail": "Nasdaq US Benchmark Banks, close of 31 Dec 2026, via FRED",
       "eli5": "How far US bank shares have fallen from their high of the past year. Big falls in bank stocks have come before credit crunches, even when there was no bank run.",
       "sources": [
         9
       ],
-      "previousScore": 53.2
+      "previousScore": 57.0
     },
     {
       "id": "nonUsBankDrawdown",
       "label": "Europe and Japan bank stocks, drop from 12-month high",
       "group": "trigger",
-      "value": 20.0,
+      "value": 20.3,
       "unit": "% below 12-month high",
-      "asOf": "2026-12-30",
-      "score": 60.0,
+      "asOf": "2026-12-31",
+      "score": 61.2,
       "weight": 0.5,
       "direction": "higher",
-      "trend": "flat",
-      "detail": "Europe 19.3%, Japan 20.7%; Nasdaq indexes via FRED, 30 Dec 2026",
+      "trend": "up",
+      "detail": "Europe 19.8%, Japan 20.9%; Nasdaq indexes via FRED, 31 Dec 2026",
       "eli5": "How far European and Japanese bank shares have fallen from their high of the past year. It shows whether bank trouble is spreading beyond the US.",
       "sources": [
         10
       ],
-      "previousScore": 59.6
+      "previousScore": 60.0
     },
     {
       "id": "yieldCurve10y3m",
@@ -575,9 +575,9 @@
   ],
   "composite": {
     "method": "weighted-mean",
-    "indicatorScore": 18.8,
+    "indicatorScore": 18.9,
     "fragilityScore": 11.3,
-    "triggerScore": 28.9,
+    "triggerScore": 29.2,
     "newsAdjustment": 2,
     "reason": "Fed hikes, a bank-share bear market and 5% yields outweigh calm credit; the 5.0% 10-year yield and 3.8% PCE inflation keep more hikes in view.",
     "indicatorCount": 19,
@@ -655,7 +655,7 @@
       "Market plumbing is quiet: the OFR stress index is -2.32 and the bank funding spread is below zero, at -0.05 pp. [15][19]"
     ],
     "notFine": [
-      "Bank shares are down together: 19.2% below their 12-month high in the US and 20.0% on average in Europe and Japan. [9][10]",
+      "Bank shares are down together: 19.8% below their 12-month high in the US and 20.3% on average in Europe and Japan. [9][10]",
       "The Fed is raising rates: 50 bp above its 3-year low after a hike in December, with a January rise priced in. [12][28]",
       "The dollar is up 5.0% on a year, which squeezes everyone who borrowed in dollars, and Japan's 10-year yield is up 72.3 bp. [18][17]",
       "Shares are expensive: a Shiller CAPE of 38.3 in December, and PCE inflation of 3.8% limits the Fed's room to cut. [8][26]"
