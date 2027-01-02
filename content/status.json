@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T00:57:01Z",
+  "updatedAt": "2027-01-02T13:00:47Z",
   "pressure": 21,
   "headline": "Not soon: debt is low, but bank shares and rising rates raise pressure",
   "summary": "Pressure is 21/100 (Calm). Debt and housing show no build-up, but bank shares sit about 19–20% below their highs, the Fed is hiking and 10-year yields are near 5%.",
@@ -371,8 +371,7 @@
       "sources": [
         8
       ],
-      "previousScore": 78.4,
-      "stale": true
+      "previousScore": 78.4
     },
     {
       "id": "bankEquityDrawdown",
