@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T12:56:52Z",
+  "updatedAt": "2027-01-02T00:57:01Z",
   "pressure": 21,
   "headline": "Not soon: debt is low, but bank shares and rising rates raise pressure",
   "summary": "Pressure is 21/100 (Calm). Debt and housing show no build-up, but bank shares sit about 19–20% below their highs, the Fed is hiking and 10-year yields are near 5%.",
@@ -486,14 +486,14 @@
       "id": "ofrFsi",
       "label": "OFR Financial Stress Index (global markets)",
       "group": "trigger",
-      "value": -2.377,
+      "value": -2.146,
       "unit": "index",
-      "asOf": "2026-12-29",
+      "asOf": "2026-12-30",
       "score": 0,
       "weight": 0.75,
       "direction": "higher",
       "trend": "flat",
-      "detail": "OFR composite of global market stress, 24 Dec 2026",
+      "detail": "OFR composite of global market stress, 30 Dec 2026",
       "eli5": "One number summing up stress across world markets: credit, shares, funding, safe-haven demand and volatility. Above zero means more stress than usual.",
       "sources": [
         15
@@ -504,19 +504,19 @@
       "id": "termPremium10y",
       "label": "US 10-year term premium (NY Fed)",
       "group": "trigger",
-      "value": 0.712,
+      "value": 0.794,
       "unit": "pp",
-      "asOf": "2026-12-30",
-      "score": 35.6,
+      "asOf": "2026-12-31",
+      "score": 39.7,
       "weight": 0.5,
       "direction": "higher",
       "trend": "up",
-      "detail": "ACM 10-year term premium, NY Fed, 29 Dec 2026",
+      "detail": "ACM 10-year term premium, NY Fed, 31 Dec 2026",
       "eli5": "The extra interest investors want for lending to the US government for ten years. When it climbs, worries about debt and inflation are rising, and borrowing gets dearer for everyone.",
       "sources": [
         16
       ],
-      "previousScore": 35.1
+      "previousScore": 35.6
     },
     {
       "id": "jgb10yChange",
@@ -575,9 +575,9 @@
   ],
   "composite": {
     "method": "weighted-mean",
-    "indicatorScore": 18.9,
+    "indicatorScore": 19.0,
     "fragilityScore": 11.3,
-    "triggerScore": 29.2,
+    "triggerScore": 29.5,
     "newsAdjustment": 2,
     "reason": "Fed hikes, a bank-share bear market and 5% yields outweigh calm credit; the 5.0% 10-year yield and 3.8% PCE inflation keep more hikes in view.",
     "indicatorCount": 19,
